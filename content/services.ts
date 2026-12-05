@@ -1,4 +1,4 @@
-// The freelance side of the site: what you can hire Aman for, how a project runs, and the fresh live builds.
+// The project side of the site: what you can hire Aman for, how a project runs, and the fresh live builds.
 // Facts only. The three terms below stay null until Aman sets them; null terms are simply not shown.
 
 export const terms: { startingPrice: string | null; replyTime: string | null; supportPeriod: string | null } = {
@@ -7,13 +7,13 @@ export const terms: { startingPrice: string | null; replyTime: string | null; su
   supportPeriod: null, // e.g. "30 days"
 };
 
-export type Service = { kicker: string; title: string; body: string; proof: string };
+export type Service = { kicker: string; title: string; body: string; proof: string; href: string };
 
 export const services: Service[] = [
-  { kicker: "INTERFACE", title: "Web apps & dashboards", body: "Fast, accessible screens in React, Next.js and TypeScript that work on a cheap phone and a big monitor.", proof: "Procure-to-Pay platform" },
-  { kicker: "SERVICES", title: "Backends & APIs", body: "Node.js or Rust with PostgreSQL and Redis. Role-based access and transactions that never leave data half-written.", proof: "Hardware Store ERP" },
-  { kicker: "CLOUD", title: "AWS setup & deployment", body: "EC2, S3, Lambda, Route 53 and CI/CD with Docker and GitHub Actions. Repeatable releases, simple rollback.", proof: "Vartalaap, client AWS migration" },
-  { kicker: "APPLIED AI", title: "AI on your own data", body: "RAG assistants that answer from your records in Hindi, English or Hinglish, plus vision and voice tools.", proof: "Shiv Cement Store, MedScan AI" },
+  { kicker: "INTERFACE", title: "Web apps & dashboards", body: "Fast, accessible screens in React, Next.js and TypeScript that work on a cheap phone and a big monitor.", proof: "Procure-to-Pay platform", href: "/work#procurement" },
+  { kicker: "SERVICES", title: "Backends & APIs", body: "Node.js or Rust with PostgreSQL and Redis. Role-based access and transactions that never leave data half-written.", proof: "Hardware Store ERP", href: "/work#hardware-erp" },
+  { kicker: "CLOUD", title: "AWS setup & deployment", body: "EC2, S3, Lambda, Route 53 and CI/CD with Docker and GitHub Actions. Repeatable releases, simple rollback.", proof: "Vartalaap, client AWS migration", href: "/work#vartalaap" },
+  { kicker: "APPLIED AI", title: "AI on your own data", body: "RAG assistants that answer from your records in Hindi, English or Hinglish, plus vision and voice tools.", proof: "Shiv Cement Store, MedScan AI", href: "/work#shiv-cement" },
 ];
 
 export const habits = [
@@ -131,8 +131,8 @@ export const fresh = {
 };
 
 export const homeFaq = [
-  { q: "Who are you, exactly?", a: "I’m Aman Kumar Keshri, a full-stack software engineer in Bengaluru, India. I build products end to end: React and Next.js interfaces, Node.js and Rust (Axum) APIs, PostgreSQL and DynamoDB data models, and AWS infrastructure, with applied AI such as retrieval-augmented assistants where it helps." },
-  { q: "Can I hire you for a freelance project?", a: "Yes. Customer websites, admin dashboards, mobile apps, billing and workflow systems, real-time features, AI assistants and AWS setups. Email amankeshri7479@gmail.com or use the brief builder above." },
+  { q: "Who are you, exactly?", a: "I’m Aman Kumar Keshri, a software engineer at CodeApto in Bengaluru, India. I build products end to end: React and Next.js interfaces, Node.js and Rust (Axum) APIs, PostgreSQL and DynamoDB data models, and AWS infrastructure, with applied AI such as retrieval-augmented assistants where it helps." },
+  { q: "Can I hire you for a freelance project?", a: "Yes, for select projects alongside my full-time role at CodeApto. Customer websites, admin dashboards, mobile apps, billing and workflow systems, real-time features, AI assistants and AWS setups. Email amankeshri7479@gmail.com or use the brief builder above." },
   { q: "What have you built?", a: "A Hardware Store ERP that records every sale in one PostgreSQL transaction, a procure-to-pay platform with Rust and PostgreSQL, Vartalaap (serverless real-time chat on AWS), and a Hindi, English and Hinglish RAG assistant for Shiv Cement Store, plus the live builds above." },
   { q: "What’s your stack?", a: "React, Next.js, TypeScript and React Native in front; Node.js, Express and Rust (Axum) behind; PostgreSQL, MongoDB, Redis and DynamoDB for data; AWS, Docker, GitHub Actions, Nginx and Linux to run it; OpenAI, RAG and Gemini Vision for applied AI." },
   { q: "What are your qualifications?", a: "B.E. in Computer Science from JSS Academy of Technical Education, Bengaluru (2021–2025). AWS Certified Solutions Architect – Associate (Feb 2026), AWS Certified Cloud Practitioner (Oct 2025), and an Advanced Certification in Cloud Computing & DevOps from E&ICT Academy, IIT Guwahati (Apr 2026)." },

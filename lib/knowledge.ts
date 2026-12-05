@@ -24,7 +24,7 @@ export async function knowledge(full: boolean) {
   for (const f of faq) out.push(`### ${f.q}`, "", f.a, "");
   out.push("## Experience", "");
   for (const r of experience) {
-    out.push(`- ${r.title}, ${r.org} (${r.period}, ${r.place})`);
+    out.push(`- ${r.title}, ${r.org} (${r.period}, ${r.place})${r.note ? `. ${r.note}` : ""}`);
     if (full) r.points.forEach((p) => out.push(`  - ${p}`));
   }
   out.push(`- ${education.degree}, ${education.school} (${education.period})`, "");
@@ -32,7 +32,7 @@ export async function knowledge(full: boolean) {
   out.push("## Skills", "", ...Object.entries(stack).map(([k, v]) => `- ${k}: ${v.join(", ")}`), "");
   out.push("## Engineering case studies", "");
   for (const p of plates) {
-    out.push(`### [${p.name}](${SITE_URL}/work#${p.id})`, "", `${p.system} · ${p.role} · ${p.period} · ${p.status}`, "", p.lede, "", `Stack: ${p.stack.join(", ")}`, "");
+    out.push(`### [${p.name}](${SITE_URL}/work#${p.id})`, "", [p.system, p.role, p.period, p.status].filter(Boolean).join(" · "), "", p.lede, "", `Stack: ${p.stack.join(", ")}`, "");
     if (full) p.notes.forEach((n) => out.push(`- ${n.heading}: ${n.body}`));
     if (full) out.push("");
   }

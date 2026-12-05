@@ -2,10 +2,17 @@ import { Fragment, type CSSProperties, type ElementType, type ReactElement } fro
 
 // Split text for the lab effects, rendered on the server with no client JavaScript.
 // - <Wobble>: headings; every letter wobbles, about one in five also melts. `*word*` marks the accent word.
-// - <Drip>: small caps and labels; words drop in and about a third melt with a colour split. Short tokens
+// - <Drip>: small caps and labels; words settle in and some melt with a colour split. Short tokens
 //   such as numbers ("14", "3rd") still split by letter.
-// - <Melt>: paragraphs stay still and readable; only a few meaningful words (tool names, numbers, `*marked*`
-//   words) melt. Splitting every letter and word cost thousands of nodes per page and made prose hard to read.
+// - <Melt>: paragraphs stay still and readable; a few meaningful words (tool names, numbers, `*marked*`
+//   words) melt. A name of several words ("AWS Solutions Architect") melts as one unit, in step.
+//
+// Three rules keep the effects honest:
+// 1. Text is never hidden. Letters start a little raised and tilted, then settle; without animation they just stand.
+// 2. Timing comes from a few shared classes (w0–w7 wobble phase, m0–m5 melt rhythm) and :nth-child staggers in
+//    styles/acid.css, not from an inline style on every letter. That was 47 KB of HTML on the home page.
+// 3. Each host carries `.fx`. SiteMotion turns its animations on only while it is on screen (`.fx.on`), so a long
+//    page never runs hundreds of them at once.
 // Split letters are aria-hidden next to a visually hidden copy, so screen readers and search engines read whole words.
 // Randomness is seeded from the text itself, so server and client always agree.
 
@@ -21,8 +28,10 @@ function seeded(text: string) {
   };
 }
 
-const s = (n: number) => `${n.toFixed(2)}s`;
-type Vars = CSSProperties & Record<`--${string}`, string>;
+const WOBBLES = 8; // .w0 … .w7
+const MELTS = 6; // .m0 … .m5
+const pick = (rnd: () => number, n: number) => Math.floor(rnd() * n);
+const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(" ");
 
 type WobbleProps = {
   text: string | string[];
@@ -35,17 +44,16 @@ type WobbleProps = {
   lineClasses?: string[];
 };
 
-/** A heading whose letters wobble and drop in. Pass an array for explicit lines. */
+/** A heading whose letters wobble. Pass an array for explicit lines. */
 export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label, lineClasses }: WobbleProps) {
   const lines = Array.isArray(text) ? text : [text];
   const plain = lines.join(" ").replace(/\*/g, "");
   const rnd = seeded(plain);
-  let li = 0;
   return (
-    <Tag id={id} className={className}>
+    <Tag id={id} className={cx("fx", className)}>
       <span className="sr">{label ?? plain}</span>
       {lines.map((line, n) => (
-        <span className={lineClasses?.[n] ? `line ${lineClasses[n]}` : "line"} aria-hidden="true" key={n}>
+        <span className={cx("line", lineClasses?.[n])} aria-hidden="true" key={n}>
           {line.split(" ").map((w, i, all) => {
             const accent = w.includes("*");
             const word = w.replace(/\*/g, "");
@@ -53,10 +61,9 @@ export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label,
               <Fragment key={i}>
                 <span className={accent ? "word em" : "word"}>
                   {Array.from(word).map((c, k) => {
-                    const style: Vars = { "--dd": s(0.12 + li++ * 0.035), "--wd": s(-rnd() * 3.4) };
+                    const phase = `w${pick(rnd, WOBBLES)}`;
                     const m = rnd() < melt;
-                    if (m) { style["--dl"] = s(rnd() * 7); style["--du"] = s(5 + rnd() * 3); }
-                    return <span key={k} className={m ? "wob mlt" : "wob"} style={style}>{c}</span>;
+                    return <span key={k} className={m ? `wob ${phase} mlt m${pick(rnd, MELTS)}` : `wob ${phase}`}>{c}</span>;
                   })}
                 </span>
                 {i < all.length - 1 ? " " : null}
@@ -71,38 +78,32 @@ export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label,
 
 type DripProps = { text: string; as?: ElementType; className?: string; style?: CSSProperties; id?: string };
 
-/** Small text and numbers: words drop in and some melt. A short single token splits by letter. */
+/** Small text and numbers: words settle in and some melt. A short single token splits by letter. */
 export function Drip({ text, as: Tag = "span", className, style, id }: DripProps) {
   const rnd = seeded(text);
+  const piece = (content: string, key: number) => {
+    const m = rnd() < 0.25;
+    return <span key={key} className={m ? `dr mlt m${pick(rnd, MELTS)}` : "dr"}>{content}</span>;
+  };
   if (text.length <= 6 && !text.includes(" ")) {
     return (
-      <Tag className={className} style={style} id={id}>
+      <Tag className={cx("fx", className)} style={style} id={id}>
         <span className="sr">{text}</span>
-        <span aria-hidden="true" className="word">
-          {Array.from(text).map((c, k) => {
-            const m = rnd() < 0.3;
-            const v: Vars = { "--dd": s(0.08 + k * 0.03), "--dl": s(rnd() * 7), "--du": s(4.5 + rnd() * 3.5) };
-            return <span key={k} className={m ? "dr mlt" : "dr"} style={v}>{c}</span>;
-          })}
-        </span>
+        <span aria-hidden="true" className="word">{Array.from(text).map((c, k) => piece(c, k))}</span>
       </Tag>
     );
   }
   const words = text.split(" ");
   // one wrapper, so the spaces between words survive inside flex containers such as pills and kickers
   return (
-    <Tag className={className} style={style} id={id}>
-      <span>
-        {words.map((w, i) => {
-          const m = rnd() < 0.3;
-          const v: Vars = { "--dd": s(0.08 + i * 0.06), "--dl": s(rnd() * 7), "--du": s(4.5 + rnd() * 3.5) };
-          return (
-            <Fragment key={i}>
-              <span className={m ? "dr mlt" : "dr"} style={v}>{w}</span>
-              {i < words.length - 1 ? " " : null}
-            </Fragment>
-          );
-        })}
+    <Tag className={cx("fx", className)} style={style} id={id}>
+      <span className="run">
+        {words.map((w, i) => (
+          <Fragment key={i}>
+            {piece(w, i)}
+            {i < words.length - 1 ? " " : null}
+          </Fragment>
+        ))}
       </span>
     </Tag>
   );
@@ -118,28 +119,49 @@ const keyword = (w: string, prev: string | undefined) => {
   return /^[A-Z]/.test(bare) && prev !== undefined && !/[.!?:]$/.test(prev);
 };
 
+/** Neighbouring picks form one run, so "Shiv Cement Store" or "AWS Solutions Architect" is treated as one name. */
+function runs(indices: number[], words: string[]) {
+  const out: number[][] = [];
+  for (const i of indices) {
+    const last = out[out.length - 1];
+    const joins = last && last[last.length - 1] === i - 1 && last.length < 4 && !/[.,;:!?…]$/.test(words[i - 1]);
+    if (joins) last.push(i);
+    else out.push([i]);
+  }
+  return out;
+}
+
 /** Paragraphs: the copy stays still; a few keywords (or `*marked*` words) melt with a colour split. */
 export function Melt({ text, as: Tag = "p", className, style, id }: MeltProps) {
   const rnd = seeded(text);
   const words = text.split(" ");
   const marked = text.includes("*");
-  const picks = new Set<number>();
-  if (marked) words.forEach((w, i) => w.includes("*") && picks.add(i));
+  const pool = runs(
+    words.map((w, i) => ((marked ? w.includes("*") : keyword(w, words[i - 1])) ? i : -1)).filter((i) => i >= 0),
+    words,
+  );
+  const chosen = new Map<number, string>(); // word index → shared melt rhythm
+  const take = (run: number[]) => {
+    const rhythm = `m${pick(rnd, MELTS)}`;
+    run.forEach((i) => chosen.set(i, rhythm));
+  };
+  if (marked) pool.forEach(take);
   else {
-    const pool = words.map((w, i) => (keyword(w, words[i - 1]) ? i : -1)).filter((i) => i >= 0);
     const want = Math.min(pool.length, Math.floor(words.length / 9));
-    while (picks.size < want) picks.add(pool[Math.floor(rnd() * pool.length)]);
+    const left = [...pool];
+    for (let n = 0; n < want; n++) take(left.splice(pick(rnd, left.length), 1)[0]);
   }
   const out: (string | ReactElement)[] = [];
   let run: string[] = [];
   words.forEach((raw, i) => {
     const w = marked ? raw.replace(/\*/g, "") : raw;
-    if (!picks.has(i)) { run.push(w); return; }
+    const rhythm = chosen.get(i);
+    if (!rhythm) { run.push(w); return; }
     if (run.length) out.push(run.join(" ") + " ");
     run = [];
-    out.push(<span key={i} className="mw mm" style={{ "--dl": s(rnd() * 8), "--du": s(5.5 + rnd() * 3) } as Vars}>{w}</span>);
+    out.push(<span key={i} className={`mw mm ${rhythm}`}>{w}</span>);
     if (i < words.length - 1) out.push(" ");
   });
   if (run.length) out.push(run.join(" "));
-  return <Tag className={className ? `mlp ${className}` : "mlp"} style={style} id={id}>{out}</Tag>;
+  return <Tag className={cx("fx mlp", className)} style={style} id={id}>{out}</Tag>;
 }

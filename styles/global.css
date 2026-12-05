@@ -176,6 +176,9 @@
     left: var(--gutter);
     top: -100px;
     z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 0.6rem 0.9rem;
     background: var(--paper);
     color: var(--prussian);

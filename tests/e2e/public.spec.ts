@@ -26,10 +26,14 @@ test.describe("routes keep working", () => {
   }
 
   test("files, feeds and redirects", async ({ request }) => {
-    for (const pdf of ["/amankeshridotcom.pdf", "/resume-previous.pdf", "/cloud.pdf"]) {
-      const r = await request.get(pdf);
-      expect(r.status(), pdf).toBe(200);
-      expect(r.headers()["content-type"]).toContain("pdf");
+    const resume = await request.get("/amankeshridotcom.pdf");
+    expect(resume.status()).toBe(200);
+    expect(resume.headers()["content-type"]).toContain("pdf");
+    // Older resumes are retired: their links still work and land on the current one.
+    for (const old of ["/resume-previous.pdf", "/cloud.pdf"]) {
+      const r = await request.get(old, { maxRedirects: 0 });
+      expect(r.status(), old).toBe(307);
+      expect(r.headers().location, old).toBe("/amankeshridotcom.pdf");
     }
     const moved = await request.get("/shivtraders.png", { maxRedirects: 0 });
     expect(moved.status()).toBe(308);
@@ -79,7 +83,7 @@ test.describe("navigation and keyboard", () => {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
     await page.keyboard.press("ControlOrMeta+k");
-    const dialog = page.getByRole("dialog", { name: "Find a page" });
+    const dialog = page.getByRole("dialog", { name: "Menu and page finder" });
     await expect(dialog).toBeVisible();
     await page.keyboard.type("vartalaap");
     await page.keyboard.press("Enter");
@@ -89,8 +93,16 @@ test.describe("navigation and keyboard", () => {
   test("mobile menu opens as a sheet", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile only");
     await page.goto("/");
-    await page.getByRole("button", { name: /Menu/ }).click();
-    const dialog = page.getByRole("dialog", { name: "Find a page" });
+    const trigger = page.getByRole("button", { name: /Menu/ });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Menu and page finder" });
+    // A menu first: a visible way out, and no search field grabbing focus (which would raise the keyboard).
+    await expect(dialog.getByRole("button", { name: "Close menu" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Close menu" })).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await dialog.getByRole("button", { name: "Close menu" }).click();
+    await expect(dialog).toBeHidden();
+    await trigger.click();
     await dialog.getByRole("link", { name: "About" }).click();
     await expect(page).toHaveURL(/\/about$/);
   });
@@ -190,6 +202,42 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Aman Keshri/);
     for (const id of ["#about", "#services", "#stack", "#work", "#brief", "#experience", "#contact"]) await expect(page.locator(id)).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Hello, I’m Aman." })).toBeVisible();
+  });
+
+  test("no heading waits on an animation to become visible", async ({ page }) => {
+    for (const path of ["/", "/work", "/about"]) {
+      await page.goto(path);
+      const hidden = await page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLElement>("h1 .wob, h2 .wob, .kicker .dr")).filter((el) => getComputedStyle(el).opacity !== "1").length,
+      );
+      expect(hidden, path).toBe(0);
+    }
+  });
+});
+
+test.describe("facts stay consistent", () => {
+  test("one project count, and it matches what /work lists", async ({ page }) => {
+    await page.goto("/work");
+    const listed = (await page.locator("article[data-sec='work']").count()) + (await page.locator("#fresh a.feat").count()) + (await page.locator("#frames > li").count());
+    await expect(page.locator(".page-head .hint")).toContainText(`${listed} projects in all`);
+    await page.goto("/");
+    await expect(page.locator(".stat").first()).toContainText(String(listed));
+  });
+
+  test("no shortened or redirecting project links", async ({ request }) => {
+    for (const path of ["/", "/work"]) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).not.toMatch(/tinyurl\.com|bit\.ly|url-shortner-woad-tau\.vercel\.app\/[A-Za-z0-9_]{6}"/);
+    }
+  });
+
+  test("the role reads the same everywhere", async ({ request }) => {
+    const home = await (await request.get("/")).text();
+    expect(home).toContain('"jobTitle":"Software Engineer"');
+    expect(home).not.toMatch(/freelance full-stack developer/i);
+    const llms = await (await request.get("/llms.txt")).text();
+    expect(llms).toContain("Software Engineer, CodeApto India");
+    expect(llms).not.toMatch(/intern at CodeApto/i);
   });
 });
 

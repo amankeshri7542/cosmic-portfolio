@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 
 // The lab's director. Everything here is optional: without it the page is complete and still.
 // - draws the scroll-progress ink line (its motion is pure CSS, driven by the scroll timeline)
-// - marks [data-sec] blocks "in" (seen once: letters drop in) and "vis" (on screen: animations run)
+// - marks [data-sec] blocks "in" (seen once) and "vis" (on screen: section-level animations run)
+// - turns text effects on only while their host is on screen (.fx.on / .fx.off), and pauses ambient pieces
+//   that have scrolled away. New hosts added later (a card that re-renders) are picked up too.
 // - on a mouse, moves the cursor ring and nudges the hero blobs and portrait, one rAF write per frame
 // - tilts service cards toward the pointer, and swells the cursor ring over anything pressable
 // - says hello in the DevTools console
@@ -47,6 +49,42 @@ export function SiteMotion() {
       vis.disconnect();
     };
   }, [path]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const watched = new WeakSet<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          e.target.classList.toggle("on", e.isIntersecting);
+          e.target.classList.toggle("off", !e.isIntersecting);
+        }
+      },
+      { rootMargin: "60px 0px" },
+    );
+    const scan = () => {
+      document.querySelectorAll(".fx, .amb > *").forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        io.observe(el);
+      });
+    };
+    scan();
+    let queued = 0;
+    const mo = new MutationObserver(() => {
+      if (queued) return;
+      queued = requestAnimationFrame(() => {
+        queued = 0;
+        scan();
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      cancelAnimationFrame(queued);
+    };
+  }, []);
 
   useEffect(() => {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -117,10 +155,10 @@ export function SiteMotion() {
       "%c" +
         [
           "    ___    __ __",
-          "   /   |  / //_/   Aman Keshri · full-stack developer",
+          "   /   |  / //_/   Aman Keshri · software engineer at CodeApto",
           "  / /| | / ,<      You opened the console. We will get along.",
-          " / ___ |/ /| |     Hire me: amankeshri7479@gmail.com",
-          "/_/  |_/_/ |_|     Psst. There is a switch in the header. Do not press it.",
+          " / ___ |/ /| |     Say hello: amankeshri7479@gmail.com",
+          "/_/  |_/_/ |_|     Psst. There is a switch in the footer. Do not press it.",
         ].join("\n"),
       "font-family: monospace; font-size: 12px; line-height: 1.4; color: #D4FF3A; background: #0A0A0F; padding: 12px 16px; border-radius: 8px",
     );

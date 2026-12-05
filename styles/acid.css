@@ -45,27 +45,43 @@
   .cur.ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 2px solid var(--c2); mix-blend-mode: difference; transition: translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
   @media (hover: none), (pointer: coarse) { .cur { display: none; } }
 
-  /* ───────── text effects ───────── */
+  /* ───────── text effects ─────────
+     Letters are never hidden: with no animation they simply stand. Effects run only while their host is on
+     screen (.fx.on, set by SiteMotion) or, above the fold before JavaScript arrives, inside a .live block. */
   .word { display: inline-block; white-space: nowrap; }
   .line { display: block; }
-  .wob { position: relative; display: inline-block; animation: wob 2.8s var(--wd, 0s) ease-in-out infinite; }
-  .wob.mlt { transform-origin: 50% 20%; animation: wob 2.8s var(--wd, 0s) ease-in-out infinite, melt var(--du) var(--dl) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
-  .sec.in .wob { animation: dropL 0.8s var(--ease-pop) var(--dd, 0s) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite; }
-  .sec.in .wob.mlt { animation: dropL 0.8s var(--ease-pop) var(--dd, 0s) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, melt var(--du) var(--dl) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  .wob { position: relative; display: inline-block; }
+  .wob.mlt { transform-origin: 50% 20%; }
   .word.em { font-family: var(--font-accent); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.08em; line-height: 0.8; color: var(--sc, var(--c2)); rotate: -4deg; margin-left: 0.04em; }
-
   .dr { position: relative; display: inline-block; transform-origin: 50% 15%; }
-  .dr.mlt { transform-origin: 50% 20%; animation: melt var(--du) var(--dl) cubic-bezier(0.5, 0, 0.3, 1) infinite; text-shadow: -0.06em 0 0 color-mix(in srgb, var(--c2) 80%, transparent), 0.06em 0 0 color-mix(in srgb, var(--c3) 80%, transparent); }
-  .sec.in .dr { animation: dropL 0.7s var(--ease-pop) var(--dd, 0s) backwards; }
-  .sec.in .dr.mlt { animation: dropL 0.7s var(--ease-pop) var(--dd, 0s) backwards, melt var(--du) var(--dl) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
-
+  .dr.mlt { transform-origin: 50% 20%; text-shadow: -0.045em 0 0 color-mix(in srgb, var(--c2) 70%, transparent), 0.045em 0 0 color-mix(in srgb, var(--c3) 70%, transparent); }
   .mw { display: inline-block; transform-origin: 50% 12%; }
-  .mw.mm { animation: meltw var(--du, 6s) calc(var(--dl, 0s) * -1) cubic-bezier(0.5, 0, 0.3, 1) infinite; text-shadow: -0.055em 0 0 color-mix(in srgb, var(--c2) 75%, transparent), 0.055em 0 0 color-mix(in srgb, var(--c3) 75%, transparent); }
-  .mw.mm { color: color-mix(in srgb, currentColor 55%, var(--c1)); }
+  .mw.mm { color: color-mix(in srgb, currentColor 55%, var(--c1)); text-shadow: -0.04em 0 0 color-mix(in srgb, var(--c2) 65%, transparent), 0.04em 0 0 color-mix(in srgb, var(--c3) 65%, transparent); }
 
-  /* Off screen, nothing animates. Letters drop their animations entirely (a paused animation would still keep
-     every letter on its own GPU layer); they drop back in when the section returns. */
-  .sec:not(.vis) :is(.dr, .wob, .mw), .case[aria-hidden="true"] :is(.dr, .wob, .mw) { animation: none !important; }
+  /* Shared rhythms, picked per letter from the text itself, instead of an inline style on every letter. */
+  .w0 { --wd: 0s; } .w1 { --wd: -0.35s; } .w2 { --wd: -0.7s; } .w3 { --wd: -1.05s; }
+  .w4 { --wd: -1.4s; } .w5 { --wd: -1.75s; } .w6 { --wd: -2.1s; } .w7 { --wd: -2.45s; }
+  .m0 { --du: 5.2s; --dl: -0.6s; } .m1 { --du: 6.1s; --dl: -2.3s; } .m2 { --du: 6.9s; --dl: -4.1s; }
+  .m3 { --du: 7.6s; --dl: -1.4s; } .m4 { --du: 5.7s; --dl: -3.2s; } .m5 { --du: 8s; --dl: -5.5s; }
+  /* The settle-in cascade: letter by letter inside a word (--k), word by word along a line (--wi). */
+  :is(.word, .run) > :nth-child(2) { --k: 1; } :is(.word, .run) > :nth-child(3) { --k: 2; }
+  :is(.word, .run) > :nth-child(4) { --k: 3; } :is(.word, .run) > :nth-child(5) { --k: 4; }
+  :is(.word, .run) > :nth-child(6) { --k: 5; } :is(.word, .run) > :nth-child(7) { --k: 6; }
+  :is(.word, .run) > :nth-child(8) { --k: 7; } :is(.word, .run) > :nth-child(9) { --k: 8; }
+  :is(.word, .run) > :nth-child(n + 10) { --k: 9; }
+  .line > .word:nth-of-type(2) { --wi: 1; } .line > .word:nth-of-type(3) { --wi: 2; }
+  .line > .word:nth-of-type(4) { --wi: 3; } .line > .word:nth-of-type(5) { --wi: 4; }
+  .line > .word:nth-of-type(n + 6) { --wi: 5; }
+
+  :is(.fx.on, .live .fx:not(.off)) .wob { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite; }
+  :is(.fx.on, .live .fx:not(.off)) .wob.mlt { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, melt var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  :is(.fx.on, .live .fx:not(.off)) .dr { animation: settle 0.5s var(--ease-pop) calc(var(--k, 0) * 40ms) backwards; }
+  :is(.fx.on, .live .fx:not(.off)) .dr.mlt { animation: settle 0.5s var(--ease-pop) calc(var(--k, 0) * 40ms) backwards, melt var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  :is(.fx.on, .live .fx:not(.off)) .mw.mm { animation: meltw var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  /* cards hidden behind the top of the deck stand still */
+  .case[aria-hidden="true"] :is(.dr, .wob, .mw) { animation: none !important; }
+  /* the ambient layer pauses whatever has scrolled away */
+  .amb > .off, .amb > .off * { animation-play-state: paused; }
   .sec:not(.vis) :is(.portrait, .rings, .badge svg, .roller span, .orbit, .orbit i, .sd *, .art *, .track, .drip, .drop, .nope) { animation-play-state: paused; }
 
   /* ───────── hero ───────── */
@@ -381,7 +397,7 @@
   @keyframes wob { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-0.07em) rotate(-4deg); } 75% { transform: translateY(0.05em) rotate(3.5deg); } }
   @keyframes melt { 0%, 48%, 100% { scale: 1 1; } 62% { scale: 0.97 1.16; } 74% { scale: 0.95 1.3; } 84% { scale: 0.98 1.22; } 93% { scale: 1 1.04; } }
   @keyframes meltw { 0%, 38%, 100% { transform: none; } 60% { transform: scale(0.97, 1.18) skewX(-5deg); } 76% { transform: scale(0.95, 1.26) skewX(4deg); } 88% { transform: scale(1, 1.06) skewX(0deg); } }
-  @keyframes dropL { 0% { translate: 0 -0.8em; opacity: 0; } 55% { opacity: 1; } 100% { translate: 0 0; opacity: 1; } }
+  @keyframes settle { from { translate: 0 -0.42em; rotate: -8deg; } }
   @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(140px, -180px) scale(1.18); } }
   @keyframes twinkle { 0%, 100% { transform: rotate(0deg) scale(0.8); opacity: 0.18; } 50% { transform: rotate(180deg) scale(1.15); opacity: 0.5; } }
   @keyframes roll { 0%, 18% { transform: translateY(0); } 25%, 43% { transform: translateY(-100%); } 50%, 68% { transform: translateY(-200%); } 75%, 93% { transform: translateY(-300%); } 100% { transform: translateY(-400%); } }
@@ -436,6 +452,8 @@
   .hero-copy { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
   .hero-line { margin: 0; font-size: clamp(22px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
   .hero-lede { margin: 0; max-width: 600px; font-size: clamp(17px, 1.6vw, 19px); line-height: 1.55; color: var(--ink-2); }
+  .hero-side { margin: -8px 0 0; font: 400 13px/1.5 var(--font-mono); color: var(--ink-2); }
+  .hero-side a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--c1); font-weight: 700; }
   .halo-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; margin: 0 auto; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px; margin-top: 64px; }
   .stat-n { font-size: 38px; font-weight: 900; line-height: 1.1; }
@@ -456,7 +474,8 @@
   .svc-k { font-size: 12px; font-weight: 700; }
   .svc-t { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
   .svc-b { margin: 0; font-size: 16px; line-height: 1.5; }
-  .svc-p { margin: auto 0 0; font-size: 12px; font-weight: 700; }
+  .svc-p { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin: auto 0 -10px; font-size: 12px; font-weight: 700; color: #0A0A0F; text-decoration: underline; text-underline-offset: 4px; }
+  .svc-p:hover { color: #0A0A0F; }
 
   /* stack */
   .cat-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -497,6 +516,7 @@
   .rc-k { font-size: 12px; font-weight: 700; }
   .rc-t { font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
   .receipt .tag { color: #0A0A0F; text-decoration: none; }
+  .receipt a.tag { min-height: 44px; padding: 0 14px; }
   .receipt .tag:hover { background: rgba(10, 10, 15, 0.1); }
   .receipt .row { margin-top: 8px; }
 
@@ -505,6 +525,7 @@
   .acc-k { font-size: 12px; color: var(--c2); }
   .acc-t { font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; }
   .acc-s { font-size: 16px; color: var(--ink-2); }
+  .acc-n { font-size: 12px; color: var(--c1); }
   .acc-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 32px; padding: 0 0 28px; }
   .cred-d { font-size: 12px; color: var(--c1); }
   .cred-t { font-size: 16px; font-weight: 700; line-height: 1.35; }

@@ -1,6 +1,6 @@
 @layer reset, tokens, base, layout, components, utilities;
 @layer components {
-  .toggle { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 0.2em; min-height: 32px; justify-self: start; }
+  .toggle { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 0.2em; min-height: 44px; justify-self: start; }
   .toggle:hover { color: var(--ink); }
   /* In the page flow, under the switches: it never floats over the footer text. */
   .panel {

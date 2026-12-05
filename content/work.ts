@@ -13,6 +13,8 @@ export type Plate = {
   lede: string;
   notes: { heading: string; body: string }[];
   link?: { href: string; label: string };
+  /** Shown instead of a link when the system is not public. */
+  access?: string;
 };
 
 export const plates: Plate[] = [
@@ -42,7 +44,7 @@ export const plates: Plate[] = [
         body: "Billing, inventory, pricing, unit conversion, customer ledgers and financial reports — deployed on Ubuntu with AWS RDS PostgreSQL and CloudFront.",
       },
     ],
-    link: { href: "https://url-shortner-woad-tau.vercel.app/z4v3d6", label: "Visit the platform" },
+    access: "Private client system, in daily use. Demo on request.",
   },
   {
     id: "procurement",
@@ -77,7 +79,7 @@ export const plates: Plate[] = [
     name: "Vartalaap",
     system: "Serverless real-time messaging",
     role: "Independent project",
-    period: "Independent project",
+    period: "",
     status: "Built and deployed",
     stack: ["Next.js", "API Gateway WebSockets", "Lambda", "DynamoDB", "Cognito", "Chime SDK"],
     thesis: "One recipient goes quiet. Everyone else still hears.",
@@ -110,6 +112,8 @@ export type Print = {
   detail: string;
   tech: string[];
   href?: string;
+  /** What the link opens when it is not the live product (a demo video, a write-up). */
+  hrefLabel?: string;
   diagram?: { src: string; width: number; height: number; alt: string };
   note?: string;
 };
@@ -138,7 +142,8 @@ export const prints: Print[] = [
     description: "A serverless Alexa skill that holds a contextual conversation through OpenAI.",
     detail: "AWS Lambda and Node.js, session memory in DynamoDB, logs in CloudWatch and secrets in Systems Manager Parameter Store.",
     tech: ["AWS Lambda", "Node.js", "OpenAI", "DynamoDB"],
-    href: "https://tinyurl.com/bddevjbv",
+    href: "https://www.linkedin.com/posts/aman-kumar-keshri_ai-generativeai-alexa-activity-7420087360593448960-IkyW",
+    hrefLabel: "Watch the demo on LinkedIn",
   },
   {
     id: "medscan",
@@ -172,7 +177,7 @@ export const prints: Print[] = [
     description: "An online store for makhana: catalogue, payments and a deployment pipeline.",
     detail: "MERN on AWS EC2 behind Nginx, with Razorpay for payments.",
     tech: ["MongoDB", "Express", "React", "Node.js", "AWS EC2", "Nginx", "Razorpay"],
-    href: "https://foxpop.in",
+    href: "https://fox-pop.vercel.app",
   },
   {
     id: "url-shortener",

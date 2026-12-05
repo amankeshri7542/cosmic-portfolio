@@ -39,7 +39,7 @@ export const personLd = {
   url: SITE_URL,
   image: `${SITE_URL}/about/aman.webp`,
   description: profile.summary,
-  jobTitle: "Freelance Full-stack Developer",
+  jobTitle: "Software Engineer",
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
   homeLocation: { "@type": "Place", name: "Bengaluru, India" },

@@ -10,14 +10,15 @@ import { pageMetadata } from "@/lib/seo";
 import { Ambient } from "@/components/acid/Ambient";
 import { PageHead } from "@/components/acid/PageHead";
 import { Drip } from "@/components/acid/Text";
-import { Head, ContactCard } from "@/components/home/Sections";
+import { Head, ContactCard, Fresh } from "@/components/home/Sections";
+import { projectCount, projectParts } from "@/content/counts";
 import { Drips } from "@/components/home/Hero";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = pageMetadata(
   "/work",
   "My work — case studies and projects",
-  "I’m Aman Keshri (Aman Kumar), a freelance full-stack developer. My case studies: a retail ERP built on PostgreSQL transactions, a guarded procure-to-pay workflow, serverless real-time messaging on AWS, and applied-AI products.",
+  "I’m Aman Keshri (Aman Kumar), a software engineer at CodeApto. My case studies: a retail ERP built on PostgreSQL transactions, a guarded procure-to-pay workflow, serverless real-time messaging on AWS, and applied-AI products.",
 );
 
 const cases = {
@@ -44,8 +45,12 @@ export default function WorkPage() {
                 <span aria-hidden="true">{p.plate}</span> {p.name}
               </a>
             ))}
-            <a href="#archive" style={{ "--sc": "var(--c4)" } as CSSProperties}><span aria-hidden="true">✺</span> All projects</a>
+            <a href="#fresh" style={{ "--sc": "var(--c4)" } as CSSProperties}><span aria-hidden="true">✦</span> Fresh builds</a>
+            <a href="#archive" style={{ "--sc": "var(--c1)" } as CSSProperties}><span aria-hidden="true">✺</span> All projects</a>
           </nav>
+          <p className="hint">
+            {projectCount} projects in all: {projectParts.caseStudies} case studies, {projectParts.fresh} fresh builds and {projectParts.shipped} shipped.
+          </p>
         </PageHead>
       </div>
 
@@ -60,6 +65,8 @@ export default function WorkPage() {
           const c = cases[p.id];
           return <Plate key={p.id} plate={p} instrument={c.sim} ink={c.ink} tryIt={c.tryIt} />;
         })}
+
+        <Fresh n="✦" />
 
         <section id="archive" aria-labelledby="sheet-title" className={`sec block ${styles.archive}`} data-sec="more">
           <div className="row-head">

@@ -6,7 +6,7 @@ import { SITE_URL, profile } from "@/content/profile";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Aman Keshri (Aman Kumar) — freelance full-stack developer, Bengaluru", template: "%s · Aman Keshri" },
+  title: { default: "Aman Keshri (Aman Kumar) — software engineer, Bengaluru", template: "%s · Aman Keshri" },
   description: profile.summary,
   applicationName: "Aman Keshri",
   authors: [{ name: profile.name, url: SITE_URL }],

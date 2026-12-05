@@ -32,7 +32,7 @@ export function About() {
     <section className="sec block" data-sec="about" id="about" aria-labelledby="about-h">
       <Head n="01" kicker="ABOUT ✺ WHO YOU’D WORK WITH" title="Hello, I’m *Aman.*" id="about-h" size="xl" />
       <div className="grid-2">
-        <Melt className="lead-p" text="I’m a full-stack software engineer in Bengaluru. I like owning a feature end to end: understanding the business problem, shaping the data, building the interface and the API, and running it on AWS." />
+        <Melt className="lead-p" text="I’m a software engineer at CodeApto in Bengaluru. I like owning a feature end to end: understanding the business problem, shaping the data, building the interface and the API, and running it on AWS." />
         <div className="col">
           <Melt className="body-p" text="Most of my work sits where correctness matters: billing that has to agree with stock, workflows that must not skip a step, messages that should reach everyone who’s listening. Right now I’m building a procure-to-pay platform at CodeApto with React, TypeScript, Rust and PostgreSQL." />
           <Melt className="body-p" text="Before that I built a full business platform for a cement retailer in Patna, and moved client apps onto AWS. B.E. in Computer Science, AWS Certified Solutions Architect." />
@@ -80,7 +80,7 @@ export function Services() {
             <Drip className="mono svc-k" text={c.kicker} />
             <Wobble as="h3" className="disp svc-t" text={c.title} />
             <Melt className="svc-b" text={c.body} />
-            <Drip as="p" className="mono svc-p" text={`Proof → ${c.proof}`} />
+            <Link className="mono svc-p" href={c.href}>Proof <span aria-hidden="true">→</span> {c.proof}</Link>
           </article>
         ))}
       </div>
@@ -88,12 +88,12 @@ export function Services() {
   );
 }
 
-export function Fresh() {
+export function Fresh({ n = "06" }: { n?: string }) {
   const { systemLab: a, dreamHome: b, subhangi: c } = fresh;
   return (
-    <section className="sec block" data-sec="fresh" aria-labelledby="fresh-h">
+    <section className="sec block" data-sec="fresh" id="fresh" aria-labelledby="fresh-h">
       <div className="row-head">
-        <Head n="06" kicker="FRESH BUILDS ✺ LIVE LINKS" title={["Fresh off", "the *build*"]} id="fresh-h" />
+        <Head n={n} kicker="FRESH BUILDS ✺ LIVE LINKS" title={["Fresh off", "the *build*"]} id="fresh-h" />
         <Drip as="p" className="hint hover-only" text="Hover: a server fails, the windows light up, the light moves." />
       </div>
       <div className="grid-fresh">
@@ -148,6 +148,7 @@ export function Experience() {
                 <Drip className="mono acc-k" text={`${j.period.toUpperCase()} · ${j.place.toUpperCase()}`} />
                 <Drip className="disp acc-t" text={j.org} />
                 <span className="acc-s">{j.title}</span>
+                {j.note && <span className="mono acc-n">{j.note}</span>}
               </span>
               <span className="plus" aria-hidden="true">+</span>
             </summary>

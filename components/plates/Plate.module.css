@@ -24,6 +24,7 @@
   .name { background: var(--pc); color: #0A0A0F; font-size: 13px; rotate: -3deg; }
   .live { background: transparent; border: 2px solid var(--pc); color: var(--pc); }
   .lede { margin: 0; max-width: 720px; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; font-weight: 500; }
+  .access { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc); }
 
   /* ── the working model, framed in the plate's colour, next to its spec sheet ── */
   .lab {

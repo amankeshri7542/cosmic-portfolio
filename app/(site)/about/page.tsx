@@ -12,15 +12,14 @@ import { Drip, Melt, Wobble } from "@/components/acid/Text";
 import type { IconName } from "@/components/acid/icons";
 import { Head, ContactCard } from "@/components/home/Sections";
 import { Drips } from "@/components/home/Hero";
-import { plates, prints } from "@/content/work";
 import { faq, faqUpdated } from "@/content/faq";
-import { fresh } from "@/content/services";
+import { projectCount } from "@/content/counts";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About me — Aman Keshri (Aman Kumar)",
-  "I’m Aman Keshri (Aman Kumar), a freelance full-stack developer in Bengaluru working across React, TypeScript, Rust, PostgreSQL and AWS. My experience, education, certifications and how I work.",
+  "I’m Aman Keshri (Aman Kumar), a software engineer at CodeApto in Bengaluru working across React, TypeScript, Rust, PostgreSQL and AWS. My experience, education, certifications and how I work.",
 );
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
@@ -32,7 +31,7 @@ const principles = [
 ];
 
 const facts = [
-  { n: String(plates.length + prints.length + Object.keys(fresh).length), label: "PROJECTS BUILT" },
+  { n: String(projectCount), label: "PROJECTS BUILT" },
   { n: String(experience.length), label: "ENGINEERING ROLES SINCE 2025" },
   { n: "B.E.", label: "COMPUTER SCIENCE, CLASS OF 2025" },
   { n: "3rd", label: "PLACE AT CODEATHON 2023" },
@@ -54,7 +53,7 @@ export default function AboutPage() {
           <PageHead
             kicker="ABOUT ✺ WHO YOU’D WORK WITH"
             title="Hello, I’m *Aman.*"
-            lede="I’m Aman Keshri, a freelance full-stack developer in Bengaluru. I like owning a feature end to end: the business problem, the data model, the interface, the API and the AWS it runs on."
+            lede="I’m Aman Keshri, a software engineer at CodeApto in Bengaluru. I like owning a feature end to end: the business problem, the data model, the interface, the API and the AWS it runs on."
           >
             <Melt
               className={styles.more}
@@ -84,6 +83,7 @@ export default function AboutPage() {
                 <Drip as="p" className={`mono ${styles.when}`} text={`${r.period.toUpperCase()} · ${r.place.toUpperCase()}`} />
                 <Wobble as="h3" className={`disp ${styles.org}`} text={r.org} melt={0.12} />
                 <p className={styles.title}>{r.title}</p>
+                {r.note && <p className={styles.note}>{r.note}</p>}
                 <ul role="list" className={styles.points}>
                   {r.points.map((pt) => <li key={pt}><Melt as="span" className="pt" text={pt} /></li>)}
                 </ul>

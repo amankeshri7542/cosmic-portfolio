@@ -4,6 +4,8 @@ import { Drip, Melt, Wobble } from "@/components/acid/Text";
 import { Icon } from "@/components/acid/Ambient";
 import { PaletteHalo } from "@/components/acid/PaletteHalo";
 import type { IconName } from "@/components/acid/icons";
+import { projectCount } from "@/content/counts";
+import { profile } from "@/content/profile";
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
@@ -17,7 +19,7 @@ const burst =
   "60.0,2.0 66.5,10.4 75.0,4.0 79.1,13.8 89.0,9.8 90.4,20.3 101.0,19.0 99.7,29.6 110.2,31.0 106.2,40.9 116.0,45.0 109.6,53.5 118.0,60.0 109.6,66.5 116.0,75.0 106.2,79.1 110.2,89.0 99.7,90.4 101.0,101.0 90.4,99.7 89.0,110.2 79.1,106.2 75.0,116.0 66.5,109.6 60.0,118.0 53.5,109.6 45.0,116.0 40.9,106.2 31.0,110.2 29.6,99.7 19.0,101.0 20.3,90.4 9.8,89.0 13.8,79.1 4.0,75.0 10.4,66.5 2.0,60.0 10.4,53.5 4.0,45.0 13.8,40.9 9.8,31.0 20.3,29.6 19.0,19.0 29.6,20.3 31.0,9.8 40.9,13.8 45.0,4.0 53.5,10.4";
 
 const stats = [
-  { n: "14", label: "PROJECTS BUILT" },
+  { n: String(projectCount), label: "PROJECTS BUILT" },
   { n: "2×", label: "AWS CERTIFIED" },
   { n: "3", label: "ENGINEERING ROLES SINCE 2025" },
   { n: "3", label: "LANGUAGES MY AI SPEAKS: HINDI, ENGLISH, HINGLISH" },
@@ -25,21 +27,21 @@ const stats = [
 
 export function Hero() {
   return (
-    <section className="hero sec in vis" data-sec="top" aria-labelledby="hero-name">
+    <section className="hero sec in vis live" data-sec="top" aria-labelledby="hero-name">
       <div className="blob a" aria-hidden="true" />
       <div className="blob b" aria-hidden="true" />
       <div className="blob c" aria-hidden="true" />
       <div className="wrap">
         <div className="hero-row">
           <div className="hero-copy">
-            <Drip as="p" className="kicker" style={{ color: "var(--c2)" }} text="FREELANCE FULL-STACK DEVELOPER · BENGALURU, INDIA" />
+            <Drip as="p" className="kicker" style={{ color: "var(--c2)" }} text="SOFTWARE ENGINEER · CODEAPTO · BENGALURU, INDIA" />
             <Wobble
               as="h1"
               id="hero-name"
               className="name"
               text={["Aman", "Keshri"]}
               lineClasses={["", "outline"]}
-              label="Aman Keshri (Aman Kumar), freelance full-stack developer"
+              label="Aman Keshri (Aman Kumar), software engineer at CodeApto"
             />
             <p className="disp hero-line">
               I build{" "}
@@ -61,9 +63,12 @@ export function Hero() {
               text="The interface, the API, the data model and the cloud it runs on, with applied AI where it earns its place. Colourful on the outside, boringly reliable on the inside."
             />
             <div className="row">
-              <a href="#brief" className="cta cta-main">Start a project <span aria-hidden="true">→</span></a>
-              <a href="#work" className="cta cta-ghost">See my work</a>
+              <a href="#work" className="cta cta-main">See my work <span aria-hidden="true">→</span></a>
+              <a href={profile.resume} className="cta cta-ghost">Resume (PDF)</a>
             </div>
+            <p className="hero-side">
+              Open to select freelance projects. <a href="#brief">Start a brief <span aria-hidden="true">→</span></a>
+            </p>
           </div>
           <PaletteHalo>
             <span className="rings" aria-hidden="true" />
@@ -84,7 +89,7 @@ export function Hero() {
                 </defs>
                 <polygon className="burst" points={burst} />
                 <text className="bt">
-                  <textPath href="#bdg" textLength="236" lengthAdjust="spacing">OPEN FOR PROJECTS ✺ OPEN FOR PROJECTS ✺</textPath>
+                  <textPath href="#bdg" textLength="236" lengthAdjust="spacing">OPEN TO SELECT PROJECTS ✺ SAY HELLO ✺</textPath>
                 </text>
                 <text x="60" y="71" className="bc">✺</text>
               </svg>
@@ -130,7 +135,7 @@ export function Drips({ lime = false }: { lime?: boolean }) {
   const w = [22, 16, 27, 18, 25, 15, 29, 20, 17, 26, 19, 23, 14, 28, 21, 24];
   const h = [64, 41, 88, 52, 76, 35, 95, 47, 58, 82, 39, 70, 44, 90, 55, 66];
   return (
-    <div className={lime ? "drips lime" : "drips"} aria-hidden="true">
+    <div className={lime ? "drips lime sec" : "drips"} data-sec={lime ? "drips" : undefined} aria-hidden="true">
       {w.map((wd, i) => {
         const d = `${(-((i * 37) % 55) / 10).toFixed(1)}s`;
         return (

@@ -15,13 +15,13 @@ import { JsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/content/profile";
 import Image from "next/image";
 
-const title = "Aman Keshri (Aman Kumar) — freelance full-stack developer, Bengaluru";
+const title = "Aman Keshri (Aman Kumar) — software engineer, Bengaluru";
 
 export const metadata: Metadata = {
   ...pageMetadata(
     "/",
     title,
-    "I’m Aman Keshri (Aman Kumar), a freelance full-stack developer in Bengaluru. I build web apps, APIs, AWS cloud and AI assistants end to end with React, Next.js, Node.js, Rust and PostgreSQL.",
+    "I’m Aman Keshri (Aman Kumar), a software engineer at CodeApto in Bengaluru. I build web apps, APIs, AWS cloud and AI assistants end to end with React, Next.js, Node.js, Rust and PostgreSQL, and take on select freelance projects.",
   ),
   title: { absolute: title },
 };
@@ -78,7 +78,7 @@ export default function Home() {
                   <Drip className="disp proj-t" text={p.title} />
                   <Melt as="span" className="proj-d" text={p.description} />
                   <span className="mono proj-s">{p.tech.join(" · ")}</span>
-                  <span className="go">{p.href ? "Open live ↗" : "Architecture project →"}</span>
+                  <span className="go">{p.href ? `${p.hrefLabel ?? "Open live"} ↗` : "Architecture project →"}</span>
                 </span>
               </a>
             ))}

@@ -26,7 +26,7 @@ export function SiteFooter() {
         </div>
         <div className={styles.colophon}>
           <p className="label">
-            © {built.slice(0, 4) || "2026"} Aman Kumar Keshri · freelance full-stack developer · Bengaluru, India
+            © {built.slice(0, 4) || "2026"} Aman Kumar Keshri · software engineer at CodeApto · Bengaluru, India
           </p>
           <p className="label">Set in Unbounded, Shrikhand, Space Grotesk and Space Mono. Motion respects your reduced-motion setting.</p>
           <p className={`label ${styles.build}`}>
