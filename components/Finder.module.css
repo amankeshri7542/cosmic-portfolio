@@ -80,12 +80,14 @@
     }
   }
 
+  .sheetDial { display: none; }
   .search { display: grid; gap: 0.4rem; }
   @media (max-width: 860px) {
     /* A menu first: the links, then a search that only lists results once you type. */
     .primary { padding-right: 3.6rem; }
     .primary a { display: flex; align-items: center; min-height: 52px; }
     .search { padding-right: 0; }
+    .sheetDial { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.4rem; border-block: 1px solid var(--line); }
     .results[data-idle] { display: none; }
     .help { display: none; }
   }

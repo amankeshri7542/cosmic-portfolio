@@ -35,14 +35,6 @@
   .build { color: var(--ink-3); }
   .build code { font-size: 1em; }
   .switches { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
-  .switches :global(.motion-t) {
-    min-height: 44px;
-    color: var(--ink-3);
-    font: 400 12px var(--font-mono);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .switches :global(.motion-t):hover { color: var(--paper); }
   /* the easter egg lives down here, away from the call to action; its terminal opens upward */
   .egg :global(.term) { top: auto; bottom: calc(100% + 12px); left: 0; right: auto; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }

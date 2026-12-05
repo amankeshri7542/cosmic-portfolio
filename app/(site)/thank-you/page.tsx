@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { terms } from "@/content/services";
-import { Ambient } from "@/components/acid/Ambient";
+import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 
 export const metadata: Metadata = { title: "Message sent", robots: { index: false, follow: false } };
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Message sent", robots: { index: fals
 export default function ThankYou() {
   return (
     <div className="lab">
-      <Ambient />
+      <TopStage />
       <div className="shell short-page">
         <PageHead
           kicker="CONTACT ✺ DELIVERED, 0 RECORDS LOST"

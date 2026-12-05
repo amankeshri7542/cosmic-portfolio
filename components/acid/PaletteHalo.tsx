@@ -1,11 +1,14 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useRootData } from "./useRootData";
 
-/** The portrait is a button: each tap rotates the four inks of the whole site. Remembered on this device. */
+/** The portrait is a button: each tap turns the five inks of the whole site one place round, and the mandala
+ *  throws its petals outward for a moment. The choice is remembered on this device. */
 export function PaletteHalo({ children }: { children: ReactNode }) {
   const pal = Number(useRootData("pal")) || 0;
+  const [burst, setBurst] = useState(false);
+  const timer = useRef(0);
 
   function shift() {
     const next = (pal + 1) % 4;
@@ -14,21 +17,18 @@ export function PaletteHalo({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem("pal", String(next));
     } catch {}
+    setBurst(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setBurst(false), 900);
   }
 
   return (
     <div className="halo-wrap">
-      <button type="button" className="halo" onClick={shift}>
+      <button type="button" className={burst ? "halo burst" : "halo"} onClick={shift}>
         {children}
         <span className="sr">: Shift the colours of the page ({pal + 1} of 4)</span>
       </button>
-      <p className="hint scrawl">
-        <svg className="arrow" viewBox="0 0 70 44" width="70" height="44" aria-hidden="true">
-          <path pathLength={1} d="M64 38 C 52 40, 30 36, 22 22 C 16 12, 14 8, 12 4" />
-          <path pathLength={1} d="M4 12 L12 3 L19 13" />
-        </svg>
-        Tap my face to shift the colours ({pal + 1}/4)
-      </p>
+      <p className="hint halo-hint">Tap my face to shift the colours ({pal + 1}/4)</p>
     </div>
   );
 }

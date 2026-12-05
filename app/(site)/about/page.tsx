@@ -5,7 +5,9 @@ import Image from "next/image";
 import { credentials, education, experience, profile, stack, SITE_URL } from "@/content/profile";
 import { JsonLd, pageMetadata, personId } from "@/lib/seo";
 import { Tulsi } from "@/components/about/Tulsi";
-import { Ambient, Icon } from "@/components/acid/Ambient";
+import { Icon } from "@/components/acid/Icon";
+import { Mandala } from "@/components/acid/Ornaments";
+import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 import { PaletteHalo } from "@/components/acid/PaletteHalo";
 import { Drip, Melt, Wobble } from "@/components/acid/Text";
@@ -47,7 +49,7 @@ const layerIcons: Partial<Record<string, IconName>> = {
 export default function AboutPage() {
   return (
     <div className="lab">
-      <Ambient />
+      <TopStage />
       <div className="wrap">
         <div className={styles.head}>
           <PageHead
@@ -66,9 +68,9 @@ export default function AboutPage() {
           </PageHead>
           <div className={styles.portrait}>
             <PaletteHalo>
-              <span className="rings" aria-hidden="true" />
+              <Mandala />
               <span className="portrait">
-                <Image src="/about/aman-halo.webp" alt="Portrait of Aman Kumar Keshri" width={480} height={480} priority sizes="(max-width: 600px) 56vw, 320px" />
+                <Image src="/about/aman-halo.webp" alt="Portrait of Aman Kumar Keshri" width={480} height={480} priority fetchPriority="high" sizes="(max-width: 600px) 44vw, 250px" />
               </span>
             </PaletteHalo>
           </div>
@@ -176,17 +178,17 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section aria-labelledby="quiet-title" className={`sec block ${styles.quiet}`} data-sec="contact">
+        {/* The quiet part. Plain words and one small sprig of tulsi: no effects, nothing that moves. */}
+        <section aria-labelledby="quiet-title" className={`block ${styles.quiet}`}>
           <div className={styles.sprig}>
-            <span className={styles.glow} aria-hidden="true" />
             <Tulsi />
           </div>
           <div className={styles.quietText}>
-            <Drip as="h2" id="quiet-title" className="kicker" text="UNDERNEATH ✺ THE QUIET PART" />
+            <h2 id="quiet-title" className={styles.quietK}>Underneath, the quiet part</h2>
             <p className={styles.ram}>
               Beyond the complexity, <span lang="hi">राम</span> — Ram Naam — is my quieter centre.
             </p>
-            <Melt className="body-p" text="Curiosity in the work, a constant underneath it. Still learning. Still looking up." />
+            <p className={styles.quietP}>Curiosity in the work, a constant underneath it. Still learning. Still looking up.</p>
           </div>
         </section>
 

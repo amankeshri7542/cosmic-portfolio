@@ -22,39 +22,41 @@
     align-items: center;
     gap: 12px 24px;
   }
-  .mark {
-    font: 900 20px var(--font-display);
-    letter-spacing: -0.04em;
-    color: var(--paper);
-    text-decoration: none;
-    padding: 10px 4px;
-  }
-  .mark span { color: var(--c2); }
-  .mark:hover { color: var(--c1); text-decoration: none; }
-  .nav { display: flex; gap: 4px 20px; margin-right: auto; }
+  .mark { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--paper); }
+  .mark svg { display: block; fill: currentColor; }
+  .mark .dot { fill: var(--c2); }
+  .mark .eye { fill: var(--prussian); }
+  .mark:hover { color: var(--c1); }
+  .nav { display: flex; gap: 4px 24px; margin-inline: auto; }
   .nav a {
     position: relative;
-    padding: 12px 4px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
     color: var(--paper);
-    font: 700 13px var(--font-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font: 500 14px var(--font-text);
     text-decoration: none;
-    transition: color 0.2s;
   }
-  .nav a:hover, .nav a[aria-current="page"] { color: var(--c1); }
-  .nav a[aria-current="page"]::after {
+  /* the underline is the only thing that moves in the header */
+  .nav a::after {
     content: "";
     position: absolute;
-    left: 4px; right: 4px; bottom: 6px;
-    height: 3px;
-    border-radius: 3px;
+    left: 2px; right: 2px; bottom: 9px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--c2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
   }
-  .tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-  .hire { min-height: 44px; padding: 0 20px; font-size: 13px; box-shadow: 4px 4px 0 var(--paper); }
+  .nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
+  .nav a[aria-current="page"] { color: var(--c1); }
+  .tools { display: flex; align-items: center; gap: 12px; }
+  .hire { min-height: 44px; padding: 0 18px; font-size: 13px; border-width: 1px; border-color: #0A0A0F; box-shadow: 4px 4px 0 #000; }
+  .hire:hover { box-shadow: 2px 2px 0 #000; }
   /* Tablets and phones: nav links move into the Menu sheet, so the top bar is just logo, Menu and the
      call to action. Keep 860px in step with Finder.module.css. */
-  @media (max-width: 860px) { .nav { display: none; } }
+  @media (max-width: 860px) { .nav, .dial { display: none; } .tools { margin-left: auto; } }
   @media (max-width: 420px) { .tools { gap: 6px; } .hire { padding: 0 14px; } }
 }

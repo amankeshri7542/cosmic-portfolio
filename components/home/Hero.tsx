@@ -1,56 +1,31 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { Drip, Melt, Wobble } from "@/components/acid/Text";
-import { Icon } from "@/components/acid/Ambient";
+import { LiquidField } from "@/components/acid/LiquidField";
+import { Mandala } from "@/components/acid/Ornaments";
 import { PaletteHalo } from "@/components/acid/PaletteHalo";
-import type { IconName } from "@/components/acid/icons";
 import { projectCount } from "@/content/counts";
 import { profile } from "@/content/profile";
 
-type Vars = CSSProperties & Record<`--${string}`, string>;
-
-const orbit: { icon?: IconName; word?: string }[] = [
-  { icon: "react" }, { icon: "nextdotjs" }, { icon: "typescript" }, { icon: "nodedotjs" },
-  { icon: "rust" }, { icon: "postgresql" }, { icon: "docker" }, { word: "AWS" },
-];
-
-// Burst points for the "open for projects" badge (a 24-point star, precomputed).
-const burst =
-  "60.0,2.0 66.5,10.4 75.0,4.0 79.1,13.8 89.0,9.8 90.4,20.3 101.0,19.0 99.7,29.6 110.2,31.0 106.2,40.9 116.0,45.0 109.6,53.5 118.0,60.0 109.6,66.5 116.0,75.0 106.2,79.1 110.2,89.0 99.7,90.4 101.0,101.0 90.4,99.7 89.0,110.2 79.1,106.2 75.0,116.0 66.5,109.6 60.0,118.0 53.5,109.6 45.0,116.0 40.9,106.2 31.0,110.2 29.6,99.7 19.0,101.0 20.3,90.4 9.8,89.0 13.8,79.1 4.0,75.0 10.4,66.5 2.0,60.0 10.4,53.5 4.0,45.0 13.8,40.9 9.8,31.0 20.3,29.6 19.0,19.0 29.6,20.3 31.0,9.8 40.9,13.8 45.0,4.0 53.5,10.4";
-
-const stats = [
-  { n: String(projectCount), label: "PROJECTS BUILT" },
-  { n: "2×", label: "AWS CERTIFIED" },
-  { n: "3", label: "ENGINEERING ROLES SINCE 2025" },
-  { n: "3", label: "LANGUAGES MY AI SPEAKS: HINDI, ENGLISH, HINGLISH" },
-];
-
+/** The hero: a chrome name over the marbled field, and the portrait in a mandala that carries the stack. */
 export function Hero() {
   return (
-    <section className="hero sec in vis live" data-sec="top" aria-labelledby="hero-name">
-      <div className="blob a" aria-hidden="true" />
-      <div className="blob b" aria-hidden="true" />
-      <div className="blob c" aria-hidden="true" />
+    <section className="hero stage sec in vis live" data-sec="top" aria-labelledby="hero-name">
+      <LiquidField />
       <div className="wrap">
         <div className="hero-row">
           <div className="hero-copy">
-            <Drip as="p" className="kicker" style={{ color: "var(--c2)" }} text="SOFTWARE ENGINEER · CODEAPTO · BENGALURU, INDIA" />
+            <Drip as="p" className="kicker tagk" text="SOFTWARE ENGINEER · CODEAPTO · BENGALURU" />
             <Wobble
               as="h1"
               id="hero-name"
-              className="name"
+              className="name chrome"
               text={["Aman", "Keshri"]}
-              lineClasses={["", "outline"]}
+              melt={0.14}
+              echo
               label="Aman Keshri (Aman Kumar), software engineer at CodeApto"
             />
-            <p className="disp hero-line">
-              I build{" "}
-              <span className="roller" aria-hidden="true">
-                <span>web apps</span><span>APIs</span><span>cloud setups</span><span>AI assistants</span><span>web apps</span>
-              </span>
-              <span className="sr">web apps, APIs, cloud setups and AI assistants</span>
-              <br />
-              end to end, from the shop counter to{" "}
+            <p className="hero-claim">
+              I build <em>full-stack products</em> end to end, from the shop counter to{" "}
               <span className="circ">
                 the cloud.
                 <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
@@ -64,69 +39,30 @@ export function Hero() {
             />
             <div className="row">
               <a href="#work" className="cta cta-main">See my work <span aria-hidden="true">→</span></a>
-              <a href={profile.resume} className="cta cta-ghost">Resume (PDF)</a>
+              <a href={profile.resume} className="cta cta-ghost">Resume</a>
             </div>
             <p className="hero-side">
-              Open to select freelance projects. <a href="#brief">Start a brief <span aria-hidden="true">→</span></a>
+              <a href="#brief"><span aria-hidden="true">≡</span> Open to select freelance projects</a>
             </p>
           </div>
           <PaletteHalo>
-            <span className="rings" aria-hidden="true" />
-            <span className="orbit" aria-hidden="true">
-              {orbit.map((o, i) => (
-                <i key={i} style={{ "--a": `${i * 45}deg`, "--oc": `var(--c${(i % 4) + 1})` } as Vars}>
-                  {o.icon ? <Icon name={o.icon} /> : o.word}
-                </i>
-              ))}
-            </span>
+            <Mandala />
             <span className="portrait">
-              <Image src="/about/aman-halo.webp" alt="Portrait of Aman Kumar Keshri" width={480} height={480} priority sizes="(max-width: 600px) 56vw, 320px" />
-            </span>
-            <span className="badge" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="128" height="128">
-                <defs>
-                  <path id="bdg" d="M60 60 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-                </defs>
-                <polygon className="burst" points={burst} />
-                <text className="bt">
-                  <textPath href="#bdg" textLength="236" lengthAdjust="spacing">OPEN TO SELECT PROJECTS ✺ SAY HELLO ✺</textPath>
-                </text>
-                <text x="60" y="71" className="bc">✺</text>
-              </svg>
+              <Image src="/about/aman-halo.webp" alt="Portrait of Aman Kumar Keshri" width={480} height={480} priority fetchPriority="high" sizes="(max-width: 600px) 44vw, 250px" />
             </span>
           </PaletteHalo>
         </div>
-        <div className="stats">
-          {stats.map((s, i) => (
-            <div className="stat" key={s.label}>
-              <Drip className="disp stat-n" style={{ color: `var(--c${i + 1})` }} text={s.n} />
-              <Drip className="mono stat-l" text={s.label} />
-            </div>
-          ))}
-        </div>
+        <ul className="facts" role="list">
+          <li className="fact">AWS Certified<br />Solutions Architect</li>
+          <li className="fact">Software Engineer at<br /><b className="fact-a">CodeApto</b></li>
+          <li className="fact">
+            <Drip className="disp fact-n" text={String(projectCount)} />
+            projects built
+          </li>
+          <li className="fact">My AI speaks<br /><b className="fact-b">Hindi, English and Hinglish</b></li>
+        </ul>
       </div>
     </section>
-  );
-}
-
-/** Two tilted marquee bands, then a row of paint drips. */
-export function Marquees() {
-  const a = ["WEB APPS", "BACKENDS & APIs", "AWS CLOUD", "AI ASSISTANTS", "DASHBOARDS", "REAL-TIME"];
-  const b = ["REACT", "NEXT.JS", "RUST", "NODE.JS", "POSTGRESQL", "AWS", "DOCKER", "RAG"];
-  return (
-    <div className="sec" data-sec="bands" aria-hidden="true">
-      <div className="marquee">
-        <div className="track">
-          {[...a, ...a].map((t, i) => <span key={i}>{t} <i>✺</i></span>)}
-        </div>
-      </div>
-      <div className="marquee alt">
-        <div className="track">
-          {[...b, ...b].map((t, i) => <span key={i}>{t} <i>✦</i></span>)}
-        </div>
-      </div>
-      <Drips />
-    </div>
   );
 }
 

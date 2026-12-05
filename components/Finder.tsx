@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { TripDial } from "./acid/TripDial";
 import styles from "./Finder.module.css";
 
 export type Destination = { href: string; label: string; hint: string };
@@ -95,6 +96,10 @@ export function Finder({ destinations, primary }: { destinations: Destination[];
               <a key={d.href} href={d.href} onClick={(e) => { e.preventDefault(); go(d.href); }}>{d.label}</a>
             ))}
           </nav>
+          <div className={styles.sheetDial}>
+            <span className="label">Motion</span>
+            <TripDial className="big" />
+          </div>
           <div className={styles.search}>
             <label htmlFor={`${listId}-q`} className="label">Find a page, project or note</label>
             <input

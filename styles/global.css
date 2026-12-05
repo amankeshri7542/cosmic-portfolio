@@ -4,24 +4,26 @@
 @layer tokens {
   :root {
     /* Colourful lab: four inks that rotate (tap the portrait), on near-black. --c1…--c4 are animatable. */
-    --c1: #D4FF3A;
-    --c2: #FF4FD8;
-    --c3: #7B90FF;
-    --c4: #FF8A3D;
-    --deep: #06060A;
-    --prussian: #0A0A0F; /* page ground (name kept for component compatibility) */
-    --sheet: #13131B; /* raised panels */
-    --wash: #1E1E2A; /* hover / strong panel */
-    --paper: #F5F2EA; /* solid buttons, focus, brightest text */
+    --c1: #E7FF66; /* lime */
+    --c2: #EA3FC5; /* rani pink */
+    --c3: #72A4F8; /* periwinkle */
+    --c4: #FF6C24; /* orange */
+    --c5: #3FD0C4; /* peacock teal */
+    --deep: #050407;
+    --prussian: #080709; /* page ground (name kept for component compatibility) */
+    --aubergine: #140A18; /* the ground under the liquid field */
+    --sheet: #121018; /* raised panels */
+    --wash: #1D1826; /* hover / strong panel */
+    --paper: #F7F5F8; /* solid buttons, focus, brightest text */
     --saffron: var(--c1); /* the action colour now follows the palette */
     --saffron-soft: color-mix(in oklab, var(--c1) 16%, transparent);
     --ok: #7CFF6B;
     --ferric: #FFC93C; /* pending, uncommitted, waiting */
     --fail: #FF6B7A;
 
-    --ink: #F5F2EA;
-    --ink-2: #CFCBC2;
-    --ink-3: #A9A59C;
+    --ink: #F7F5F8;
+    --ink-2: #D0CCD8;
+    --ink-3: #AAA5B1;
     --line: color-mix(in oklab, #ffffff 12%, transparent);
     --line-strong: color-mix(in oklab, #ffffff 24%, transparent);
     --ground: var(--prussian);
@@ -58,12 +60,12 @@
   :root {
     --code-foreground: #e6eaf1;
     --code-background: transparent;
-    --code-token-constant: #FF8A3D;
-    --code-token-string: #D4FF3A;
+    --code-token-constant: #FF6C24;
+    --code-token-string: #E7FF66;
     --code-token-comment: #6f7c90;
-    --code-token-keyword: #FF4FD8;
+    --code-token-keyword: #EA3FC5;
     --code-token-parameter: #e6eaf1;
-    --code-token-function: #7B90FF;
+    --code-token-function: #72A4F8;
     --code-token-string-expression: #9fe0c0;
     --code-token-punctuation: #8a96a8;
     --code-token-link: #8cc4ff;

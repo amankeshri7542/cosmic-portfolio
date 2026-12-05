@@ -2,17 +2,19 @@
    Motion is gated: animations only run inside sections that are on screen (.sec.vis, set by SiteMotion),
    stop with the "Pause motion" switch (html[data-motion="off"]) and with prefers-reduced-motion. */
 
-@property --c1 { syntax: "<color>"; inherits: true; initial-value: #D4FF3A; }
-@property --c2 { syntax: "<color>"; inherits: true; initial-value: #FF4FD8; }
-@property --c3 { syntax: "<color>"; inherits: true; initial-value: #7B90FF; }
-@property --c4 { syntax: "<color>"; inherits: true; initial-value: #FF8A3D; }
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #E7FF66; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #EA3FC5; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #72A4F8; }
+@property --c4 { syntax: "<color>"; inherits: true; initial-value: #FF6C24; }
+@property --c5 { syntax: "<color>"; inherits: true; initial-value: #3FD0C4; }
 
 @layer components {
-  html { transition: --c1 0.9s, --c2 0.9s, --c3 0.9s, --c4 0.9s; }
+  html { transition: --c1 0.9s, --c2 0.9s, --c3 0.9s, --c4 0.9s, --c5 0.9s; }
   @media (hover: none) { html { transition: none; } }
-  html[data-pal="1"] { --c1: #FF4FD8; --c2: #7B90FF; --c3: #FF8A3D; --c4: #D4FF3A; }
-  html[data-pal="2"] { --c1: #7B90FF; --c2: #FF8A3D; --c3: #D4FF3A; --c4: #FF4FD8; }
-  html[data-pal="3"] { --c1: #FF8A3D; --c2: #D4FF3A; --c3: #FF4FD8; --c4: #7B90FF; }
+  /* Tapping the portrait turns the five inks one place round. */
+  html[data-pal="1"] { --c1: #EA3FC5; --c2: #72A4F8; --c3: #FF6C24; --c4: #3FD0C4; --c5: #E7FF66; }
+  html[data-pal="2"] { --c1: #72A4F8; --c2: #FF6C24; --c3: #3FD0C4; --c4: #E7FF66; --c5: #EA3FC5; }
+  html[data-pal="3"] { --c1: #FF6C24; --c2: #3FD0C4; --c3: #E7FF66; --c4: #EA3FC5; --c5: #72A4F8; }
 
   body { overflow-x: clip; }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
@@ -397,7 +399,7 @@
   @keyframes wob { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-0.07em) rotate(-4deg); } 75% { transform: translateY(0.05em) rotate(3.5deg); } }
   @keyframes melt { 0%, 48%, 100% { scale: 1 1; } 62% { scale: 0.97 1.16; } 74% { scale: 0.95 1.3; } 84% { scale: 0.98 1.22; } 93% { scale: 1 1.04; } }
   @keyframes meltw { 0%, 38%, 100% { transform: none; } 60% { transform: scale(0.97, 1.18) skewX(-5deg); } 76% { transform: scale(0.95, 1.26) skewX(4deg); } 88% { transform: scale(1, 1.06) skewX(0deg); } }
-  @keyframes settle { from { translate: 0 -0.42em; rotate: -8deg; } }
+  @keyframes settle { from { translate: 0 -0.28em; rotate: -6deg; } }
   @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(140px, -180px) scale(1.18); } }
   @keyframes twinkle { 0%, 100% { transform: rotate(0deg) scale(0.8); opacity: 0.18; } 50% { transform: rotate(180deg) scale(1.15); opacity: 0.5; } }
   @keyframes roll { 0%, 18% { transform: translateY(0); } 25%, 43% { transform: translateY(-100%); } 50%, 68% { transform: translateY(-200%); } 75%, 93% { transform: translateY(-300%); } 100% { transform: translateY(-400%); } }

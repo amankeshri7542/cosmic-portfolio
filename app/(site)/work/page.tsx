@@ -7,10 +7,12 @@ import { FanoutSim } from "@/components/sims/FanoutSim";
 import { ContactSheet } from "@/components/prints/ContactSheet";
 import { plates, prints } from "@/content/work";
 import { pageMetadata } from "@/lib/seo";
-import { Ambient } from "@/components/acid/Ambient";
+import { CheckerDrips, TruckBand } from "@/components/acid/Ornaments";
+import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 import { Drip } from "@/components/acid/Text";
-import { Head, ContactCard, Fresh } from "@/components/home/Sections";
+import { Blueprint, Head, ContactCard, Fresh } from "@/components/home/Sections";
+import { erp, fanout, p2p } from "@/components/home/art";
 import { projectCount, projectParts } from "@/content/counts";
 import { Drips } from "@/components/home/Hero";
 import styles from "./work.module.css";
@@ -22,17 +24,24 @@ export const metadata: Metadata = pageMetadata(
 );
 
 const cases = {
-  "hardware-erp": { sim: <CommitSim />, ink: 1, tryIt: "Try it: sell a bag, then pull the plug halfway. Or race two counters for the last bag." },
-  procurement: { sim: <GateSim />, ink: 2, tryIt: "Try it: release the PO as the requester. The server refuses. Then walk it through the gates." },
-  vartalaap: { sim: <FanoutSim />, ink: 3, tryIt: "Try it: knock B offline and send. Then switch to Promise.all and send again." },
+  "hardware-erp": {
+    sim: <CommitSim />, ink: 1, tryIt: "Try it: sell a bag, then pull the plug halfway. Or race two counters for the last bag.",
+    figure: <Blueprint wide fig={erp} caption="// one sale, every layer" tag="HARDWARE STORE ERP · SIMPLIFIED" label="Simplified diagram of the Hardware Store ERP: browser, CloudFront, an Express API, PostgreSQL on RDS for the sale transaction, and a BullMQ queue with a PDF worker writing to private S3." />,
+  },
+  procurement: {
+    sim: <GateSim />, ink: 2, tryIt: "Try it: release the PO as the requester. The server refuses. Then walk it through the gates.",
+    figure: <Blueprint fig={p2p} caption="// money only moves through gates" tag="PROCURE-TO-PAY · SIMPLIFIED" label="Simplified purchase-order states: draft, submitted, approved, PO released. Only an approver can approve, and rejected requests go back to draft." />,
+  },
+  vartalaap: {
+    sim: <FanoutSim />, ink: 3, tryIt: "Try it: knock B offline and send. Then switch to Promise.all and send again.",
+    figure: <Blueprint fig={fanout} caption="// one goes quiet, the rest still hear" tag="VARTALAAP · SIMPLIFIED" label="Simplified real-time fan-out: clients connect through API Gateway WebSockets with Cognito, a Lambda fans messages out, and a closed connection is recorded while the rest are delivered." />,
+  },
 } as const;
-
-const band = ["TRANSACTIONS", "ROW LOCKS", "STATE MACHINES", "ROLE CHECKS", "WEBSOCKETS", "FAN-OUT", "QUEUES", "RAG"];
 
 export default function WorkPage() {
   return (
     <div className="lab">
-      <Ambient />
+      <TopStage />
       <div className="wrap">
         <PageHead
           kicker="WORK ✺ CASE STUDIES & PROJECTS"
@@ -54,16 +63,13 @@ export default function WorkPage() {
         </PageHead>
       </div>
 
-      <div className="sec" data-sec="bands" aria-hidden="true">
-        <div className="marquee alt">
-          <div className="track">{[...band, ...band].map((t, i) => <span key={i}>{t} <i>✦</i></span>)}</div>
-        </div>
-      </div>
+      <TruckBand words={["POKE", "BREAK", "RESET", "REPEAT"]} />
+      <CheckerDrips />
 
       <div className="wrap">
         {plates.map((p) => {
           const c = cases[p.id];
-          return <Plate key={p.id} plate={p} instrument={c.sim} ink={c.ink} tryIt={c.tryIt} />;
+          return <Plate key={p.id} plate={p} instrument={c.sim} ink={c.ink} tryIt={c.tryIt} figure={c.figure} />;
         })}
 
         <Fresh n="✦" />

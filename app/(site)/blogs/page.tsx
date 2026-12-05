@@ -4,7 +4,7 @@ import { getPublishedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/post-types";
 import { JsonLd, pageMetadata, personId } from "@/lib/seo";
 import { SITE_URL } from "@/content/profile";
-import { Ambient } from "@/components/acid/Ambient";
+import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 import { Drip, Melt } from "@/components/acid/Text";
 import { Drips } from "@/components/home/Hero";
@@ -13,7 +13,7 @@ import styles from "./blogs.module.css";
 
 export const metadata: Metadata = pageMetadata(
   "/blogs",
-  "Blog — notes on software, data and the cloud",
+  "Notes — software, data and the cloud",
   "I’m Aman Kumar, and I write about databases, transactions, serverless systems on AWS and the decisions behind working software.",
 );
 
@@ -23,10 +23,10 @@ export default async function BlogIndex() {
   const studies = posts.filter((p) => p.sample);
   return (
     <div className="lab">
-    <Ambient />
+    <TopStage />
     <div className={`shell ${styles.page}`}>
       <PageHead
-        kicker="BLOG ✺ NOTES & ARTICLES"
+        kicker="NOTES ✺ ARTICLES & STUDIES"
         title="Notes from the *workbench.*"
         lede="Databases, transactions, serverless systems and the decisions behind software that keeps working. Written to be useful a year from now."
       >

@@ -156,13 +156,15 @@ test.describe("the home page", () => {
     await expect(stack.getByRole("button", { name: "Cloud", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("the case deck shuffles to the next study", async ({ page }) => {
+  test("all three case studies are on screen and lead to their study", async ({ page }) => {
     await page.goto("/");
     const work = page.locator("#work");
-    await expect(work.getByRole("heading", { level: 3, name: /Everything goes through/ })).toBeVisible();
-    await work.getByRole("button", { name: /Shuffle the deck/ }).click();
-    await expect(work.getByRole("heading", { level: 3, name: /Check the role/ })).toBeVisible();
-    await expect(work.getByRole("heading", { level: 3, name: /Everything goes through/ })).toBeHidden();
+    for (const thesis of [/Everything goes through/, /Check the role/, /One recipient goes quiet/]) {
+      await expect(work.getByRole("heading", { level: 3, name: thesis })).toBeVisible();
+    }
+    const links = work.getByRole("link", { name: /Read the case study/ });
+    await expect(links).toHaveCount(3);
+    await expect(links.nth(1)).toHaveAttribute("href", "/work#procurement");
   });
 
   test("the brief builder carries the picks to the contact form", async ({ page }) => {
@@ -175,15 +177,29 @@ test.describe("the home page", () => {
     await expect(page.getByRole("textbox", { name: "Message" })).toHaveValue(/admin dashboard/i);
   });
 
-  test("the portrait shifts the palette and the footer pauses motion", async ({ page }) => {
+  test("the portrait shifts the palette and the dial sets how much moves", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: /Shift the colours/ }).click();
     await expect(page.locator("html")).toHaveAttribute("data-pal", "1");
-    await page.getByRole("button", { name: "Pause motion" }).click();
+    const dial = page.locator("footer").getByRole("group", { name: "Motion" });
+    await dial.getByRole("button", { name: "Still" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+    // Still really is still: nothing on the page is left running.
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && !(a as CSSAnimation).animationName?.startsWith("ink")).length)).toBe(0);
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-pal", "1");
-    await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible();
+    await expect(page.locator("footer").getByRole("button", { name: "Still" })).toHaveAttribute("aria-pressed", "true");
+    await page.locator("footer").getByRole("button", { name: "Melt" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "melt");
+    await page.locator("footer").getByRole("button", { name: "Flow" }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-motion", /.+/);
+  });
+
+  test("the quiet block holds no effects", async ({ page }) => {
+    await page.goto("/");
+    const quiet = page.locator(".quiet");
+    await expect(quiet).toContainText("Ram Naam");
+    await expect(quiet.locator(".fx, .wob, .dr, .mw")).toHaveCount(0);
   });
 
   test("don't press: the page falls apart and rebuilds itself", async ({ page }) => {
@@ -200,7 +216,7 @@ test.describe("without JavaScript", () => {
   test("every section is still there and readable", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Aman Keshri/);
-    for (const id of ["#about", "#services", "#stack", "#work", "#brief", "#experience", "#contact"]) await expect(page.locator(id)).toBeVisible();
+    for (const id of ["#work", "#services", "#stack", "#builds", "#about", "#brief", "#contact"]) await expect(page.locator(id)).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Hello, I’m Aman." })).toBeVisible();
   });
 
@@ -221,7 +237,7 @@ test.describe("facts stay consistent", () => {
     const listed = (await page.locator("article[data-sec='work']").count()) + (await page.locator("#fresh a.feat").count()) + (await page.locator("#frames > li").count());
     await expect(page.locator(".page-head .hint")).toContainText(`${listed} projects in all`);
     await page.goto("/");
-    await expect(page.locator(".stat").first()).toContainText(String(listed));
+    await expect(page.locator(".fact-n")).toContainText(String(listed));
   });
 
   test("no shortened or redirecting project links", async ({ request }) => {

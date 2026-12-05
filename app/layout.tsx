@@ -1,5 +1,6 @@
 import "@/styles/global.css";
 import "@/styles/acid.css";
+import "@/styles/frame.css";
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "./fonts";
 import { SITE_URL, profile } from "@/content/profile";
@@ -28,11 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Before first paint: restore this visitor's palette and "Pause motion" choice, so nothing flashes. */}
+        {/* Before first paint: restore this visitor's palette and dial stop (Still / Flow / Melt), so nothing flashes. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var d=document.documentElement,p=localStorage.getItem('pal');if(p&&p!=='0')d.dataset.pal=p;if(localStorage.getItem('motion')==='off')d.dataset.motion='off'}catch(e){}})()",
+              "(function(){try{var d=document.documentElement,p=localStorage.getItem('pal');if(p&&p!=='0')d.dataset.pal=p;var m=localStorage.getItem('motion');if(m==='off'||m==='melt')d.dataset.motion=m}catch(e){}})()",
           }}
         />
       </head>

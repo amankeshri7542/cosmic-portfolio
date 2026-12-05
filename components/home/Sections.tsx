@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Drip, Melt, Wobble } from "@/components/acid/Text";
 import { experience, credentials, education, profile } from "@/content/profile";
-import { fresh, habits, homeFaq, processSteps, services, terms } from "@/content/services";
+import { caseHeads, fresh, habits, homeFaq, processSteps, services, terms } from "@/content/services";
+import { plates } from "@/content/work";
 import { getPublishedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/post-types";
-import { erp, homeArt, sysArt, type Figure } from "./art";
+import { homeArt, sysArt, type Figure } from "./art";
 
-/** A numbered section head: outlined number, kicker pill and a wobbling heading. */
-export function Head({ n, kicker, title, id, flip, size, hint }: { n: string; kicker: string; title: string | string[]; id: string; flip?: boolean; size?: "xl" | "sm"; hint?: string }) {
+/** A numbered section head: outlined number, kicker pill and a wobbling heading.
+ *  Leave `n` out and the page counts its own sections, so the numbers can never drift from the order. */
+export function Head({ n = "auto", kicker, title, id, flip, size, hint }: { n?: string; kicker: string; title: string | string[]; id: string; flip?: boolean; size?: "xl" | "sm"; hint?: string }) {
   return (
     <div className={flip ? "hd flip" : "hd"} data-n={n}>
       <Drip as="p" className="kicker" text={kicker} />
@@ -27,10 +29,63 @@ export function Blueprint({ fig, caption, tag, label, wide }: { fig: Figure; cap
   );
 }
 
+/** The three case studies, all on screen at once: the first across the full width, two beneath it. */
+export function Cases() {
+  const inks = [1, 3, 5];
+  return (
+    <div className="cases">
+      {plates.map((p, i) => (
+        <article className={i === 0 ? "case2 wide" : "case2"} key={p.id} style={{ background: `var(--c${inks[i]})` }}>
+          <div className="col">
+            <div className="tags">
+              <span className="stamp">{p.status.toUpperCase()}</span>
+              {p.period && <span className="tag">{p.period.toUpperCase()}</span>}
+              <span className="tag">{i + 1} / {plates.length}</span>
+            </div>
+            <Wobble as="h3" className="disp case-t" text={caseHeads[p.id].thesis} />
+            <Drip as="p" className="mono case-n" text={`${p.name} · ${p.role}`} />
+            {i > 0 && <Melt className="case-l" text={p.lede} />}
+            <div className="tags">{p.stack.map((s) => <span className="tag soft" key={s}>{s}</span>)}</div>
+            <Link href={`/work#${p.id}`} className="cta cta-dark cta-sm">Read the case study <span aria-hidden="true">→</span></Link>
+          </div>
+          {i === 0 && (
+            <div className="col">
+              <Melt className="case-l" text={p.lede} />
+              {p.notes.slice(0, 2).map((note) => (
+                <div className="case-note" key={note.heading}>
+                  <span className="disp case-nh">{note.heading}</span>
+                  <Melt as="span" className="case-nb" text={note.body} />
+                </div>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** The quiet part. One small, still block: plain words, no effects, almost no decoration. */
+export function Quiet() {
+  return (
+    <aside className="quiet" aria-label="A personal note">
+      <p>
+        Beyond the complexity,
+        <br />
+        <span lang="hi">राम</span> — Ram Naam —
+        <br />
+        is my quieter centre.
+        <br />
+        Still learning. Still looking up.
+      </p>
+    </aside>
+  );
+}
+
 export function About() {
   return (
     <section className="sec block" data-sec="about" id="about" aria-labelledby="about-h">
-      <Head n="01" kicker="ABOUT ✺ WHO YOU’D WORK WITH" title="Hello, I’m *Aman.*" id="about-h" size="xl" />
+      <Head kicker="ABOUT ✺ WHO YOU’D WORK WITH" title="Hello, I’m *Aman.*" id="about-h" />
       <div className="grid-2">
         <Melt className="lead-p" text="I’m a software engineer at CodeApto in Bengaluru. I like owning a feature end to end: understanding the business problem, shaping the data, building the interface and the API, and running it on AWS." />
         <div className="col">
@@ -51,17 +106,7 @@ export function About() {
           </div>
         ))}
       </div>
-      <div className="ram">
-        <span lang="hi">राम</span>
-        <Melt text="Beyond the complexity, Ram Naam is my quieter centre. Curiosity in the work, a constant underneath it. Still learning. Still looking up." />
-      </div>
-      <Blueprint
-        wide
-        fig={erp}
-        caption="// one sale, every layer"
-        tag="HARDWARE STORE ERP · SIMPLIFIED"
-        label="Simplified diagram of the Hardware Store ERP: browser, CloudFront, an Express API, PostgreSQL on RDS for the sale transaction, and a BullMQ queue with a PDF worker writing to private S3."
-      />
+      <Quiet />
     </section>
   );
 }
@@ -70,7 +115,7 @@ export function Services() {
   return (
     <section className="sec block" data-sec="services" id="services" aria-labelledby="svc-h">
       <div className="row-head">
-        <Head n="03" kicker="SERVICES ✺ WHAT YOU CAN HIRE ME FOR" title={["One engineer,", "*every* layer"]} id="svc-h" />
+        <Head kicker="WHAT I DO ✺ ONE ENGINEER, EVERY LAYER" title={["One engineer,", "*every* layer"]} id="svc-h" />
         <Drip as="p" className="hint hover-only" text="Move over a card. It tilts toward you." />
       </div>
       <div className="grid-4">
@@ -88,14 +133,22 @@ export function Services() {
   );
 }
 
-export function Fresh({ n = "06" }: { n?: string }) {
-  const { systemLab: a, dreamHome: b, subhangi: c } = fresh;
+export function Fresh({ n }: { n?: string }) {
   return (
     <section className="sec block" data-sec="fresh" id="fresh" aria-labelledby="fresh-h">
       <div className="row-head">
         <Head n={n} kicker="FRESH BUILDS ✺ LIVE LINKS" title={["Fresh off", "the *build*"]} id="fresh-h" />
         <Drip as="p" className="hint hover-only" text="Hover: a server fails, the windows light up, the light moves." />
       </div>
+      <FreshCards />
+    </section>
+  );
+}
+
+/** The three fresh builds as cards with their own small scenes. */
+export function FreshCards() {
+  const { systemLab: a, dreamHome: b, subhangi: c } = fresh;
+  return (
       <div className="grid-fresh">
         <a className="feat wide" href={a.href} target="_blank" rel="noopener">
           <div className="art art-sys">
@@ -132,14 +185,13 @@ export function Fresh({ n = "06" }: { n?: string }) {
           </div>
         </a>
       </div>
-    </section>
   );
 }
 
 export function Experience() {
   return (
     <section className="sec block" data-sec="experience" id="experience" aria-labelledby="exp-h">
-      <Head n="02" kicker="EXPERIENCE ✺ SINCE FEB 2025" title="Where I’ve *built*" id="exp-h" flip />
+      <Head kicker="EXPERIENCE ✺ SINCE FEB 2025" title="Where I’ve *built*" id="exp-h" flip />
       <div>
         {experience.map((j, i) => (
           <details key={j.org} open={i === 0}>
@@ -170,10 +222,25 @@ export function Experience() {
   );
 }
 
+/** The four steps of a project, as a compact row under the brief builder. */
+export function Steps() {
+  return (
+    <ol className="grid-steps" role="list" aria-label="How a project runs">
+      {processSteps().map((s, i) => (
+        <li className="step" key={s.title}>
+          <Drip className="num" text={String(i + 1).padStart(2, "0")} />
+          <Drip className="disp step-t" text={s.title} />
+          <Melt as="span" className="step-b" text={s.body} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Process() {
   return (
     <section className="sec block" data-sec="proc" aria-labelledby="proc-h">
-      <Head n="09" kicker="PROCESS ✺ HOW WE’D WORK" title={["Four steps,", "*no* surprises"]} id="proc-h" />
+      <Head kicker="PROCESS ✺ HOW WE’D WORK" title={["Four steps,", "*no* surprises"]} id="proc-h" />
       <ol className="grid-steps" role="list">
         {processSteps().map((s, i) => (
           <li className="step" key={s.title}>
@@ -190,7 +257,7 @@ export function Process() {
 export function Faq() {
   return (
     <section className="sec block" data-sec="faq" aria-labelledby="faq-h">
-      <Head n="10" kicker="QUICK ANSWERS ✺ SIX OF THEM" title="Before you *ask*" id="faq-h" size="sm" />
+      <Head kicker="QUICK ANSWERS ✺ SIX OF THEM" title="Before you *ask*" id="faq-h" size="sm" />
       <div>
         {homeFaq.map((f, i) => (
           <details key={f.q} open={i === 0}>
@@ -215,7 +282,7 @@ export async function Writing() {
   return (
     <section className="sec block" data-sec="writing" id="writing" aria-labelledby="wr-h">
       <div className="row-head">
-        <Head n="11" kicker="WRITING ✺ FROM THE BLOG" title="Notes from the *workbench*" id="wr-h" size="sm" />
+        <Head kicker="WRITING ✺ FROM THE BLOG" title="Notes from the *workbench*" id="wr-h" size="sm" />
         <Link href="/blogs" className="go">All writing →</Link>
       </div>
       <div className="grid-3">

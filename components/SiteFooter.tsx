@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { Drip } from "./acid/Text";
-import { MotionToggle } from "./acid/MotionToggle";
+import { TripDial } from "./acid/TripDial";
 import { ChaosSwitch } from "./acid/ChaosSwitch";
 import { Inspect } from "./Inspect";
 import styles from "./SiteFooter.module.css";
@@ -28,12 +28,12 @@ export function SiteFooter() {
           <p className="label">
             © {built.slice(0, 4) || "2026"} Aman Kumar Keshri · software engineer at CodeApto · Bengaluru, India
           </p>
-          <p className="label">Set in Unbounded, Shrikhand, Space Grotesk and Space Mono. Motion respects your reduced-motion setting.</p>
+          <p className="label">Set in Unbounded, Shrikhand, Space Grotesk and Space Mono. The dial sets how much moves, and motion respects your reduced-motion setting.</p>
           <p className={`label ${styles.build}`}>
             build <code>{sha}</code>{built && <> · {built}</>} · served from bom1
           </p>
           <div className={styles.switches}>
-            <MotionToggle />
+            <TripDial className="big" />
             <Inspect sha={sha} />
             <div className={styles.egg}><ChaosSwitch /></div>
           </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Ambient } from "@/components/acid/Ambient";
+import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 
 export default function NotFound() {
@@ -10,7 +10,7 @@ export default function NotFound() {
       <SiteHeader />
       <main id="main">
         <div className="lab">
-          <Ambient />
+          <TopStage />
           <div className="shell short-page">
             <PageHead
               kicker="404 ✺ NOT FOUND"

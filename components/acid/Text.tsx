@@ -42,10 +42,12 @@ type WobbleProps = {
   /** Override what screen readers and search engines read (defaults to the text). */
   label?: string;
   lineClasses?: string[];
+  /** Draw four coloured outline echoes behind each line. They stay put while the letters wobble: tracers. */
+  echo?: boolean;
 };
 
 /** A heading whose letters wobble. Pass an array for explicit lines. */
-export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label, lineClasses }: WobbleProps) {
+export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label, lineClasses, echo }: WobbleProps) {
   const lines = Array.isArray(text) ? text : [text];
   const plain = lines.join(" ").replace(/\*/g, "");
   const rnd = seeded(plain);
@@ -54,6 +56,11 @@ export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label,
       <span className="sr">{label ?? plain}</span>
       {lines.map((line, n) => (
         <span className={cx("line", lineClasses?.[n])} aria-hidden="true" key={n}>
+          {echo && (
+            <span className="echoes">
+              {[1, 2, 3, 4].map((e) => <span key={e} className={`echo e${e}`}>{line.replace(/\*/g, "")}</span>)}
+            </span>
+          )}
           {line.split(" ").map((w, i, all) => {
             const accent = w.includes("*");
             const word = w.replace(/\*/g, "");

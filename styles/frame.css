@@ -1,0 +1,227 @@
+/* The frame (Acid v2): the marbled stage, the chrome name, the stack mandala, the truck-art band and the dripping
+   checkerboard. These are the loud outside. Paragraphs, navigation and buttons sit on calm panels and never move.
+   Motion follows the dial on <html>: data-motion="off" is Still, no attribute is Flow, "melt" is Melt. */
+
+@layer components {
+  /* ───────── palette inks for the SVG ornaments ───────── */
+  .f1 { fill: var(--c1); } .f2 { fill: var(--c2); } .f3 { fill: var(--c3); } .f4 { fill: var(--c4); } .f5 { fill: var(--c5); }
+  .fp { fill: var(--paper); } .fk { fill: #0A0A0F; }
+  .s1 { stroke: var(--c1); } .s2 { stroke: var(--c2); } .s3 { stroke: var(--c3); } .s4 { stroke: var(--c4); } .s5 { stroke: var(--c5); }
+  .sp { stroke: var(--paper); }
+  .ink { stroke: #080709; stroke-width: 2; }
+  .ink-t { stroke: #080709; stroke-width: 1.2; }
+  .dash { fill: none; stroke-width: 1.5; stroke-dasharray: 4 6; }
+
+  /* ───────── ground: rangoli dots and grain ───────── */
+  body::before {
+    background-image:
+      radial-gradient(color-mix(in srgb, var(--c2) 26%, transparent) 1.35px, transparent 1.9px),
+      radial-gradient(color-mix(in srgb, var(--c1) 16%, transparent) 1px, transparent 1.5px),
+      radial-gradient(color-mix(in srgb, var(--c1) 16%, transparent) 1px, transparent 1.5px),
+      radial-gradient(color-mix(in srgb, var(--c3) 18%, transparent) 1px, transparent 1.5px),
+      radial-gradient(color-mix(in srgb, var(--c3) 18%, transparent) 1px, transparent 1.5px),
+      radial-gradient(color-mix(in srgb, var(--c4) 18%, transparent) 1px, transparent 1.5px);
+    background-size: 48px 48px;
+    background-position: 0 0, 0 -12px, 0 12px, -12px 0, 12px 0, 24px 24px;
+  }
+  /* A still sheet of grain over everything: an image, never a live filter (those stutter in Safari). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  [data-paper="on"] body::after { display: none; }
+
+  /* ───────── the marbled stage ───────── */
+  /* A still version in CSS paints first; the canvas fades in over it once it has drawn a frame. */
+  .stage {
+    position: relative;
+    overflow: clip;
+    background-color: var(--aubergine);
+    background-image:
+      radial-gradient(48% 52% at 16% 22%, color-mix(in srgb, var(--c2) 62%, transparent), transparent 70%),
+      radial-gradient(52% 58% at 86% 30%, color-mix(in srgb, var(--c3) 58%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 54% 8%, color-mix(in srgb, var(--c4) 55%, transparent), transparent 70%),
+      radial-gradient(46% 44% at 32% 90%, color-mix(in srgb, var(--c1) 40%, transparent), transparent 70%),
+      radial-gradient(44% 42% at 90% 86%, color-mix(in srgb, var(--c2) 52%, transparent), transparent 70%);
+  }
+  .liquid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+  .liquid.ready { opacity: 0.94; }
+  /* the veil: darker where the words are, and a fade into the page at the bottom */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 60% at 24% 48%, rgba(8, 7, 9, 0.74) 0%, rgba(8, 7, 9, 0.36) 55%, rgba(8, 7, 9, 0.1) 100%),
+      linear-gradient(180deg, rgba(8, 7, 9, 0.5) 0%, rgba(8, 7, 9, 0.08) 30%, rgba(8, 7, 9, 0.22) 82%, rgba(8, 7, 9, 0.97) 100%);
+  }
+  .stage > .wrap { z-index: 2; }
+  @media (max-width: 900px) {
+    .stage::after { background: linear-gradient(180deg, rgba(8, 7, 9, 0.46) 0%, rgba(8, 7, 9, 0.28) 32%, rgba(8, 7, 9, 0.6) 62%, rgba(8, 7, 9, 0.97) 100%); }
+  }
+
+  /* the top of an inner page: the same field, fading into the page ground below the page head */
+  .top-stage { position: absolute; inset: 0 0 auto; height: min(88vh, 740px); z-index: 0; }
+  .top-stage::after {
+    background:
+      radial-gradient(ellipse 70% 62% at 24% 54%, rgba(8, 7, 9, 0.7) 0%, rgba(8, 7, 9, 0.32) 55%, rgba(8, 7, 9, 0.06) 100%),
+      linear-gradient(180deg, rgba(8, 7, 9, 0.42) 0%, rgba(8, 7, 9, 0.04) 26%, rgba(8, 7, 9, 0.2) 64%, var(--prussian) 100%);
+  }
+  .lab > .shell { position: relative; z-index: 1; }
+
+  /* ───────── hero ───────── */
+  .hero { padding: calc(var(--header-h) + 22px) 0 52px; }
+  .hero-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; justify-content: normal; gap: 24px 32px; padding-top: clamp(14px, 2.6vw, 34px); }
+  .hero-copy { flex: none; align-items: flex-start; gap: 22px; }
+  .tagk { display: inline-flex; padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--c1) 38%, transparent); border-radius: 20px; background: rgba(8, 7, 9, 0.72); color: var(--c1); font: 400 11px/16px var(--font-mono); letter-spacing: 0.1em; }
+  .hero-claim { margin: 0; max-width: 580px; font: 700 clamp(22px, 2.4vw, 34px) / 1.15 var(--font-text); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .hero-claim em { font-style: normal; color: var(--c1); }
+  .hero-lede { max-width: 540px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .hero-side { margin: -6px 0 0; }
+  .hero-side a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; color: var(--c1); font: 400 12px var(--font-mono); letter-spacing: 0.05em; text-decoration: none; }
+  .hero-side a:hover { text-decoration: underline; }
+  /* One column: name and title first, then the mandala, then the claim and the buttons. */
+  @media (max-width: 900px) {
+    .hero-row { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 20px; }
+    .hero-copy { display: contents; }
+    .hero .halo-wrap { order: 1; justify-self: center; }
+    .hero .halo { --stage: min(420px, 76vw); }
+    .hero-claim, .hero-lede, .hero-copy > .row, .hero-side { order: 2; }
+    .case2.wide .case-note { display: none; }
+  }
+
+  /* the name: liquid chrome with a lime-and-pink horizon, over four outline echoes that stay put */
+  .name.chrome { font: 900 clamp(50px, 8.9vw, 130px) / 0.84 var(--font-display); letter-spacing: -0.023em; font-kerning: none; }
+  .name.chrome .line { position: relative; isolation: isolate; padding: 0.05em 0; text-shadow: none; white-space: nowrap; }
+  .name.chrome .wob {
+    background: linear-gradient(180deg, #fff 0%, #dbe6ff 16%, #6d7a9c 31%, #181523 44%, #f9f7ff 52%, var(--c1) 60%, var(--c2) 72%, var(--c3) 84%, #fff 100%) 0 0 / 100% 180%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.011em rgba(255, 255, 255, 0.72);
+  }
+  .echoes { position: absolute; inset: 0.05em 0 0; z-index: -1; pointer-events: none; }
+  .echo { position: absolute; left: 0; top: 0; color: transparent; -webkit-text-stroke: 0.017em var(--ec); translate: var(--ex) var(--ey); opacity: var(--eo, 0.88); }
+  .e1 { --ec: var(--c1); --ex: -0.046em; --ey: 0.046em; --eo: 0.92; }
+  .e2 { --ec: var(--c3); --ex: -0.1em; --ey: 0.1em; --eo: 0.82; }
+  .e3 { --ec: var(--c2); --ex: 0.046em; --ey: -0.038em; --eo: 0.88; }
+  .e4 { --ec: var(--c4); --ex: 0.092em; --ey: -0.077em; --eo: 0.7; }
+  .line:nth-child(odd) > .echoes .e1 { --ec: var(--c3); }
+  .line:nth-child(odd) > .echoes .e2 { --ec: var(--c1); }
+  .line:nth-child(odd) > .echoes .e3 { --ey: 0.038em; }
+  .line:nth-child(odd) > .echoes .e4 { --ec: var(--c5); --ey: 0.085em; }
+  /* small screens: two echoes are enough; four crowd a 50px name */
+  @media (max-width: 600px) { .e2, .e4 { display: none; } }
+  /* chrome letters keep their wobble and add a slow shimmer of the horizon */
+  :is(.fx.on, .live .fx:not(.off)).chrome .wob { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, chrome 12s ease-in-out infinite alternate; }
+  :is(.fx.on, .live .fx:not(.off)).chrome .wob.mlt { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, melt var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite, chrome 12s ease-in-out infinite alternate; }
+  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)).chrome .wob { animation-duration: 0.55s, 2.2s, 7s; }
+  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)).chrome .wob.mlt { animation-duration: 0.55s, 2.2s, var(--du, 6s), 7s; }
+
+  /* ───────── the stack mandala ───────── */
+  .halo-wrap { gap: 14px; }
+  .halo { --stage: min(500px, 84vw); width: var(--stage); display: grid; place-items: center; transform: perspective(900px) rotateX(calc(var(--ny, 0) * -8deg)) rotateY(calc(var(--nx, 0) * 10deg)); }
+  .mandala { position: absolute; inset: 0; pointer-events: none; }
+  .mnd { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .mnd .disc { fill: #120919; }
+  .mnd .core { fill: #080709; stroke-width: 3; stroke-dasharray: 6 4; }
+  .mnd-out { animation: spin 90s linear infinite; }
+  .mnd-mid { animation: spin 70s linear infinite reverse; }
+  /* the stack rides the middle ring, turning with it; each medallion counter-turns and stays upright */
+  .halo .orbit { --r: calc(var(--stage) * 0.357); animation: spin 70s linear infinite reverse; }
+  .halo .orbit i { width: calc(var(--stage) * 0.094); height: calc(var(--stage) * 0.094); margin: calc(var(--stage) * -0.047) 0 0 calc(var(--stage) * -0.047); border: 2px solid var(--oc); box-shadow: 0 0 0 2px #080709; font: 700 calc(var(--stage) * 0.022) var(--font-mono); animation: spin 70s linear infinite; }
+  .halo .orbit svg { width: 54%; height: 54%; }
+  html[data-motion="melt"] .mnd-out { animation-duration: 42s; }
+  html[data-motion="melt"] :is(.mnd-mid, .halo .orbit, .halo .orbit i) { animation-duration: 32s; }
+  .halo .portrait { position: relative; inset: auto; z-index: 2; width: 50%; height: 50%; border: 4px solid #fff; border-radius: 50%; outline: 3px solid #0A0A0F; box-shadow: 0 0 0 6px var(--c2), 0 14px 36px rgba(0, 0, 0, 0.7); background: radial-gradient(circle at 50% 35%, #c5d6ff 0%, var(--c3) 65%, #3a4f8f 100%); animation: none; transition: scale 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .halo:hover .portrait { scale: 1.035; }
+  .halo:active .portrait { scale: 0.965; }
+  /* a tap throws the petals outward for a moment */
+  .halo.burst .mandala { animation: burst 0.9s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .halo-hint { padding: 6px 14px; border: 1px solid rgba(247, 245, 248, 0.2); border-radius: 20px; background: rgba(8, 7, 9, 0.76); font: 400 11px var(--font-mono); letter-spacing: 0.06em; color: var(--ink); text-align: center; }
+  .sec:not(.vis) :is(.mnd-out, .mnd-mid) { animation-play-state: paused; }
+
+  /* ───────── fact strip ───────── */
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 30px 0 0; padding: 0; }
+  .fact { display: flex; flex-direction: column; justify-content: center; min-height: 92px; padding: 18px 22px; border: 1px solid rgba(247, 245, 248, 0.2); border-radius: 12px; background: rgba(8, 7, 9, 0.86); font: 500 15px/1.4 var(--font-text); color: var(--ink); transition: border-color 0.18s, transform 0.18s; }
+  .fact:hover { border-color: var(--c1); transform: translateY(-2px); }
+  .fact-a { color: var(--c2); }
+  .fact-b { color: var(--c5); }
+  .fact-n { font-size: 40px; font-weight: 900; line-height: 1.1; color: var(--c1); }
+  @media (max-width: 900px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fact { padding: 14px 16px; font-size: 14px; } }
+
+  /* ───────── buttons: pressed into the page, not thrown around ───────── */
+  .cta { min-height: 52px; padding: 0 24px; font: 700 14px var(--font-display); letter-spacing: -0.01em; transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s; }
+  .cta:hover { transform: translate(2px, 2px); }
+  .cta-main { border: 4px solid #fff; box-shadow: 8px 8px 0 #000; }
+  .cta-main:hover { box-shadow: 6px 6px 0 #000; }
+  .cta-ghost { border: 1.5px solid #fff; background: rgba(8, 7, 9, 0.72); box-shadow: 7px 7px 0 #000; }
+  .cta-ghost:hover { background: rgba(255, 255, 255, 0.12); box-shadow: 5px 5px 0 #000; }
+  .cta-sm { min-height: 48px; padding: 0 20px; font-size: 13px; }
+
+  /* ───────── section numbers count themselves, so they can never drift from the order ───────── */
+  .lab { counter-reset: sec; }
+  .hd[data-n="auto"] { counter-increment: sec; }
+  .hd[data-n="auto"]::before { content: counter(sec, decimal-leading-zero); }
+
+  /* ───────── case studies: all three on screen at once ───────── */
+  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .case2 { display: flex; flex-direction: column; gap: 16px; padding: clamp(22px, 3vw, 38px); border: 2px solid rgba(255, 255, 255, 0.92); border-radius: 20px; color: #0A0A0F; box-shadow: 8px 8px 0 #000; }
+  .case2.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 48px; }
+  .case2 .col { gap: 16px; }
+  .case2 .word.em { color: #0A0A0F; }
+  .case2 .mw.mm { color: inherit; }
+  .case2 .case-l { font-size: 17px; }
+  .case2 .cta-dark { align-self: flex-start; margin-top: auto; color: var(--paper); }
+  .case2 .cta-dark:hover { color: #fff; }
+  .case2 :focus-visible { outline-color: #0A0A0F; }
+  .cta-dark { border: 1px solid #0A0A0F; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
+  .cta-line { box-shadow: none; }
+  @media (max-width: 820px) { .cases, .case2.wide { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ───────── the quiet part: one small, still block ───────── */
+  .quiet { align-self: center; width: min(100%, 440px); margin: 8px auto 0; padding: 26px 30px; border: 1px solid #302c36; border-radius: 14px; background: rgba(8, 7, 9, 0.6); text-align: center; }
+  .quiet p { margin: 0; font: 400 15px/1.75 var(--font-text); color: #b6aebd; }
+  .quiet [lang="hi"] { font-size: 30px; line-height: 1.5; color: var(--paper); }
+
+  /* ───────── the dial: Still / Flow / Melt ───────── */
+  .dial { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid rgba(247, 245, 248, 0.25); border-radius: 22px; background: rgba(8, 7, 9, 0.88); }
+  .dial button { min-height: 32px; padding: 0 12px; border-radius: 16px; font: 700 10px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); transition: color 0.2s, background-color 0.25s; }
+  .dial button:hover { color: var(--paper); }
+  .dial button[aria-pressed="true"] { background: var(--c4); color: #0A0A0F; }
+  .dial button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .dial.big button { min-height: 44px; padding: 0 18px; font-size: 12px; border-radius: 22px; }
+
+  /* ───────── truck-art band ───────── */
+  .truck { position: relative; z-index: 2; overflow: hidden; background: var(--prussian); border-block: 2px solid #0A0A0F; }
+  .truck svg { display: block; width: 100%; height: clamp(96px, 11.4vw, 164px); }
+  .trk-ground { fill: #160a1e; }
+  .trk-panel { fill: #120919; }
+  .trk-word, .trk-shadow { font-family: var(--font-accent); font-size: 44px; }
+  .trk-sway { transform-box: fill-box; transform-origin: 50% 100%; }
+  .truck.vis .trk-sway { animation: sway 6s ease-in-out infinite; }
+
+  /* ───────── dripping checkerboard ───────── */
+  .checker { position: relative; z-index: 2; margin-top: -2px; overflow: hidden; }
+  .checker svg { display: block; width: 100%; height: clamp(110px, 12.2vw, 176px); }
+  .chk-drip { transform-box: fill-box; transform-origin: 50% 0; }
+  html[data-motion="melt"] .checker.vis .chk-drip { animation: drool 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
+
+  /* ───────── stillness ───────── */
+  html[data-motion="off"] :is(.mnd-out, .mnd-mid, .halo .orbit, .halo .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.mnd-out, .mnd-mid, .halo .orbit, .halo .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
+    :is(.cta, .fact):hover { transform: none; }
+  }
+
+  @keyframes chrome { from { background-position: 0 0; } to { background-position: 0 100%; } }
+  @keyframes burst { 35% { scale: 1.09; rotate: 16deg; } 70% { scale: 0.98; rotate: -4deg; } }
+  @keyframes drool { 0%, 100% { scale: 1 1; } 50% { scale: 1 1.35; } }
+}

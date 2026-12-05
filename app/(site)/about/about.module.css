@@ -46,14 +46,14 @@
   .layer :global(.chip):nth-child(3n + 1):hover { background: var(--pc); }
 
   /* underneath */
-  .quiet { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 32px clamp(32px, 6vw, 80px); }
-  .sprig { position: relative; flex: 0 0 auto; display: grid; place-items: center; width: min(220px, 56vw); }
-  .sprig svg { position: relative; z-index: 1; }
-  .glow { position: absolute; inset: -10% -30%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c4) 45%, transparent), color-mix(in srgb, var(--c2) 18%, transparent) 60%, transparent); }
-  .quietText { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
-  .quietText :global(.kicker) { color: var(--c4); }
-  .ram { margin: 0; font: 900 clamp(28px, 4vw, 52px) / 1.08 var(--font-display); letter-spacing: -0.035em; }
-  .ram span { color: var(--c4); font-family: var(--font-anek-deva), serif; font-weight: 600; }
+  /* Deliberately plain: a thin frame, quiet type, one warm word. Nothing here animates in any mode. */
+  .quiet { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 24px clamp(24px, 5vw, 56px); max-width: 860px; margin-inline: auto; padding: clamp(24px, 4vw, 40px); border: 1px solid #302c36; border-radius: 18px; background: rgba(8, 7, 9, 0.6); }
+  .sprig { flex: 0 0 auto; display: grid; place-items: center; width: min(120px, 30vw); opacity: 0.9; }
+  .quietText { flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; }
+  .quietK { margin: 0; font: 400 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .ram { margin: 0; font: 500 clamp(20px, 2.4vw, 28px) / 1.4 var(--font-text); letter-spacing: -0.01em; color: var(--ink); }
+  .ram span { font-family: var(--font-anek-deva), serif; font-size: 1.35em; font-weight: 600; color: #F4C56A; }
+  .quietP { margin: 0; font-size: 16px; line-height: 1.6; color: #b6aebd; }
 
   @media (max-width: 860px) {
     .head { grid-template-columns: 1fr; }

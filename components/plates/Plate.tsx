@@ -7,7 +7,7 @@ import styles from "./Plate.module.css";
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
 /** One case study: a wobbling thesis, the working model in a coloured frame, its spec sheet and three notes. */
-export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; instrument: ReactNode; ink: 1 | 2 | 3 | 4; tryIt: string }) {
+export function Plate({ plate, instrument, ink, tryIt, figure }: { plate: PlateData; instrument: ReactNode; ink: 1 | 2 | 3 | 4; tryIt: string; figure?: ReactNode }) {
   const thesis = caseHeads[plate.id].thesis;
   return (
     <article id={plate.id} className={`sec ${styles.plate}`} data-sec="work" aria-labelledby={`${plate.id}-name`} style={{ "--pc": `var(--c${ink})` } as Vars}>
@@ -59,6 +59,7 @@ export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; ins
           </li>
         ))}
       </ol>
+      {figure}
     </article>
   );
 }

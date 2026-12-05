@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { profile } from "@/content/profile";
 import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { Ambient } from "@/components/acid/Ambient";
+import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 import { terms } from "@/content/services";
 import styles from "./contact.module.css";
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata(
 export default function ContactPage() {
   return (
     <div className="lab">
-    <Ambient />
+    <TopStage />
     <div className={`shell ${styles.page}`}>
       <PageHead
         kicker="CONTACT ✺ START A PROJECT"
