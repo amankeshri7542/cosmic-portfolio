@@ -119,11 +119,16 @@
   .line:nth-child(odd) > .echoes .e4 { --ec: var(--c5); --ey: 0.085em; }
   /* small screens: two echoes are enough; four crowd a 50px name */
   @media (max-width: 600px) { .e2, .e4 { display: none; } }
-  /* chrome letters keep their wobble and add a slow shimmer of the horizon */
-  :is(.fx.on, .live .fx:not(.off)).chrome .wob { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, chrome 12s ease-in-out infinite alternate; }
-  :is(.fx.on, .live .fx:not(.off)).chrome .wob.mlt { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, melt var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite, chrome 12s ease-in-out infinite alternate; }
-  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)).chrome .wob { animation-duration: 0.55s, 2.2s, 7s; }
-  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)).chrome .wob.mlt { animation-duration: 0.55s, 2.2s, var(--du, 6s), 7s; }
+  /* Chrome letters keep their wobble. The horizon also shimmers, which repaints each letter every frame, so it
+     runs where a mouse suggests a desktop, and on any device once the dial is at Melt. */
+  @media (hover: hover) {
+    :is(.fx.on, .live .fx:not(.off)).chrome .wob { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, chrome 12s ease-in-out infinite alternate; }
+    :is(.fx.on, .live .fx:not(.off)).chrome .wob.mlt { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.8s var(--wd, 0s) ease-in-out infinite, melt var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite, chrome 12s ease-in-out infinite alternate; }
+  }
+  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)).chrome .wob { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.2s var(--wd, 0s) ease-in-out infinite, chrome 7s ease-in-out infinite alternate; }
+  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)).chrome .wob.mlt { animation: settle 0.55s var(--ease-pop) calc(var(--wi, 0) * 55ms + var(--k, 0) * 24ms) backwards, wob 2.2s var(--wd, 0s) ease-in-out infinite, melt var(--du, 6s) var(--dl, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite, chrome 7s ease-in-out infinite alternate; }
+  /* at Melt every heading wobbles a little wider and faster */
+  html[data-motion="melt"] :is(.fx.on, .live .fx:not(.off)):not(.chrome) .wob { animation-duration: 0.55s, 2.1s; }
 
   /* ───────── the stack mandala ───────── */
   .halo-wrap { gap: 14px; }
