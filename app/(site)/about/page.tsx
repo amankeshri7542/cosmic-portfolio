@@ -62,7 +62,7 @@ export default function AboutPage() {
               text="Most of my work lives where being wrong is expensive: billing that has to agree with stock, approvals that must not skip a step, messages that should reach everyone who’s listening. Right now I’m building a procure-to-pay platform at CodeApto with React, TypeScript, Rust and PostgreSQL."
             />
             <p className="row">
-              <a className="cta cta-main cta-sm" href={profile.resume}>Resume (PDF)</a>
+              <Link className="cta cta-main cta-sm" href={profile.resume}>Resume</Link>
               <Link className="cta cta-ghost cta-sm" href="/contact">Start a project</Link>
             </p>
           </PageHead>

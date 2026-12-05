@@ -1,0 +1,65 @@
+@layer reset, tokens, base, layout, components, utilities;
+@layer components {
+  .page { padding-bottom: 5rem; }
+  .head { padding-bottom: 32px; }
+
+  /* A sheet of paper on the dark ground. Calm on purpose: this is the page a recruiter prints. */
+  .sheet {
+    max-width: 860px;
+    padding: clamp(24px, 5vw, 56px);
+    border-radius: 6px;
+    background: #FBFAF7;
+    color: #16141A;
+    box-shadow: 10px 10px 0 #000, 0 0 0 1px rgba(255, 255, 255, 0.5);
+    font: 400 15px/1.55 var(--font-text);
+  }
+  .sheet a { color: inherit; text-decoration: underline; text-decoration-color: rgba(22, 20, 26, 0.35); }
+  .sheet :focus-visible { outline-color: #16141A; }
+  .sheet section { margin-top: 22px; }
+  .sheet h3 { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #16141A; font: 700 12px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+  .sheet p { margin: 0; }
+  .sheet ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+
+  .top { display: grid; gap: 6px; }
+  .name { margin: 0; font: 900 clamp(28px, 4.4vw, 40px) / 1.05 var(--font-display); letter-spacing: -0.04em; }
+  .role { font-weight: 700; }
+  .sheet .contact { display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 0; margin: 4px 0 0; list-style: none; font: 400 13px/1.5 var(--font-mono); }
+  .contact a { display: inline-flex; align-items: center; min-height: 28px; }
+
+  .item + .item { margin-top: 14px; }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+  .when { font: 400 12.5px/1.5 var(--font-mono); color: #4A4654; }
+  .note { font-size: 13.5px; color: #4A4654; }
+  .stack { font: 400 12.5px/1.5 var(--font-mono); color: #4A4654; }
+  .skills { display: grid; gap: 4px; margin: 0; }
+  .skills div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  .sheet .plain { list-style: none; padding: 0; }
+  @media (max-width: 520px) { .skills div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+}
+
+/* In print, only the sheet: no header, footer, stage, grain or buttons, and plain black on white. */
+@media print {
+  :global(html) { background: #fff !important; color-scheme: light; }
+  :global(body) { background: #fff !important; min-height: 0; }
+  :global(body)::before, :global(body)::after { display: none !important; }
+  :global(header[data-sec="head"]), :global(footer), :global(.skip-link), :global(.top-stage), :global(.cur), :global(.ink) { display: none !important; }
+  .head { display: none; }
+  :global(.lab) { padding: 0 !important; overflow: visible; }
+  .page { width: auto; margin: 0; padding: 0; }
+  .sheet { max-width: none; padding: 0; border-radius: 0; box-shadow: none; background: #fff; color: #000; font-size: 9pt; line-height: 1.3; }
+  .sheet section { margin-top: 7pt; }
+  .sheet h3 { margin-bottom: 3pt; padding-bottom: 2pt; border-bottom-width: 1pt; font-size: 8pt; }
+  .sheet ul { margin-top: 1.5pt; gap: 0.5pt; }
+  .sheet .contact { gap: 0 14pt; margin-top: 2pt; }
+  .contact a { min-height: 0; }
+  .item + .item { margin-top: 4pt; }
+  .top { gap: 2pt; }
+  .name { font-size: 19pt; }
+  .when, .stack { font-size: 8pt; }
+  .note { font-size: 8.6pt; }
+  .sheet a { text-decoration: none; }
+  .item, .sheet section > :global(ul) { break-inside: avoid; }
+  @page { margin: 12mm 14mm; }
+}

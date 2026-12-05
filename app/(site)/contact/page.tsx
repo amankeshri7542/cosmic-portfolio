@@ -27,7 +27,7 @@ export default function ContactPage() {
           <li><a href={`mailto:${profile.email}`}>Email</a></li>
           <li><a href={profile.linkedin} target="_blank" rel="me noopener">LinkedIn ↗</a></li>
           <li><a href={profile.github} target="_blank" rel="me noopener">GitHub ↗</a></li>
-          <li><a href={profile.resume}>Resume (PDF)</a></li>
+          <li><a href={profile.resume}>Resume</a></li>
         </ul>
       </PageHead>
       <section className="sec" data-sec="form" aria-label="Contact form">

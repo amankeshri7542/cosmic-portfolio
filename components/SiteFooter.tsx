@@ -20,7 +20,7 @@ export function SiteFooter() {
             <li><Link href="/contact">Start a project</Link></li>
             <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a></li>
             <li><a href={profile.github} rel="me noopener" target="_blank">GitHub ↗</a></li>
-            <li><a href={profile.resume}>Resume (PDF)</a></li>
+            <li><Link href={profile.resume}>Resume</Link></li>
             <li><a href="/blogs/rss.xml">RSS</a></li>
           </ul>
         </div>

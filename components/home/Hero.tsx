@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Drip, Melt, Wobble } from "@/components/acid/Text";
 import { LiquidField } from "@/components/acid/LiquidField";
 import { Mandala } from "@/components/acid/Ornaments";
@@ -39,7 +40,7 @@ export function Hero() {
             />
             <div className="row">
               <a href="#work" className="cta cta-main">See my work <span aria-hidden="true">→</span></a>
-              <a href={profile.resume} className="cta cta-ghost">Resume</a>
+              <Link href={profile.resume} className="cta cta-ghost">Resume</Link>
             </div>
             <p className="hero-side">
               <a href="#brief"><span aria-hidden="true">≡</span> Open to select freelance projects</a>

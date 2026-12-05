@@ -92,7 +92,7 @@ export function About() {
           <Melt className="body-p" text="Most of my work sits where correctness matters: billing that has to agree with stock, workflows that must not skip a step, messages that should reach everyone who’s listening. Right now I’m building a procure-to-pay platform at CodeApto with React, TypeScript, Rust and PostgreSQL." />
           <Melt className="body-p" text="Before that I built a full business platform for a cement retailer in Patna, and moved client apps onto AWS. B.E. in Computer Science, AWS Certified Solutions Architect." />
           <div className="row">
-            <a href={profile.resume} className="cta cta-ghost cta-sm">Resume (PDF)</a>
+            <Link href={profile.resume} className="cta cta-ghost cta-sm">Resume</Link>
             <Link href="/about" className="cta cta-ghost cta-sm">My story</Link>
           </div>
         </div>

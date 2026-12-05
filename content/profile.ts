@@ -13,7 +13,7 @@ export const profile = {
   email: "amankeshri7479@gmail.com",
   github: "https://github.com/amankeshri7542",
   linkedin: "https://www.linkedin.com/in/aman-kumar-keshri",
-  resume: "/amankeshridotcom.pdf",
+  resume: "/resume", // built from this file, so it is always current (the older PDF stays at its own address)
   summary:
     "Software engineer at CodeApto in Bengaluru. I build the interface, the API, the data model and the cloud it runs on, and add applied AI where it earns its place. Open to select freelance projects.",
 } as const;

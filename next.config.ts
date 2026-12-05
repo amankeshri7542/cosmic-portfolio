@@ -56,8 +56,8 @@ const nextConfig: NextConfig = {
     return [
       ...Object.entries(movedImages).map(([source, destination]) => ({ source, destination, permanent: true })),
       // Older resumes: the links still work, and land on the current one.
-      { source: "/resume-previous.pdf", destination: "/amankeshridotcom.pdf", permanent: false },
-      { source: "/cloud.pdf", destination: "/amankeshridotcom.pdf", permanent: false },
+      { source: "/resume-previous.pdf", destination: "/resume", permanent: false },
+      { source: "/cloud.pdf", destination: "/resume", permanent: false },
       { source: "/rss.xml", destination: "/blogs/rss.xml", permanent: true },
       { source: "/feed.xml", destination: "/blogs/rss.xml", permanent: true },
     ];

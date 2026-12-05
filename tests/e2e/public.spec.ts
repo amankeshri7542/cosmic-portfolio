@@ -6,6 +6,7 @@ const pages = [
   { path: "/about", h1: /Hello, I’m Aman/ },
   { path: "/blogs", h1: /Notes from the workbench/ },
   { path: "/blogs/aws-db", h1: /Beyond the Connection String/ },
+  { path: "/resume", h1: /The short version/ },
   { path: "/contact", h1: /Write to me/ },
   { path: "/thank-you", h1: /Message sent/ },
 ];
@@ -33,7 +34,7 @@ test.describe("routes keep working", () => {
     for (const old of ["/resume-previous.pdf", "/cloud.pdf"]) {
       const r = await request.get(old, { maxRedirects: 0 });
       expect(r.status(), old).toBe(307);
-      expect(r.headers().location, old).toBe("/amankeshridotcom.pdf");
+      expect(r.headers().location, old).toBe("/resume");
     }
     const moved = await request.get("/shivtraders.png", { maxRedirects: 0 });
     expect(moved.status()).toBe(308);
@@ -245,6 +246,15 @@ test.describe("facts stay consistent", () => {
       const html = await (await request.get(path)).text();
       expect(html, path).not.toMatch(/tinyurl\.com|bit\.ly|url-shortner-woad-tau\.vercel\.app\/[A-Za-z0-9_]{6}"/);
     }
+  });
+
+  test("the resume is built from the site's own data", async ({ page }) => {
+    await page.goto("/resume");
+    const sheet = page.getByRole("article", { name: /Resume of Aman/ });
+    await expect(sheet).toContainText("Software Engineer, CodeApto India");
+    await expect(sheet).toContainText("full-time since October 2026");
+    await expect(sheet).toContainText("AWS Certified Solutions Architect");
+    await expect(page.getByRole("button", { name: /Save as PDF/ })).toBeVisible();
   });
 
   test("the role reads the same everywhere", async ({ request }) => {

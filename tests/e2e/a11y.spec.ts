@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/work", "/about", "/blogs", "/blogs/aws-db", "/contact", "/write"]) {
+for (const path of ["/", "/work", "/about", "/blogs", "/blogs/aws-db", "/contact", "/resume", "/write"]) {
   test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
