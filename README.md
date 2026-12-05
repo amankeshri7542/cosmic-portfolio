@@ -1,24 +1,27 @@
 # amankeshri.com
 
-Aman Kumar's portfolio, blog and private publishing desk.
+Aman Keshri's portfolio, notes and private publishing desk. Aman is a software engineer at CodeApto, Bengaluru.
 
-- Home: a scroll story that builds one product in front of you — interface, API, data, cloud, applied AI, running —
-  naming the tools, what Aman knows about them, and the real project behind each step. GSAP ScrollTrigger + SVG.
+- Home: a chrome name over a marbled liquid colour field, the portrait in a mandala that carries the stack, then
+  eight sections: case studies, what I do, stack, more builds, about, a brief builder and contact.
 - Work: three engineering case studies with working instruments you can break (transactions and row locks, guarded
   workflow transitions, fan-out with `Promise.allSettled`), plus every other project.
-- Blog rendered by one Markdown pipeline (unified + Shiki), statically cached and invalidated by tag on publish.
+- A three-stop dial, Still / Flow / Melt, sets how much moves. Paragraphs, navigation and buttons never do.
+- Notes rendered by one Markdown pipeline (unified + Shiki), statically cached and invalidated by tag on publish.
 - `/write`: a private editor with autosave, an on-device mirror, conflict handling, revisions, image uploads,
   private preview links, publish/unpublish, and slug renames with permanent redirects.
 
 ## Stack
 
 Next.js 16 (App Router, Cache Components), React 19, TypeScript, plain CSS (tokens, modules, cascade layers),
-GSAP + Lenis for motion, postgres.js on Neon, Vercel Blob, nodemailer. Tests: Vitest and Playwright (+ axe).
+one hand-written WebGL2 shader for the liquid field, Lenis for wheel smoothing on desktop, postgres.js on Neon,
+Vercel Blob, nodemailer. Tests: Vitest and Playwright (+ axe).
 
 ## Commands
 
 ```bash
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3000 (needs the Postgres in .env.local)
+DATABASE_URL= npm run dev   # the same site on its built-in seed essays, no database
 npm run build && npm start
 npm run lint && npm run typecheck
 npm test             # unit + integration (needs a local Postgres for integration tests)
@@ -44,11 +47,12 @@ Without a database the site reads the seed essays in `content/posts/`.
 ```
 app/(site)/    public pages (home, work, about, blogs, contact, preview)
 app/write/     the private editor        app/api/   contact, health, editor/*
-components/    story, home, plates, sims, prints, blog, write
-content/       verified profile and project data
+components/    acid (the frame: liquid field, mandala, band, text effects, dial), home, plates, sims, prints, blog, write
+content/       verified profile and project data; counts.ts is the one project number
 lib/           db, posts, markdown, seo, editor/*
-components/story  the home scroll story   motion/    optional, idle-loaded enhancements
-db/migrations  additive SQL               scripts/   migrate, seed, stars, poster, subset font
+styles/        global.css (tokens, base), acid.css (components), frame.css (the Acid v2 frame)
+motion/        optional, idle-loaded enhancements
+db/migrations  additive SQL               scripts/   migrate, seed, subset font
 tests/         unit, integration, e2e
 ```
 

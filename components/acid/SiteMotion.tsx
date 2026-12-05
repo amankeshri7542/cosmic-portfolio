@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 // The lab's director. Everything here is optional: without it the page is complete and still.
 // - draws the scroll-progress ink line (its motion is pure CSS, driven by the scroll timeline)
 // - marks [data-sec] blocks "in" (seen once) and "vis" (on screen: section-level animations run)
-// - turns text effects on only while their host is on screen (.fx.on / .fx.off), and pauses ambient pieces
-//   that have scrolled away. New hosts added later (a card that re-renders) are picked up too.
-// - on a mouse, moves the cursor ring and nudges the hero blobs and portrait, one rAF write per frame
+// - turns text effects on only while their host is on screen (.fx.on / .fx.off). New hosts added later
+//   (a card that re-renders) are picked up too.
+// - on a mouse, moves the cursor ring and leans the portrait's mandala toward the pointer, one rAF write per frame
 // - tilts service cards toward the pointer, and swells the cursor ring over anything pressable
 // - melts an image for a moment when the mouse arrives on it (one shared SVG filter, run for under a second)
 // - says hello in the DevTools console
@@ -64,7 +64,7 @@ export function SiteMotion() {
       { rootMargin: "60px 0px" },
     );
     const scan = () => {
-      document.querySelectorAll(".fx, .amb > *").forEach((el) => {
+      document.querySelectorAll(".fx").forEach((el) => {
         if (watched.has(el)) return;
         watched.add(el);
         io.observe(el);
@@ -106,13 +106,9 @@ export function SiteMotion() {
         const nx = (x - r.left) / r.width - 0.5;
         const ny = Math.max(-0.5, Math.min(0.5, (y - r.top) / Math.min(r.height, 1000) - 0.5));
         // Set on the moving pieces only: a variable on the hero would restyle every letter under it.
-        hero.querySelectorAll<HTMLElement>(".blob, .halo").forEach((el) => {
+        hero.querySelectorAll<HTMLElement>(".halo").forEach((el) => {
           el.style.setProperty("--nx", nx.toFixed(3));
           el.style.setProperty("--ny", ny.toFixed(3));
-          if (el.classList.contains("a")) {
-            el.style.setProperty("--hx", `${Math.round(x - r.left - 320)}px`);
-            el.style.setProperty("--hy", `${Math.round(y - r.top - 320)}px`);
-          }
         });
       }
       if (tilt) {

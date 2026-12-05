@@ -1,46 +1,71 @@
-# Design: "Build a product with me"
+# Design: liquid acid, desi heart
 
-Every visitor gets the same story. The home page builds one product in front of them as they scroll —
-interface → API → data → ship to the cloud → applied AI → running — and each step names the tools Aman used,
-what he actually knows about them, and the real project where he did it. Then: shipped projects, experience,
-writing, and an invitation to build theirs.
+Colourful on the outside, boringly reliable on the inside. The frame is loud: a marbled liquid colour field, a
+chrome name, a mandala, a painted truck-art band. Everything a visitor has to read or press sits on calm panels and
+stays where it is.
 
-- Look: dark, precise, one warm accent. Near-black panels on a faint engineering grid; saffron (#FF9F1C) marks
-  action and data in motion; green (#3DDC97) only means "done / healthy". Type: Bricolage Grotesque (display and
-  text, optical sizes) and JetBrains Mono (code, labels, the build log). Real tech logos from Devicon (MIT).
-- Stage: `components/story/Stage.tsx` — an SVG billing app for a hardware store (the shape of the real ERP): invoice
-  screen → API with auth/role/state checks → one PostgreSQL transaction writing invoice, stock and ledger together,
-  plus a Redis queue → Docker, a CI pipeline and AWS → a RAG assistant answering a Hinglish stock question.
-- Motion: `components/story/StoryMotion.tsx` — GSAP ScrollTrigger scrubs each step against its chapter (scrolling back
-  un-builds it); MotionPath packets travel the wires; Lenis smooths wheel scrolling on desktop. GSAP loads after
-  hydration. Reduced motion and no-JS show the finished product; chapter text is ordinary HTML in reading order.
-- Content: `content/story.ts` (story), `content/profile.ts` and `content/work.ts` (verified facts). No invented metrics.
+This replaces the earlier "colourful lab" and saffron scroll-story designs. Direction came from a UI/UX audit
+(5 Dec 2026), five design directions from Juice (a design model), and Aman's notes on them.
 
-## The visitor's own run (interactive layer)
+## Four layers, one rule each
 
-The visitor is the first customer of the product being built. One client store (`components/story/store.ts`) carries
-their choices through every layer, so each step works on the same bill:
-
-| Step | What they do | What it proves |
+| Layer | What lives there | Rule |
 | --- | --- | --- |
-| Interface | Name their shop, add items; the bill and total update on the stage | React UI, state carried end to end |
-| API | Send the invoice as cashier or intern; auth → role → state checks light up; 201 / 403 / 422 | RBAC and guarded transitions, enforced server-side |
-| Data | Commit; cut the power (rollback); turn the transaction off (stock and invoice land, ledger never does: out of sync) | PostgreSQL transactions, row locks, why atomicity matters |
-| Ship | Push to main; break a test and the pipeline stops before production; versions bump | CI/CD with GitHub Actions and Docker |
-| Applied AI | Ask in Hinglish; answers come from this page's stock and ledger, including their sale | RAG grounded in business data (simulated, labelled) |
-| Run | Kill api-1; traffic moves to api-2 and it recovers | Health checks and failure containment |
+| Ground | Marbled field, rangoli dots, grain | The only thing that moves all the time, and slowly |
+| Frame | Hero, mandala, truck-art band, checkerboard, hover melt | Loud, in short bursts or on scroll |
+| Content | Headings, paragraphs, cards, diagrams | Text is whole and visible from the first paint |
+| Controls | Navigation, buttons, forms, the dial | Never move, never melt |
 
-Each chapter has a "Your turn" panel with one or two variables, a spoken result line that explains what just happened,
-and small goals (11 in total), following samwho.dev / Sam Rose's "now try to break it" pattern. "Read the code" shows
-a real-shaped snippet per layer (Rust/Axum, SQL transaction, GitHub Actions…), highlighted at build time.
+## The pieces
 
-After the story, a thermal receipt prints the visitor's run (bill, refusals, rollbacks, versions, recoveries, goals),
-and a brief builder turns "what do you need built?" into a plan with past projects as proof and a prefilled
-contact message. The step rail is clickable; a "Motion on/off" toggle sits beside the OS reduced-motion setting.
+| Piece | Where | Notes |
+| --- | --- | --- |
+| Marbled liquid field | `components/acid/LiquidField.tsx` | One WebGL2 canvas per stage (hero, top of inner pages). Domain-warped noise pulls five ink pools into marbling. A still CSS version paints first (`.stage` in `styles/frame.css`). Starts on idle, compiles off the main thread where it can, draws a fixed pixel budget (60,000 on a phone, 230,000 on a desktop) at 24 to 30 fps, and stops off screen, in a hidden tab, at Still and under reduced motion |
+| Chrome name and echoes | `.name.chrome`, `.echoes` in `styles/frame.css` | A gradient clipped to each letter, over four outline copies of the line that stay put while the letters wobble |
+| Stack mandala | `Mandala` in `components/acid/Ornaments.tsx` | Three SVG layers that turn against each other; the stack rides the middle ring as medallions that counter-turn and stay upright. Used around the portrait and on the 404 page |
+| Truck-art band, dripping checkerboard | `TruckBand`, `CheckerDrips` in `components/acid/Ornaments.tsx` | Server-drawn SVG in the palette inks |
+| Text effects | `components/acid/Text.tsx` | `Wobble` (headings), `Drip` (labels), `Melt` (keywords in paragraphs). Letters are never hidden; timing comes from shared classes; a host animates only while it is on screen (`.fx.on`, set by `SiteMotion`) |
+| The dial | `components/acid/TripDial.tsx` | Still / Flow / Melt, as `data-motion` on `<html>`: `off`, absent, `melt`. Header, footer and mobile menu |
+| Rangs (palettes) | `html[data-pal]` in `styles/acid.css`, `PaletteHalo.tsx` | Nimbu (default), Genda, Mor, UV. Tapping the portrait moves to the next one |
+| Melt on hover | `SiteMotion.tsx`, `#melt` filter | One shared SVG displacement filter run for under a second on the image under the mouse. Mouse only |
 
-Deliberately not added (research: high gimmick risk): terminal/OS metaphors, invented metrics, a live LLM.
+## Rules that tests or reviews hold
 
-Verification on the local production build (10 Oct 2026): lint and types clean; 73/73 unit + integration;
-72/72 Playwright (desktop + Pixel 7): a full interactive run, keyboard operation, brief → contact prefill, Motion
-toggle, scroll build and un-build, reduced motion, no-JS, axe WCAG 2.2 AA on every page, and the full publishing
-workflow. Lighthouse mobile: home 91, work 94 performance; best practices and SEO 100; CLS 0.
+- **Text never waits on an animation.** `tests/e2e/public.spec.ts` loads pages without JavaScript and checks that no
+  heading letter is hidden.
+- **Still is still.** The same suite sets the dial to Still and asserts nothing is left running.
+- **The quiet part has no effects.** The राम block on the home page and the section on /about are plain text in a
+  thin frame. Nothing in them animates in any mode, and the test asserts the block holds no effect hosts.
+- **Contrast.** Every ink in every rang holds at least 5.7:1 as text on the ground (`#080709`) and as a fill behind
+  dark ink (`#0A0A0F`). White text is never set on a bright fill. Colour drift moves through the rang's own inks,
+  not through a hue-rotate filter.
+- **Safety.** Nothing strobes; no saturated red flickers; the checkerboard is still; no full-screen zoom or spin.
+- **One project count.** `content/counts.ts` feeds every page; a test compares it with what /work lists.
+
+## Rang contrast, as chosen
+
+| Rang | Inks (c1 to c5) | Lowest ratio on the ground |
+| --- | --- | --- |
+| Nimbu | `#E7FF66` `#EA3FC5` `#72A4F8` `#FF6C24` `#3FD0C4` | 5.8 |
+| Genda | `#FFC533` `#FF5A3C` `#F04FC8` `#8FE25B` `#4FB7FF` | 6.4 |
+| Mor | `#2EE6C8` `#5B8CFF` `#C6F65A` `#B57BFF` `#FFD166` | 6.4 |
+| UV | `#B6FF3C` `#C56BFF` `#FF4FB8` `#3FE8FF` `#FFE14D` | 6.6 |
+
+## Home page
+
+Eight sections: hero, case studies (all three on screen), what I do, stack, more builds, about (with the quiet
+block), start a project (brief builder and the four process steps), contact. Experience, FAQ and writing live on
+/about and /blogs. Section numbers come from a CSS counter.
+
+## Measured
+
+Local production build, 6 Dec 2026, Lighthouse 13.7 mobile preset:
+
+| Page | Performance | LCP | CLS | Total blocking time |
+| --- | --- | --- | --- | --- |
+| / | 100 | 1.4 s | 0 | 20 ms |
+| /work | 100 | 1.4 s | 0 | 10 ms |
+| /about | 100 | 1.4 s | 0 | 10 ms |
+
+Accessibility, best practices and SEO: 100 on all three. Playwright: 74 public and accessibility tests on desktop
+and Pixel 7, including axe WCAG 2.2 AA on seven pages. Not yet checked: a real phone.
