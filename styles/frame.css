@@ -135,11 +135,11 @@
   .mnd-out { animation: spin 90s linear infinite; }
   .mnd-mid { animation: spin 70s linear infinite reverse; }
   /* the stack rides the middle ring, turning with it; each medallion counter-turns and stays upright */
-  .halo .orbit { --r: calc(var(--stage) * 0.357); animation: spin 70s linear infinite reverse; }
-  .halo .orbit i { width: calc(var(--stage) * 0.094); height: calc(var(--stage) * 0.094); margin: calc(var(--stage) * -0.047) 0 0 calc(var(--stage) * -0.047); border: 2px solid var(--oc); box-shadow: 0 0 0 2px #080709; font: 700 calc(var(--stage) * 0.022) var(--font-mono); animation: spin 70s linear infinite; }
-  .halo .orbit svg { width: 54%; height: 54%; }
+  .mandala .orbit { --r: calc(var(--stage) * 0.357); animation: spin 70s linear infinite reverse; }
+  .mandala .orbit i { width: calc(var(--stage) * 0.094); height: calc(var(--stage) * 0.094); margin: calc(var(--stage) * -0.047) 0 0 calc(var(--stage) * -0.047); border: 2px solid var(--oc); box-shadow: 0 0 0 2px #080709; font: 700 calc(var(--stage) * 0.022) var(--font-mono); animation: spin 70s linear infinite; }
+  .mandala .orbit svg { width: 54%; height: 54%; }
   html[data-motion="melt"] .mnd-out { animation-duration: 42s; }
-  html[data-motion="melt"] :is(.mnd-mid, .halo .orbit, .halo .orbit i) { animation-duration: 32s; }
+  html[data-motion="melt"] :is(.mnd-mid, .mandala .orbit, .mandala .orbit i) { animation-duration: 32s; }
   .halo .portrait { position: relative; inset: auto; z-index: 2; width: 50%; height: 50%; border: 4px solid #fff; border-radius: 50%; outline: 3px solid #0A0A0F; box-shadow: 0 0 0 6px var(--c2), 0 14px 36px rgba(0, 0, 0, 0.7); background: radial-gradient(circle at 50% 35%, #c5d6ff 0%, var(--c3) 65%, #3a4f8f 100%); animation: none; transition: scale 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   .halo:hover .portrait { scale: 1.035; }
   .halo:active .portrait { scale: 0.965; }
@@ -147,6 +147,12 @@
   .halo.burst .mandala { animation: burst 0.9s cubic-bezier(0.2, 0.9, 0.3, 1); }
   .halo-hint { padding: 6px 14px; border: 1px solid rgba(247, 245, 248, 0.2); border-radius: 20px; background: rgba(8, 7, 9, 0.76); font: 400 11px var(--font-mono); letter-spacing: 0.06em; color: var(--ink); text-align: center; }
   .sec:not(.vis) :is(.mnd-out, .mnd-mid) { animation-play-state: paused; }
+
+  /* the 404: the same wheel with nothing in the middle but the number */
+  .nf { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 24px 40px; }
+  .nf-wheel { --stage: min(420px, 78vw); position: relative; display: grid; place-items: center; width: var(--stage); aspect-ratio: 1; margin: 0 auto; }
+  .nf-n { position: relative; z-index: 2; font-size: calc(var(--stage) * 0.17); font-weight: 900; letter-spacing: -0.05em; color: var(--c1); }
+  @media (max-width: 860px) { .nf { grid-template-columns: minmax(0, 1fr); } .nf-wheel { order: -1; margin-top: calc(var(--header-h) + 24px); --stage: min(300px, 70vw); } .nf .page-head { padding-top: 8px; } }
 
   /* ───────── fact strip ───────── */
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 30px 0 0; padding: 0; }
@@ -215,9 +221,9 @@
   html[data-motion="melt"] .checker.vis .chk-drip { animation: drool 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
 
   /* ───────── stillness ───────── */
-  html[data-motion="off"] :is(.mnd-out, .mnd-mid, .halo .orbit, .halo .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
+  html[data-motion="off"] :is(.mnd-out, .mnd-mid, .mandala .orbit, .mandala .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
   @media (prefers-reduced-motion: reduce) {
-    :is(.mnd-out, .mnd-mid, .halo .orbit, .halo .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
+    :is(.mnd-out, .mnd-mid, .mandala .orbit, .mandala .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
     :is(.cta, .fact):hover { transform: none; }
   }
 

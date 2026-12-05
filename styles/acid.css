@@ -476,7 +476,7 @@
   .svc-k { font-size: 12px; font-weight: 700; }
   .svc-t { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
   .svc-b { margin: 0; font-size: 16px; line-height: 1.5; }
-  .svc-p { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin: auto 0 -10px; font-size: 12px; font-weight: 700; color: #0A0A0F; text-decoration: underline; text-underline-offset: 4px; }
+  .svc-p { align-self: flex-start; margin: auto 0 -14px; padding: 14px 0; font-size: 12px; font-weight: 700; line-height: 1.35; color: #0A0A0F; text-decoration: underline; text-underline-offset: 4px; }
   .svc-p:hover { color: #0A0A0F; }
 
   /* stack */
@@ -592,10 +592,10 @@
   :is(.hd .kicker, .rb)::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -2; width: 140%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(var(--c1), var(--c2), var(--c3), var(--c4), var(--c1)); animation: spin 5s linear infinite; }
   :is(.hd .kicker, .rb)::after { content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: inherit; background: #0A0A0F; }
 
-  /* accent words and big numbers drift through the palette */
-  .word.em, .num, .stat-n, .hd[data-n]::before { animation: hue 10s linear infinite; }
-  .stat-n { animation-duration: 7s; }
-  .hd[data-n]::before { animation-duration: 14s; }
+  /* Accent words and step numbers on the dark ground drift through the palette's own inks, which all keep their
+     contrast there. (The hue-rotate filter this replaces did not: it swung one word between about 2:1 and 18:1.)
+     Accent words on bright cards stay in dark ink and do not drift. */
+  :is(.hd, .page-title) .word.em, .num { animation: inks 18s linear infinite; }
 
   /* buttons and cards leave a colour echo on hover */
   .cta-main:hover { box-shadow: 6px 6px 0 var(--c1), 12px 12px 0 var(--c3); }
@@ -623,10 +623,10 @@
   @keyframes inkride { from { translate: 0 0; } to { translate: calc(100vw - 14px) 0; } }
   @keyframes inkdrip { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.5); } }
   @keyframes jelly {
-    from { translate: 0 70px; scale: 0.88 0.94; filter: hue-rotate(150deg); }
-    55% { translate: 0 -8px; scale: 1.03 0.98; filter: hue-rotate(50deg); }
+    from { translate: 0 70px; scale: 0.88 0.94; }
+    55% { translate: 0 -8px; scale: 1.03 0.98; }
     80% { scale: 0.99 1.02; }
     to { translate: 0 0; scale: 1 1; filter: none; }
   }
-  @keyframes hue { to { filter: hue-rotate(360deg); } }
+  @keyframes inks { 25% { color: var(--c4); } 50% { color: var(--c1); } 75% { color: var(--c3); } }
 }

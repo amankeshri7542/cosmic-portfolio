@@ -26,9 +26,11 @@ export async function ogImage({ eyebrow, title, footer, photo = false }: { eyebr
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          color: "#eef1f6",
+          color: "#f7f5f8",
           fontFamily: "Bricolage",
-          background: "radial-gradient(circle at 85% 0%, rgba(255,159,28,0.22), rgba(9,12,18,0) 55%), #090c12",
+          // the marbled field, still: pink, periwinkle, orange and lime pools on aubergine
+          background:
+            "radial-gradient(circle at 10% 12%, rgba(234,63,197,0.55), rgba(20,10,24,0) 46%), radial-gradient(circle at 92% 22%, rgba(114,164,248,0.5), rgba(20,10,24,0) 48%), radial-gradient(circle at 58% -6%, rgba(255,108,36,0.45), rgba(20,10,24,0) 40%), radial-gradient(circle at 30% 108%, rgba(231,255,102,0.3), rgba(20,10,24,0) 44%), #140a18",
           position: "relative",
         }}
       >
@@ -36,15 +38,15 @@ export async function ogImage({ eyebrow, title, footer, photo = false }: { eyebr
           // eslint-disable-next-line @next/next/no-img-element
           <img src={portrait} width={360} height={540} alt="" style={{ position: "absolute", right: 40, bottom: -40 }} />
         )}
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#a9b3c3" }}>
-          <div style={{ width: 12, height: 12, borderRadius: 6, background: "#3ddc97" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#e7ff66" }}>
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#ea3fc5" }} />
           {eyebrow}
         </div>
         <div style={{ display: "flex", fontSize: size, lineHeight: 1.02, letterSpacing: -2, maxWidth: portrait ? 700 : 1000 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 22, color: "#a9b3c3" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 22, color: "#d0ccd8" }}>
           <div style={{ display: "flex", gap: 10 }}>
             {LAYERS.map((l, i) => (
-              <div key={l} style={{ display: "flex", padding: "8px 16px", borderRadius: 999, border: `1px solid ${i === 0 ? "#ff9f1c" : "rgba(255,255,255,0.18)"}`, color: i === 0 ? "#ff9f1c" : "#a9b3c3" }}>
+              <div key={l} style={{ display: "flex", padding: "8px 16px", borderRadius: 999, border: `2px solid ${["#e7ff66", "#ea3fc5", "#72a4f8", "#ff6c24", "#3fd0c4"][i]}`, background: "rgba(8,7,9,0.72)", color: "#f7f5f8" }}>
                 {l}
               </div>
             ))}

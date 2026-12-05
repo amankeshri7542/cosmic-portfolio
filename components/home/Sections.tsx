@@ -115,7 +115,7 @@ export function Services() {
   return (
     <section className="sec block" data-sec="services" id="services" aria-labelledby="svc-h">
       <div className="row-head">
-        <Head kicker="WHAT I DO ✺ ONE ENGINEER, EVERY LAYER" title={["One engineer,", "*every* layer"]} id="svc-h" />
+        <Head kicker="WHAT I DO ✺ ACROSS THE STACK" title={["One engineer,", "*every* layer"]} id="svc-h" />
         <Drip as="p" className="hint hover-only" text="Move over a card. It tilts toward you." />
       </div>
       <div className="grid-4">

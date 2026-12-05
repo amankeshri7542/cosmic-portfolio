@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 //   that have scrolled away. New hosts added later (a card that re-renders) are picked up too.
 // - on a mouse, moves the cursor ring and nudges the hero blobs and portrait, one rAF write per frame
 // - tilts service cards toward the pointer, and swells the cursor ring over anything pressable
+// - melts an image for a moment when the mouse arrives on it (one shared SVG filter, run for under a second)
 // - says hello in the DevTools console
 
 const quiet = () =>
@@ -140,9 +141,33 @@ export function SiteMotion() {
       }
       if (!raf) raf = requestAnimationFrame(frame);
     };
+    // Melt on touch: the image under the pointer ripples like liquid, once, then settles. Mouse only: the
+    // displacement filter is too slow on phones, and a tap has no "arrive" to reward.
+    const wave = document.querySelector<SVGAnimateElement>("#melt animate");
+    let melted: HTMLElement | null = null;
+    let settle = 0;
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || quiet() || !wave) return;
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>(".ph, .art, [data-melt]");
+      if (!el || el === melted) return;
+      if (melted) melted.style.filter = "";
+      melted = el;
+      el.style.filter = "url(#melt)";
+      wave.beginElement();
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => { el.style.filter = ""; }, 820);
+    };
+    const onOut = (e: PointerEvent) => {
+      if (melted && !melted.contains(e.relatedTarget as Node | null)) melted = null;
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
+    document.addEventListener("pointerout", onOut, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("pointerout", onOut);
+      window.clearTimeout(settle);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -167,6 +192,14 @@ export function SiteMotion() {
   return (
     <>
       <span className="ink" aria-hidden="true"><b /><i /></span>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+        <filter id="melt" x="-8%" y="-8%" width="116%" height="128%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G">
+            <animate attributeName="scale" values="0;30;0" keyTimes="0;0.35;1" dur="0.8s" begin="indefinite" />
+          </feDisplacementMap>
+        </filter>
+      </svg>
       <span className="cur ring" aria-hidden="true" />
       <span className="cur dot" aria-hidden="true" />
     </>

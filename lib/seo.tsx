@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { SITE_URL, profile } from "@/content/profile";
 
-export const OG_VERSION = "20261010b"; // bump to make social networks fetch a new preview image
+export const OG_VERSION = "20261206a"; // bump to make social networks fetch a new preview image
 
 // Site-wide preview image (app/opengraph-image.tsx). Articles override it with their own.
-const ogImageRef = { url: `/opengraph-image?v=${OG_VERSION}`, width: 1200, height: 630, alt: "Aman Kumar — Let’s build a product, together." };
+const ogImageRef = { url: `/opengraph-image?v=${OG_VERSION}`, width: 1200, height: 630, alt: "Aman Keshri, software engineer at CodeApto. Colourful on the outside, boringly reliable on the inside." };
 
 export function pageMetadata(path: string, title: string, description: string, extra: Partial<Metadata> = {}): Metadata {
   const url = new URL(path, SITE_URL).toString();
