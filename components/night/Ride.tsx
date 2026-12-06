@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { night, type RideFrame } from "./night";
+import { night, watchNight, type RideFrame } from "./night";
 
 // The kite ride. The window opens until the night fills the screen, and the visitor flies a paper kite through it.
 //
@@ -35,6 +35,7 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const leave = useRef<(href?: string) => void>(() => {});
+  const opener = useRef<HTMLElement | null>(null);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
   const [near, setNear] = useState(-1);
@@ -43,6 +44,7 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
   const [closing, setClosing] = useState(false);
   const [say, setSay] = useState("Kite ride. Arrow keys or W A S D steer. Escape goes back to the page.");
   const [touch, setTouch] = useState(false);
+  const [tip, setTip] = useState(true);
 
   useEffect(() => {
     const el = root.current!;
@@ -51,7 +53,12 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
     const html = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = matchMedia("(pointer: coarse)").matches;
-    const opener = document.activeElement as HTMLElement | null; // read before the page goes inert and drops focus
+    // Who opened the ride: read once, before the page goes inert and drops focus. (In development React runs this
+    // effect twice, and the second time the focused element is the ride itself.)
+    if (!opener.current) {
+      const a = document.activeElement as HTMLElement | null;
+      opener.current = a && a !== document.body && !el.contains(a) ? a : document.querySelector<HTMLElement>(".nw-go button");
+    }
     const hidden = Array.from(document.querySelectorAll<HTMLElement>("body > header, body > main, body > footer, .skip-link")).filter((n) => !n.inert);
     hidden.forEach((n) => (n.inert = true));
     html.classList.add("riding");
@@ -126,24 +133,31 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
       spawn(s, false);
       sparks.push(s);
     }
-    let points = 0, nearNow = -1, hudClock = 0;
+    let points = 0, nearNow = -1, hudClock = 0, steered = 0, tipGone = false;
 
     // input
     const keys = new Set<string>();
     let drag: { x: number; y: number } | null = null;
     const MAP: Record<string, string> = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" };
     const cap = (name: string, on: boolean) => el.querySelector(`[data-k="${name}"]`)?.classList.toggle("on", on);
+    let backstop = 0;
     const exit = (href?: string) => {
       if (phase === "out") return;
       phase = "out";
       leaving = href;
       setClosing(true);
+      backstop = window.setTimeout(() => finish(), 1100); // if no frame comes to close the window, close it anyway
       try {
         if (points > saved) localStorage.setItem("kite-best", String(points));
       } catch {}
     };
     leave.current = exit;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const dir = MAP[e.code];
       if (dir) {
@@ -162,9 +176,9 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
         // keep focus inside the ride
         const stops = Array.from(el.querySelectorAll<HTMLElement>("button:not([disabled])")).filter((b) => b.offsetParent !== null);
         if (!stops.length) return;
-        const i = stops.indexOf(document.activeElement as HTMLElement);
+        const i = stops.indexOf(document.activeElement as HTMLElement), count = stops.length;
         e.preventDefault();
-        stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+        stops[i < 0 ? (e.shiftKey ? count - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + count) % count].focus();
       }
     };
     const onKeyUp = (e: KeyboardEvent) => {
@@ -188,7 +202,7 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
       keys.clear();
       drag = null;
     };
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true); // capture: the ride sees keys before the page's own shortcuts
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", onBlur);
     window.addEventListener("resize", fit);
@@ -223,7 +237,7 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       places.forEach((p, i) => {
-        const x = sx(p.x), y = sy(p.y) + (0.165 / zoom) * vh + 14;
+        const x = sx(p.x), y = sy(p.y) + (0.203 / zoom) * vh + 16;
         if (x < -80 || x > vw + 80 || y < -40 || y > vh + 40) return;
         const label = (i === nearNow ? "↵ " : "") + p.name.toUpperCase();
         const w = ctx.measureText(label).width + 22;
@@ -231,7 +245,8 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
         ctx.strokeStyle = inks[p.ink];
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(x - w / 2, y - 13, w, 26, 13);
+        if (ctx.roundRect) ctx.roundRect(x - w / 2, y - 13, w, 26, 13);
+        else ctx.rect(x - w / 2, y - 13, w, 26);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = p.seen ? inks[p.ink] : paper;
@@ -375,6 +390,10 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
         }
       }
       const n = Math.hypot(ix, iy);
+      if (n > 0.1 && !tipGone && (steered += dt) > 5) {
+        tipGone = true;
+        setTip(false);
+      }
       if (n > 1) {
         ix /= n;
         iy /= n;
@@ -426,6 +445,10 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
           bursts.push({ x: s.x, y: s.y, t: 0, ink: s.ink });
           points += 1;
           setScore(points);
+          if (!tipGone) {
+            tipGone = true;
+            setTip(false);
+          }
           spawn(s, true);
         } else if (d > 2.5) spawn(s, true);
       }
@@ -469,23 +492,30 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
       }
     };
     night.kick();
+    // if the sky stops (the graphics context is lost, or the device cannot keep up), hand the page straight back
+    const unwatch = watchNight(() => {
+      if (night.state !== "on") finish();
+    });
 
     let done = false;
     function finish() {
       if (done) return;
       done = true;
+      clearTimeout(backstop);
       night.ride = null;
       night.kick();
       html.classList.remove("riding");
       hidden.forEach((n) => (n.inert = false));
       onExit(leaving);
-      if (!leaving) opener?.focus?.();
+      if (!leaving) opener.current?.focus?.();
     }
 
     return () => {
+      unwatch();
+      clearTimeout(backstop);
       cancelAnimationFrame(kickoff);
       cancelAnimationFrame(bestTimer);
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKey, true);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("resize", fit);
@@ -503,26 +533,26 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
     };
   }, [onExit]);
 
-  const next = rows.filter((r) => !r.seen).sort((a, b) => a.metres - b.metres)[0] ?? [...rows].sort((a, b) => a.metres - b.metres)[0];
   const here = near >= 0 ? rows[near] : null;
+  const next = here ?? rows.filter((r) => !r.seen).sort((a, b) => a.metres - b.metres)[0] ?? [...rows].sort((a, b) => a.metres - b.metres)[0];
 
   return createPortal(
-    <div ref={root} tabIndex={-1} className={`ride${closing ? " closing" : ""}${panels ? "" : " bare"}`} role="dialog" aria-modal="true" aria-label="Kite ride over the night sky" data-lenis-prevent>
+    <div ref={root} tabIndex={-1} className={`ride${closing ? " closing" : ""}${panels ? "" : " bare"}${here ? " here" : ""}${tip ? "" : " flown"}`} role="dialog" aria-modal="true" aria-label="Kite ride over the night sky" aria-describedby="ride-how" data-lenis-prevent>
       <canvas ref={canvas} className="ride-c" aria-hidden="true" />
       <div className="ride-top">
         <p className="ride-score">
           <span className="ride-star" aria-hidden="true">✺</span>
           <b>{score}</b>
-          <span className="sr"> points</span>
+          <span className="ride-pts">{score === 1 ? "point" : "points"}</span>
           {best > 0 && <span className="ride-best">best {Math.max(best, score)}</span>}
         </p>
         <p className="ride-dest">
-          <i aria-hidden="true" style={{ rotate: `${next.turn}rad` }}>→</i>
+          {here ? <i aria-hidden="true" className="dot" /> : <i aria-hidden="true" style={{ rotate: `${next.turn}rad` }}>→</i>}
           <span>{next.name}</span>
-          <span className="ride-m">{next.metres} m</span>
+          <span className="ride-m">{here ? "here" : `${next.metres} m`}</span>
         </p>
         <div className="ride-btns">
-          <button type="button" className="ride-b" aria-pressed={!panels} onClick={() => setPanels((p) => !p)}>{panels ? "Hide panels" : "Show panels"}</button>
+          <button type="button" className="ride-b" onClick={() => setPanels((p) => !p)}>{panels ? "Hide panels" : "Show panels"}</button>
           <button type="button" className="ride-b solid" onClick={() => leave.current()}>Back to the page <kbd>Esc</kbd></button>
         </div>
       </div>
@@ -543,7 +573,7 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
       </div>
       <div className="ride-foot">
         {touch ? (
-          <p className="ride-tip">Drag anywhere to steer. Catch the sparks. Fly into a star to open its page.</p>
+          <p className="ride-tip" id="ride-how">Drag anywhere to steer. Catch the sparks. Fly into a star to open its page.</p>
         ) : (
           <>
             <div className="ride-keys" aria-hidden="true">
@@ -552,7 +582,7 @@ export default function Ride({ onExit }: { onExit: (href?: string) => void }) {
               <kbd data-k="down">↓</kbd>
               <kbd data-k="right">→</kbd>
             </div>
-            <p className="ride-tip">Arrows or W A S D steer, or drag. Catch the sparks. Fly into a star and press Enter.</p>
+            <p className="ride-tip" id="ride-how">Arrows or W A S D steer, or drag. Catch the sparks. Fly into a star and press Enter.</p>
           </>
         )}
       </div>

@@ -24,5 +24,9 @@
   .view { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .view[hidden] { display: none; }
   .view :global(.label) { color: var(--ink-2); }
+  /* one switch, two positions: a single track, one ink for whichever is on */
+  .view :global(.seg) { display: inline-flex; gap: 4px; padding: 4px; border: 2px solid rgba(245, 242, 234, 0.25); border-radius: 999px; background: rgba(10, 10, 15, 0.6); }
+  .view :global(.seg .tab) { --sc: var(--c1); min-height: 44px; border-color: transparent; }
+  .view :global(.seg .tab:hover) { transform: none; border-color: rgba(245, 242, 234, 0.3); }
   .archive { scroll-margin-top: var(--header-h); }
 }

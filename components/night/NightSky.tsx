@@ -57,8 +57,9 @@ export function NightSky() {
       return s;
     };
     const prog = gl.createProgram()!;
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
     gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.attachShader(prog, fs);
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
     gl.linkProgram(prog);
 
@@ -84,13 +85,14 @@ export function NightSky() {
       gl.uniform3fv(U.u_ink, flat);
     };
 
-    let budget = coarse ? 300_000 : 880_000; // pixels drawn per frame, whatever the size of the screen
+    let budget = coarse ? 420_000 : 880_000; // pixels drawn per frame, whatever the size of the screen
     let detail = 1;
     let vw = 0, vh = 0;
     const size = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
-      const k = Math.min(1, Math.sqrt(budget / (vw * vh)));
+      // up to the budget, and never finer than the screen's own pixels (or twice CSS pixels, which is plenty for paint)
+      const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(budget / (vw * vh)));
       canvas.width = Math.max(2, Math.round(vw * k));
       canvas.height = Math.max(2, Math.round(vh * k));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -106,6 +108,14 @@ export function NightSky() {
     let slow = 0, frames = 0;
     let portrait: HTMLElement | null = null;
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, s: 0, seen: 0 };
+    // which of the things we measure are on screen: their rectangles are only read while they are
+    const seen = new WeakMap<Element, boolean>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) seen.set(e.target, e.isIntersecting);
+      wake();
+    });
+    let watchedWindow: HTMLElement | null = null;
+    let base: [number, number] = [0, 0];
     const spots = new Float32Array(12);
     const noMarks = new Float32Array(24).fill(-1);
     const hole = [0, 0, 0, 0];
@@ -115,15 +125,19 @@ export function NightSky() {
       const ride = night.ride;
       if (route.current.changed) {
         route.current.changed = false;
+        if (portrait) io.unobserve(portrait);
         portrait = document.querySelector<HTMLElement>(".halo");
-        if (quiet || !started) [camX] = skyFor(route.current.path);
+        if (portrait) io.observe(portrait);
+        base = skyFor(route.current.path) as [number, number];
+        if (quiet || !started) camX = base[0];
       }
       // more sky on a tall, narrow screen, so there is always a star or two in view
       const restZoom = vw < vh ? 1.5 : 1.08;
-      const [baseX, baseY] = skyFor(route.current.path);
+      const [baseX, baseY] = base;
       spots.fill(0);
       let marks: Float32Array = noMarks;
       let rate = 0.42;
+      let halo = 0;
 
       if (ride) {
         const f = ride(dt);
@@ -140,9 +154,13 @@ export function NightSky() {
         camY += (targetY - camY) * Math.min(1, ease * 2.2);
         zoom += (restZoom - zoom) * ease;
         open += (0 - open) * Math.min(1, ease * 2);
-        if (portrait?.isConnected) {
+        if (portrait?.isConnected && seen.get(portrait)) {
           const r = portrait.getBoundingClientRect();
-          if (r.bottom > 0 && r.top < vh) spots.set([vx(r.left + r.width / 2), vy(r.top + r.height / 2), (r.width * 0.39) / vh, 0.62], 0);
+          if (r.bottom > 0 && r.top < vh) {
+            spots.set([vx(r.left + r.width / 2), vy(r.top + r.height / 2), (r.width * 0.39) / vh, 0.62], 0);
+            // painted rings only where the portrait stands beside the text, not stacked among it
+            if (r.left > vw * 0.5) halo = 1;
+          }
         }
         // the cursor is a small stone that fades in while it moves and out when it rests
         ptr.x += (ptr.tx - ptr.x) * Math.min(1, dt / 90);
@@ -155,8 +173,13 @@ export function NightSky() {
 
       // the window: on the page it is the framed opening; during the ride it grows to the whole screen
       const el = night.windowEl;
+      if (el !== watchedWindow) {
+        if (watchedWindow) io.unobserve(watchedWindow);
+        watchedWindow = el;
+        if (el) io.observe(el);
+      }
       let on = 0;
-      if (el?.isConnected) {
+      if (el?.isConnected && (seen.get(el) || open > 0.001)) {
         const r = el.getBoundingClientRect();
         if (r.bottom > 0 && r.top < vh && r.width > 0) {
           on = 1;
@@ -177,18 +200,28 @@ export function NightSky() {
         on = 1;
       }
 
-      // the reading column; on screens with no real margin beside it, the whole width is kept calm
-      const column = (vw - 1320 < 260 ? vw : 1320) / 2 / vh;
+      // the reading column; on screens with no real margin beside it, the whole width is kept calm.
+      // Where there is a margin, the paint comes up gradually across the whole of it: no edge to see.
+      const margin = (vw - 1320) / 2;
+      const column = (margin < 130 ? vw : 1320 - 60) / 2 / vh;
+      const feather = Math.max(0.09, (margin + 30) / vh);
       gl.uniform1f(U.u_t, clock);
       gl.uniform2f(U.u_cam, camX, camY);
       gl.uniform1f(U.u_zoom, zoom);
-      gl.uniform1f(U.u_gain, 0.46);
-      gl.uniform4f(U.u_calm, 0, column, 0.09, 0.021);
+      // long reading (an article) and small screens (where the paint is behind everything) get a quieter sky still
+      const hush = /^\/blogs\/.+/.test(route.current.path) ? 0.55 : vw <= 480 ? 0.78 : 1;
+      gl.uniform1f(U.u_gain, 0.46 * (0.6 + 0.4 * hush));
+      gl.uniform4f(U.u_calm, 0, column, feather, 0.021 * hush);
       gl.uniform4fv(U.u_spot, spots);
       gl.uniform4f(U.u_hole, hole[0], hole[1], hole[2], hole[3]);
       gl.uniform1f(U.u_open, on);
       gl.uniform4fv(U.u_mark, marks);
       gl.uniform1f(U.u_detail, detail);
+      gl.uniform1f(U.u_halo, halo);
+      // a canvas stretched far past its own pixels shows stair-steps on near-level edges: soften them there
+      gl.uniform1f(U.u_soft, canvas.width / (vw * Math.min(window.devicePixelRatio || 1, 3)) < 0.56 ? 1.6 : 1);
+      // the window's edge blurs while it opens and closes, and is crisp at rest
+      gl.uniform1f(U.u_edge, open > 0.001 && open < 0.999 ? 0.07 * Math.sin(Math.PI * open) : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       night.view.camX = camX;
       night.view.camY = camY;
@@ -201,7 +234,7 @@ export function NightSky() {
 
     const tick = (now: number) => {
       raf = 0;
-      if (document.hidden || dead) return;
+      if (document.hidden || dead || root.dataset.paper === "on") return; // nothing to draw for, or nothing shown
       const riding = !!night.ride;
       const gap = riding ? 0 : coarse ? 40 : 31;
       const dt = last ? now - last : 16;
@@ -221,8 +254,9 @@ export function NightSky() {
             budget /= 2.2;
             size();
           } else if (!riding) {
+            // give up cleanly: no stale frame left behind, and the page goes back to how it looks without a sky
             dead = true;
-            frame(0);
+            canvas.classList.remove("ready");
             setNightState("off");
             return;
           }
@@ -256,6 +290,7 @@ export function NightSky() {
         return;
       }
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        if (process.env.NODE_ENV !== "production") console.warn("night sky shader:", gl.getProgramInfoLog(prog), gl.getShaderInfoLog(fs));
         setNightState("off");
         return;
       }
@@ -265,7 +300,7 @@ export function NightSky() {
       const loc = gl.getAttribLocation(prog, "a");
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ["u_res", "u_t", "u_cam", "u_zoom", "u_gain", "u_ink", "u_calm", "u_spot", "u_hole", "u_open", "u_mark", "u_detail"]) U[n] = gl.getUniformLocation(prog, n);
+      for (const n of ["u_res", "u_t", "u_cam", "u_zoom", "u_gain", "u_ink", "u_calm", "u_spot", "u_hole", "u_open", "u_mark", "u_detail", "u_halo", "u_soft", "u_edge"]) U[n] = gl.getUniformLocation(prog, n);
       size();
       readInks();
       [camX, camY] = skyFor(route.current.path);
@@ -293,11 +328,19 @@ export function NightSky() {
       if (!raf) wake();
     };
     // The palette cross-fades for about a second when the portrait is tapped: follow it, then settle.
+    const timers = new Set<number>();
     const mo = new MutationObserver(() => {
       if (!U.u_res) return;
-      [0, 250, 500, 800, 1100].forEach((ms) => setTimeout(() => { readInks(); wake(); }, ms));
+      [0, 250, 500, 800, 1100].forEach((ms) => {
+        const id = window.setTimeout(() => {
+          timers.delete(id);
+          readInks();
+          wake();
+        }, ms);
+        timers.add(id);
+      });
     });
-    mo.observe(root, { attributes: true, attributeFilter: ["data-pal", "data-motion"] });
+    mo.observe(root, { attributes: true, attributeFilter: ["data-pal", "data-motion", "data-paper"] });
     const onLost = (e: Event) => {
       e.preventDefault();
       dead = true;
@@ -312,6 +355,9 @@ export function NightSky() {
     canvas.addEventListener("webglcontextlost", onLost);
 
     return () => {
+      dead = true;
+      timers.forEach((id) => clearTimeout(id));
+      io.disconnect();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(poll);
       if (typeof w.cancelIdleCallback === "function") w.cancelIdleCallback(idle);

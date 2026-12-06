@@ -1,7 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentType } from "react";
 import { useRouter } from "next/navigation";
 import { night, watchNight } from "./night";
 
@@ -11,7 +10,10 @@ import { night, watchNight } from "./night";
 // The opening itself is empty. The sky's shader is told where it is (night.windowEl) and paints that rectangle
 // whole. Without WebGL 2 a still of the same painting stands in, and the ride is not offered.
 
-const Ride = dynamic(() => import("./Ride"), { ssr: false });
+type RideProps = { onExit: (href?: string) => void };
+// The ride is fetched when it is first wanted (hover, focus or the click itself), never with the page.
+let rideLoad: Promise<ComponentType<RideProps> | null> | null = null;
+const loadRide = () => (rideLoad ??= import("./Ride").then((m) => m.default as ComponentType<RideProps>).catch(() => ((rideLoad = null), null)));
 const subscribeNever = () => () => {};
 
 export function NightWindow() {
@@ -19,7 +21,9 @@ export function NightWindow() {
   const router = useRouter();
   const sky = useSyncExternalStore(watchNight, () => night.state, () => "wait" as const);
   const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const [Ride, setRide] = useState<ComponentType<RideProps> | null>(null);
   const [riding, setRiding] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [best, setBest] = useState(0);
 
   useEffect(() => {
@@ -30,6 +34,21 @@ export function NightWindow() {
       if (night.windowEl === el) night.windowEl = null;
     };
   }, []);
+
+  // If this page is put away while the ride is open (Back, then Forward), it comes back closed.
+  useEffect(() => () => setRiding(false), []);
+
+  async function fly() {
+    if (night.state !== "on") return;
+    setFailed(false);
+    const Comp = await loadRide();
+    if (!Comp) {
+      setFailed(true);
+      return;
+    }
+    setRide(() => Comp);
+    setRiding(true);
+  }
 
   const readBest = useCallback(() => {
     try {
@@ -54,7 +73,7 @@ export function NightWindow() {
     <div className="nw">
       <div className="nw-frame">
         <div className="nw-pane" ref={pane}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- a plain lazy still: it is only ever fetched when the live sky is missing */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a plain lazy still, hidden as soon as the live sky is on, so it is rarely fetched at all */}
           <img className="nw-still" src="/night/still.webp" alt="" width={1280} height={604} loading="lazy" decoding="async" />
         </div>
       </div>
@@ -62,16 +81,17 @@ export function NightWindow() {
         <div className="nw-label">
           <p className="nw-t disp">Night shift</p>
           <p className="nw-m mono">Aman Keshri · 2026</p>
-          <p className="nw-m mono">One fragment shader on a dark page. No image files.</p>
+          <p className="nw-m mono">GLSL on a dark page</p>
         </div>
         <div className="nw-go">
           {hydrated && sky !== "off" ? (
             <>
-              <button type="button" className="cta cta-main" disabled={sky !== "on"} onClick={() => setRiding(true)} onPointerEnter={() => void import("./Ride")} onFocus={() => void import("./Ride")}>
+              <button type="button" className="cta cta-main" aria-disabled={sky !== "on"} onClick={fly} onPointerEnter={() => void loadRide()} onFocus={() => void loadRide()}>
                 Go fly a kite <span aria-hidden="true">→</span>
               </button>
+              {failed && <p className="hint" role="status">The ride did not load. Check the connection and press the button again.</p>}
               <p className="hint">
-                <span className="hover-only">Arrow keys, W A S D or drag. Esc brings you back.</span>
+                <span className="hover-only">Arrows, W A S D or drag. Esc to land.</span>
                 <span className="touch-only">Drag anywhere to steer.</span>
                 {best > 0 ? ` Your best run: ${best}.` : ""}
               </p>
@@ -81,7 +101,7 @@ export function NightWindow() {
           )}
         </div>
       </div>
-      {riding && <Ride onExit={onExit} />}
+      {riding && Ride && <Ride onExit={onExit} />}
     </div>
   );
 }

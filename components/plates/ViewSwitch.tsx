@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 // Two ways to read the case studies. "Plain words" swaps the working models, spec sheets and notes for three short
 // answers (the problem, what I built, what it guarantees). "Engineering" shows everything and is the default.
@@ -34,13 +34,12 @@ export function ViewSwitch({ className }: { className?: string }) {
   return (
     <div ref={ref} className={className} hidden={!ready}>
       <span className="label" id={labelId}>Read the case studies in</span>
-      <div role="group" aria-labelledby={labelId} className="row">
-        {VIEWS.map((v, i) => (
+      <div role="group" aria-labelledby={labelId} className="seg">
+        {VIEWS.map((v) => (
           <button
             type="button"
             key={v.id}
             className="tab"
-            style={{ "--sc": `var(--c${i + 2})` } as CSSProperties}
             aria-pressed={view === v.id}
             onClick={() => setView(v.id)}
           >

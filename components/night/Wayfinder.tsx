@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 // A small pill at the foot of the long home page: the next section and how far down it is. Press it to go there.
 // It borrows the ride's heads-up display on purpose: the page is flown through too.
-// Shown on wide screens only, after the first screen, and never while the kite ride has the screen.
+// Shown on wide screens only, after the first screen, while the page is moving and for a moment after: at rest it
+// steps aside so it never sits on what is being read. Never while the kite ride has the screen.
 
 const STOPS: [sec: string, label: string][] = [
   ["about", "About"],
@@ -27,6 +28,7 @@ export function Wayfinder() {
   const metres = useRef<HTMLSpanElement>(null);
   const target = useRef<HTMLElement | null>(null);
   const [next, setNext] = useState<string | null>(null);
+  const [moving, setMoving] = useState(false);
 
   useEffect(() => {
     const wide = matchMedia("(min-width: 900px)");
@@ -55,12 +57,20 @@ export function Wayfinder() {
     const ask = () => {
       if (!raf) raf = requestAnimationFrame(read);
     };
+    let rest = 0;
+    const onScroll = () => {
+      ask();
+      setMoving(true);
+      clearTimeout(rest);
+      rest = window.setTimeout(() => setMoving(false), 1800);
+    };
     ask();
-    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", ask);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", ask);
+      clearTimeout(rest);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", ask);
     };
   }, []);
@@ -73,7 +83,7 @@ export function Wayfinder() {
   }
 
   return (
-    <button type="button" className={next ? "wayf on" : "wayf"} onClick={go} tabIndex={next ? 0 : -1} aria-hidden={next ? undefined : true}>
+    <button type="button" className={`wayf${next ? " on" : ""}${moving ? "" : " rest"}`} onClick={go} tabIndex={next ? 0 : -1} aria-hidden={next ? undefined : true}>
       <i aria-hidden="true">↓</i>
       <span className="sr">Next section: </span>
       <span>{next ?? "Next"}</span>
