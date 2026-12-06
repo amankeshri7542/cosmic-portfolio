@@ -100,6 +100,13 @@ Set-up: the studio needs `db/migrations/0002_studio.sql` (two new tables and one
 touched). The Overview offers a **Finish setup** button that applies it under the same lock as
 `scripts/migrate.mjs`; until then nothing is counted and the public site reads as before.
 
+Verification of this round on the local production build (6 December 2026): types and lint clean; 119 of 119
+unit and integration tests; 121 browser checks on desktop and phone (92 with software rendering, as CI runs
+them, where the 30 that need the live sky skip); 16 publishing and studio journeys against a local database;
+axe with no WCAG 2.2 AA violations on every studio view; nothing moving after load on six pages at two widths.
+Lighthouse, mobile: home and `/work` 100 for performance, accessibility, best practices and SEO; `/resume` 99
+and `/about` 96 for performance; layout shift 0 everywhere.
+
 Lighthouse, mobile, local production build, December 2026: home 97 performance (total blocking time 160 ms),
 `/work` 100, `/about` 99; accessibility 100 and layout shift 0 on all three. End-to-end: `tests/e2e/night.spec.ts`
 (28 checks over desktop and phone, including a lost graphics context mid-ride, reduced motion, no WebGL 2 and

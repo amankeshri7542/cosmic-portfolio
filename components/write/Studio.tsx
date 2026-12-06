@@ -107,7 +107,7 @@ export function Studio() {
     signedOut();
   }
 
-  if (auth === "checking") return <div className={w.loading} aria-busy="true">Opening the studio…</div>;
+  if (auth === "checking") return <main className={w.loading} aria-busy="true">Opening the studio…</main>;
   if (auth === "out") {
     return <Login eyebrow="Studio · private" heading="Sign in to the studio." reason={reason} onDone={() => { setReason(undefined); setAuth("in"); }} />;
   }
@@ -144,10 +144,11 @@ export function Studio() {
         </div>
       </header>
 
+      {/* The desk is the page's main landmark while it shows. Hidden, it is not one, so there is only ever one. */}
       {deskOpened && (
-        <div className={s.deskFrame} hidden={view !== "writing"} inert={view !== "writing" || undefined}>
+        <main className={s.deskFrame} hidden={view !== "writing"} inert={view !== "writing" || undefined}>
           <Desk onSignOut={() => signedOut()} />
-        </div>
+        </main>
       )}
 
       {view !== "writing" && (

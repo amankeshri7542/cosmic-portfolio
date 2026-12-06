@@ -29,7 +29,7 @@ export function Login({ onDone, reason, eyebrow = "Writer’s desk · private", 
   }
 
   return (
-    <div className={s.login}>
+    <main className={s.login}>
       <form onSubmit={submit} className={s.loginCard}>
         <p className="label label--caps">{eyebrow}</p>
         <h1>{heading}</h1>
@@ -39,6 +39,6 @@ export function Login({ onDone, reason, eyebrow = "Writer’s desk · private", 
         {error && <p id="pw-err" className={s.err} role="alert">{error}</p>}
         <button className="button button--solid" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       </form>
-    </div>
+    </main>
   );
 }
