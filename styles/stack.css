@@ -1,0 +1,190 @@
+/* The tech stack section (home page, #stack): the stack as a rack.
+   Six units bolted into a rack, top to bottom, each an ink faceplate with its tools on black keycaps.
+   A layer tab pulls its unit out of the rack; the others go dark. A picked keycap turns cream and fills in
+   the tag: hung beside the rack on wide screens, opened inside the unit on narrower ones. Inks always come from --c1…--c4 (they rotate).
+   Motion moves only transform and opacity, and stops with data-motion="off" and prefers-reduced-motion. */
+@layer components {
+  #stack .stk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+
+  /* ───────── layer tabs: colour-coded, each with its unit's ink ───────── */
+  .stk-tabs { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+  .stk-tab {
+    --tsh: var(--paper);
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 48px; padding: 0 18px 0 14px;
+    border-radius: 999px; border: 2px solid color-mix(in srgb, var(--paper) 55%, transparent);
+    background: #0A0A0F; color: var(--paper);
+    font: 700 14px var(--font-mono); cursor: pointer;
+    transition: transform 0.3s var(--ease-pop);
+  }
+  .stk-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--lc, conic-gradient(var(--c1) 0 25%, var(--c2) 0 50%, var(--c3) 0 75%, var(--c4) 0)); box-shadow: 0 0 0 2px #0A0A0F, 0 0 0 3.5px color-mix(in srgb, var(--paper) 40%, transparent); }
+  .stk-tab:hover { transform: translateY(-2px) rotate(-2deg); }
+  .stk-tab[aria-pressed="true"] { --tsh: var(--paper); background: var(--lc, var(--paper)); color: #0A0A0F; border-color: #0A0A0F; box-shadow: 4px 4px 0 var(--tsh); transform: rotate(-2deg); }
+  .stk-tab:not([style])[aria-pressed="true"] { box-shadow: 4px 4px 0 var(--c3); }
+  .stk-tab[aria-pressed="true"] .stk-dot { background: #0A0A0F; box-shadow: none; }
+  .stk-tab:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; border-radius: 999px; }
+
+  /* ───────── the rack: two rails with screw holes, units between them ───────── */
+  .rack {
+    position: relative; container-type: inline-size;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 18px 30px;
+    border-radius: 22px; border: 2px solid color-mix(in srgb, var(--paper) 22%, transparent);
+    background: #0A0A0F;
+  }
+  .rack::before, .rack::after {
+    content: ""; position: absolute; top: 14px; bottom: 14px; left: 8px; width: 12px;
+    border-radius: 4px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--paper) 45%, transparent) 0 2.2px, transparent 2.8px) 50% 0 / 12px 18px repeat-y;
+    pointer-events: none;
+  }
+  .rack::after { left: auto; right: 8px; }
+
+  .unit {
+    position: relative;
+    display: grid; grid-template-columns: 42px minmax(0, 1fr) 16px;
+    border: 3px solid #0A0A0F; border-radius: 14px;
+    background: var(--lc); color: #0A0A0F;
+    box-shadow: 6px 6px 0 var(--paper);
+    transition: transform 0.45s var(--ease-pop);
+  }
+  /* the ears: black flanges with two bolt holes; the left one carries the unit number */
+  .ear {
+    display: grid; place-items: center;
+    border-radius: 10px 0 0 10px;
+    background:
+      radial-gradient(circle at 50% 15px, #0A0A0F 0 3.5px, var(--lc) 4px 6px, transparent 6.5px),
+      radial-gradient(circle at 50% calc(100% - 15px), #0A0A0F 0 3.5px, var(--lc) 4px 6px, transparent 6.5px),
+      #0A0A0F;
+  }
+  .ear.r { border-radius: 0 10px 10px 0; }
+  .ear b { writing-mode: vertical-rl; rotate: 180deg; font: 900 17px/1 var(--font-display); letter-spacing: 0.04em; color: var(--lc); }
+
+  .unit-body { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); grid-template-rows: auto 1fr; --rg: 8px; gap: var(--rg) 24px; padding: 16px 18px 18px; }
+  .unit-h { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .unit-t { margin: 0; font-size: 22px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  /* label-maker tape: the tool count, punched in cream on black */
+  .dymo {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 0 14px;
+    background: #0A0A0F; color: var(--paper);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
+    rotate: -2deg;
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  }
+  .unit-b { grid-column: 1; margin: 0; font-size: 15px; line-height: 1.45; font-weight: 500; }
+  #stack .unit .mw.mm { color: inherit; }
+  .keys { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+
+  /* keycaps: black, with a cream tile behind each logo; the picked one flips to cream and tilts */
+  .key {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 14px 0 8px;
+    border-radius: 10px; border: 2px solid #0A0A0F;
+    background: #0A0A0F; color: var(--paper);
+    box-shadow: inset 0 -4px 0 #2A2A35;
+    font: 600 14px var(--font-text); cursor: pointer;
+    transition: transform 0.3s var(--ease-pop);
+  }
+  .key img { flex: none; width: 26px; height: 26px; padding: 3px; border-radius: 6px; background: var(--paper); }
+  .key:not(:has(img)) { padding-left: 14px; }
+  .key:hover { transform: translateY(-3px) rotate(-3deg); }
+  .key[aria-pressed="true"] {
+    background: var(--paper); color: #0A0A0F;
+    box-shadow: 4px 4px 0 #0A0A0F;
+    transform: translate(-2px, -3px) rotate(-3deg);
+  }
+  .key[aria-pressed="true"] img { background: transparent; }
+  .unit .key:focus-visible { outline: 3px solid #0A0A0F; outline-offset: 3px; border-radius: 12px; }
+
+  /* a tab pulls its unit out of the rack; the rest go dark */
+  .unit.lit { transform: translateX(14px) rotate(-0.4deg); box-shadow: 8px 8px 0 var(--paper), 14px 14px 0 color-mix(in srgb, var(--lc) 55%, transparent); z-index: 1; }
+  .unit.dim { background: #14141B; color: var(--ink-3); border-color: #3A3A46; box-shadow: 6px 6px 0 #24242E; }
+  .unit.dim .ear { background: radial-gradient(circle at 50% 15px, #14141B 0 3.5px, #3A3A46 4px 6px, transparent 6.5px), radial-gradient(circle at 50% calc(100% - 15px), #14141B 0 3.5px, #3A3A46 4px 6px, transparent 6.5px), #0A0A0F; }
+  .unit.dim .dymo { background: #2A2A35; color: var(--ink-2); }
+  .unit.dim .key { border-color: #7A7872; box-shadow: none; }
+  .unit.dim .key[aria-pressed="true"] { border-color: #0A0A0F; box-shadow: 4px 4px 0 var(--lc); }
+  .unit.dim .key:focus-visible { outline-color: var(--paper); }
+
+  /* ───────── the tag hung beside the rack: where I used the picked tool ───────── */
+  .hang { position: relative; min-width: 0; }
+  .tagcard {
+    position: relative;
+    display: flex; flex-direction: column; gap: 16px;
+    padding: 40px 24px 20px;
+    border: 3px solid #0A0A0F; border-radius: 18px;
+    background: var(--paper); color: #0A0A0F;
+    box-shadow: 8px 8px 0 var(--lc);
+    rotate: 1.2deg;
+  }
+  /* punched hole and its string */
+  .tagcard::before { content: ""; position: absolute; top: 12px; left: 50%; width: 18px; height: 18px; translate: -50% 0; border-radius: 50%; background: #0A0A0F; box-shadow: 0 0 0 3px var(--lc), 0 0 0 5px #0A0A0F; }
+  .tag-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-bottom: 12px; border-bottom: 2px dashed rgba(10, 10, 15, 0.45); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+  .tag-u { display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px; border: 2px solid #0A0A0F; border-radius: 5px; background: var(--lc); rotate: -3deg; }
+  .tag-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .tag-name img { flex: none; width: 40px; height: 40px; padding: 5px; border: 2px solid #0A0A0F; border-radius: 10px; background: #FFFFFF; }
+  .tag-t { min-width: 0; font-size: 25px; font-weight: 900; line-height: 1.08; letter-spacing: -0.035em; }
+  .tag-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tag-list li { position: relative; padding-left: 26px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .tag-list li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border: 2px solid #0A0A0F; border-radius: 4px; background: var(--lc); }
+  .tag-list li::after { content: ""; position: absolute; left: 5px; top: 5px; width: 5px; height: 9px; border: solid #0A0A0F; border-width: 0 2.5px 2.5px 0; rotate: 40deg; }
+  .tag-foot { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 2px dashed rgba(10, 10, 15, 0.45); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+
+  /* wide screens: the tag hangs beside the rack and follows you down it */
+  @media (min-width: 1100px) {
+    #stack .stk { grid-template-columns: minmax(0, 1fr) 330px; gap: 26px 40px; }
+    .stk-tabs { grid-column: 1 / -1; }
+    .hang { position: sticky; top: calc(var(--header-h) + 36px); align-self: start; padding-top: 22px; }
+    .hang::before { content: ""; position: absolute; top: -20px; left: 50%; width: 3px; height: 62px; background: var(--paper); rotate: 6deg; transform-origin: 50% 100%; }
+  }
+  /* narrower screens: the tag opens inside the picked tool's own unit, under its keycaps, at its natural height,
+     so the answer shows up where the finger is. Both copies are in the server HTML; only these rules pick one. */
+  .tag-slot { grid-column: 1 / -1; min-width: 0; }
+  .tag-slot:empty { margin-top: calc(-1 * var(--rg)); }
+  @media (min-width: 1100px) { .tag-slot { display: none; } }
+  @media (max-width: 1099px) {
+    .hang { display: none; }
+    .unit .tagcard { margin: 8px 6px 4px 0; rotate: none; box-shadow: 6px 6px 0 #0A0A0F; animation: tagdrop 0.4s var(--ease-pop) both; }
+  }
+  /* a wide unit: the tool sits beside its list */
+  @container (min-width: 600px) {
+    .unit .tagcard { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr auto; gap: 16px 32px; }
+    .unit .tag-top, .unit .tag-foot { grid-column: 1 / -1; }
+    .unit .tag-name { align-self: start; }
+  }
+  @keyframes tagdrop { from { translate: 0 -12px; rotate: -1.5deg; } }
+
+  /* narrow units: the label sits above the keycaps */
+  @container (max-width: 720px) {
+    .unit-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; --rg: 10px; gap: var(--rg); padding: 14px 14px 16px; }
+    .unit-h { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+    .unit-b, .keys { grid-column: 1; grid-row: auto; }
+    .keys { margin-top: 4px; }
+  }
+  @media (max-width: 640px) {
+    .rack { padding: 0; border: 0; background: none; gap: 14px; }
+    .rack::before, .rack::after { display: none; }
+    .unit { grid-template-columns: 34px minmax(0, 1fr) 12px; box-shadow: 5px 5px 0 var(--paper); }
+    .ear b { font-size: 14px; }
+    .unit.lit { transform: translateY(-3px) rotate(-0.6deg); box-shadow: 6px 6px 0 var(--paper), 11px 11px 0 color-mix(in srgb, var(--lc) 55%, transparent); }
+    .unit.dim { box-shadow: 5px 5px 0 #24242E; }
+    .unit-t { font-size: 19px; }
+    .tagcard { padding: 38px 16px 18px; }
+  }
+
+  /* units slide up into the rack as it scrolls into view (translate only; text is never hidden) */
+  @supports (animation-timeline: view()) {
+    .unit { animation: rackin linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+  }
+  @keyframes rackin { from { translate: 0 44px; } }
+
+  /* ───────── stillness ───────── */
+  html[data-motion="off"] :is(.unit, .stk-tab, .key, .tagcard) { animation: none !important; transition: none; }
+  html[data-motion="off"] :is(.stk-tab, .key):hover:not([aria-pressed="true"]) { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.unit, .stk-tab, .key, .tagcard) { animation: none !important; transition: none; }
+    :is(.stk-tab, .key):hover:not([aria-pressed="true"]) { transform: none; }
+  }
+  @media (hover: none) {
+    :is(.stk-tab, .key):hover:not([aria-pressed="true"]) { transform: none; }
+  }
+}
