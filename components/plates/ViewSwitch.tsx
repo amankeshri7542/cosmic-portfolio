@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 // answers (the problem, what I built, what it guarantees). "Engineering" shows everything and is the default.
 // The choice lives only in this page's state: it sets data-view on the page's own root (the nearest .lab), so
 // nothing is stored, nothing leaks to other pages, and a fresh visit starts on Engineering. Without JavaScript the
-// switch stays hidden and the engineering view is what shows (Plate.module.css hides the plain answers unless
+// switch stays invisible (it keeps its place, so nothing below it moves when it appears) and the engineering view is what shows (Plate.module.css hides the plain answers unless
 // an ancestor has data-view="plain").
 
 const VIEWS = [
@@ -32,7 +32,7 @@ export function ViewSwitch({ className }: { className?: string }) {
   }, [view]);
 
   return (
-    <div ref={ref} className={className} hidden={!ready}>
+    <div ref={ref} className={className} data-ready={ready ? "" : undefined} aria-hidden={ready ? undefined : true}>
       <span className="label" id={labelId}>Read the case studies in</span>
       <div role="group" aria-labelledby={labelId} className="seg">
         {VIEWS.map((v) => (

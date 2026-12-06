@@ -209,6 +209,30 @@ test.describe("the painted night: things that used to go wrong", () => {
   });
 });
 
+test.describe("nothing moves once a page has loaded", () => {
+  // The button under the window, and the switch on /work, only appear once the page's script has started. Both keep
+  // their place beforehand: when they used to pop in, everything below jumped, and a click made at that moment missed.
+  for (const [route, marker] of [["/", "#stack"], ["/work", "#hardware-erp"]] as const) {
+    test(`${route}: ${marker} stays where it was`, async ({ page }) => {
+      await page.addInitScript((sel) => {
+        const w = window as unknown as { __tops: number[] };
+        w.__tops = [];
+        const timer = setInterval(() => {
+          const el = document.querySelector(sel);
+          if (el && document.readyState === "complete") w.__tops.push(Math.round(el.getBoundingClientRect().top + window.scrollY));
+        }, 80);
+        setTimeout(() => clearInterval(timer), 6000);
+      }, marker);
+      await page.goto(route);
+      // wait until the page has woken up (React has claimed the page), then a little longer for late arrivals
+      await page.waitForFunction(() => Object.keys(document.querySelector("main") ?? {}).some((k) => k.startsWith("__reactFiber$")));
+      await page.waitForFunction(() => (window as unknown as { __tops: number[] }).__tops.length > 14);
+      const tops = await page.evaluate(() => (window as unknown as { __tops: number[] }).__tops);
+      expect(new Set(tops).size, `positions seen: ${[...new Set(tops)].join(", ")}`).toBe(1);
+    });
+  }
+});
+
 test.describe("the painted night, with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("the sky still turns on, and the ride still opens and closes", async ({ page }) => {

@@ -35,7 +35,9 @@
   .nw-label { display: flex; flex-direction: column; gap: 5px; padding: 16px 20px 15px; border: 2px solid var(--line-strong); border-radius: 4px 14px 4px 4px; background: #0A0A0F; rotate: -1deg; }
   .nw-t { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
   .nw-m { margin: 0; font-size: 12px; color: var(--ink-2); }
-  .nw-go { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  /* The block is the same height whatever it holds (a sentence before the page wakes, then the button, or the
+     sentence about the still): what it shows changes after load, and nothing below it may move when it does. */
+  .nw-go { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 118px; }
   .nw-go .hint { max-width: 340px; }
   .nw-go .cta[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
   .touch-only { display: none; }
