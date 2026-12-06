@@ -26,7 +26,7 @@ const destinations: Destination[] = [
 
 export function SiteHeader() {
   return (
-    <header className={`sec in vis ${styles.header}`} data-sec="head">
+    <header className={`sec in vis ${styles.header}`} data-sec="head" suppressHydrationWarning>
       <div className={styles.bar}>
         <Link href="/" className={styles.mark}>
           AK<span aria-hidden="true">✺</span>

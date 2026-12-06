@@ -10,7 +10,7 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; instrument: ReactNode; ink: 1 | 2 | 3 | 4; tryIt: string }) {
   const thesis = caseHeads[plate.id].thesis;
   return (
-    <article id={plate.id} className={`sec ${styles.plate}`} data-sec="work" aria-labelledby={`${plate.id}-name`} style={{ "--pc": `var(--c${ink})` } as Vars}>
+    <article id={plate.id} className={`sec ${styles.plate}`} data-sec="work" suppressHydrationWarning aria-labelledby={`${plate.id}-name`} style={{ "--pc": `var(--c${ink})` } as Vars}>
       <div className={styles.head}>
         <span className={styles.no} aria-hidden="true">{String(["I", "II", "III"].indexOf(plate.plate) + 1).padStart(2, "0")}</span>
         <Drip as="p" className={`kicker rb ${styles.kick}`} text={`CASE Nº ${plate.plate} ✺ ${plate.system.toUpperCase()}`} />

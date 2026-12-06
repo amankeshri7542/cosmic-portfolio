@@ -11,7 +11,7 @@ const built = process.env.BUILD_TIME?.slice(0, 10) ?? "";
 
 export function SiteFooter() {
   return (
-    <footer className={`sec ${styles.footer}`} data-sec="foot">
+    <footer className={`sec ${styles.footer}`} data-sec="foot" suppressHydrationWarning>
       <div className={styles.grid}>
         <div className={styles.reach}>
           <Drip text="REACH ME ✺ ONE EMAIL AWAY" as="p" className={styles.kick} />

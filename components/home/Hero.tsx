@@ -27,7 +27,7 @@ const stats = [
 
 export function Hero() {
   return (
-    <section className="hero sec in vis live" data-sec="top" aria-labelledby="hero-name">
+    <section className="hero sec in vis live" data-sec="top" suppressHydrationWarning aria-labelledby="hero-name">
       <div className="blob a" aria-hidden="true" />
       <div className="blob b" aria-hidden="true" />
       <div className="blob c" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function Marquees() {
   const a = ["WEB APPS", "BACKENDS & APIs", "AWS CLOUD", "AI ASSISTANTS", "DASHBOARDS", "REAL-TIME"];
   const b = ["REACT", "NEXT.JS", "RUST", "NODE.JS", "POSTGRESQL", "AWS", "DOCKER", "RAG"];
   return (
-    <div className="sec" data-sec="bands" aria-hidden="true">
+    <div className="sec" data-sec="bands" suppressHydrationWarning aria-hidden="true">
       <div className="marquee">
         <div className="track">
           {[...a, ...a].map((t, i) => <span key={i}>{t} <i>✺</i></span>)}
@@ -135,7 +135,7 @@ export function Drips({ lime = false }: { lime?: boolean }) {
   const w = [22, 16, 27, 18, 25, 15, 29, 20, 17, 26, 19, 23, 14, 28, 21, 24];
   const h = [64, 41, 88, 52, 76, 35, 95, 47, 58, 82, 39, 70, 44, 90, 55, 66];
   return (
-    <div className={lime ? "drips lime sec" : "drips"} data-sec={lime ? "drips" : undefined} aria-hidden="true">
+    <div className={lime ? "drips lime sec" : "drips"} data-sec={lime ? "drips" : undefined} suppressHydrationWarning aria-hidden="true">
       {w.map((wd, i) => {
         const d = `${(-((i * 37) % 55) / 10).toFixed(1)}s`;
         return (

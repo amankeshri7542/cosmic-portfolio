@@ -74,7 +74,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <section aria-labelledby="exp-title" className="sec block" id="experience" data-sec="experience">
+        <section aria-labelledby="exp-title" className="sec block" id="experience" data-sec="experience" suppressHydrationWarning>
           <Head n="01" kicker="EXPERIENCE ✺ SINCE FEB 2025" title="Where I’ve *built*" id="exp-title" />
           <ol className={styles.timeline} role="list">
             {experience.map((r, i) => (
@@ -107,7 +107,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <section aria-labelledby="how-title" className="sec block" data-sec="services">
+        <section aria-labelledby="how-title" className="sec block" data-sec="services" suppressHydrationWarning>
           <Head n="02" kicker="HOW I WORK ✺ THREE HABITS" title="How I *work*" id="how-title" flip />
           <ol className={styles.habits} role="list">
             {principles.map((p, i) => (
@@ -121,7 +121,7 @@ export default function AboutPage() {
           </ol>
         </section>
 
-        <section aria-labelledby="cred-title" className="sec block" data-sec="fresh">
+        <section aria-labelledby="cred-title" className="sec block" data-sec="fresh" suppressHydrationWarning>
           <Head n="03" kicker="CREDENTIALS ✺ PAPER TRAIL" title="Certified & *recognised*" id="cred-title" size="sm" />
           <div className="creds">
             {credentials.map((c) => (
@@ -133,7 +133,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="tools-title" className="sec block" data-sec="stack">
+        <section aria-labelledby="tools-title" className="sec block" data-sec="stack" suppressHydrationWarning>
           <Head n="04" kicker="TOOLBOX ✺ SIX LAYERS" title="Tools I *reach* for" id="tools-title" flip />
           <div className={styles.tools}>
             {Object.entries(stack).map(([layer, items], i) => (
@@ -155,7 +155,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="faq-title" className="sec block" id="quick-answers" data-sec="faq">
+        <section aria-labelledby="faq-title" className="sec block" id="quick-answers" data-sec="faq" suppressHydrationWarning>
           <Head n="05" kicker={`QUICK ANSWERS ✺ ${faq.length} OF THEM`} title="Quick *answers*" id="faq-title" size="sm" />
           <div>
             {faq.map((f, i) => (
@@ -176,7 +176,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section aria-labelledby="quiet-title" className={`sec block ${styles.quiet}`} data-sec="contact">
+        <section aria-labelledby="quiet-title" className={`sec block ${styles.quiet}`} data-sec="contact" suppressHydrationWarning>
           <div className={styles.sprig}>
             <span className={styles.glow} aria-hidden="true" />
             <Tulsi />

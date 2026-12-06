@@ -30,7 +30,7 @@ export default function ContactPage() {
           <li><a href={profile.resume}>Resume (PDF)</a></li>
         </ul>
       </PageHead>
-      <section className="sec" data-sec="form" aria-label="Contact form">
+      <section className="sec" data-sec="form" suppressHydrationWarning aria-label="Contact form">
         <ContactForm email={profile.email} />
       </section>
     </div>

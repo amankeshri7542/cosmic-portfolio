@@ -44,7 +44,7 @@ export const plates: Plate[] = [
         body: "Billing, inventory, pricing, unit conversion, customer ledgers and financial reports — deployed on Ubuntu with AWS RDS PostgreSQL and CloudFront.",
       },
     ],
-    access: "Private client system, in daily use. Demo on request.",
+    access: "Private client system, in production. Demo on request.",
   },
   {
     id: "procurement",

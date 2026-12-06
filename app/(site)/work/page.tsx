@@ -54,7 +54,7 @@ export default function WorkPage() {
         </PageHead>
       </div>
 
-      <div className="sec" data-sec="bands" aria-hidden="true">
+      <div className="sec" data-sec="bands" suppressHydrationWarning aria-hidden="true">
         <div className="marquee alt">
           <div className="track">{[...band, ...band].map((t, i) => <span key={i}>{t} <i>✦</i></span>)}</div>
         </div>
@@ -68,7 +68,7 @@ export default function WorkPage() {
 
         <Fresh n="✦" />
 
-        <section id="archive" aria-labelledby="sheet-title" className={`sec block ${styles.archive}`} data-sec="more">
+        <section id="archive" aria-labelledby="sheet-title" className={`sec block ${styles.archive}`} data-sec="more" suppressHydrationWarning>
           <div className="row-head">
             <Head n="✺" kicker={`MORE PROJECTS ✺ ${prints.length} SHIPPED`} title={["Every project,", "*frame* by frame."]} id="sheet-title" />
             <Drip as="p" className="hint" text="Search by tool, or open a card for how it’s built." />
