@@ -2,6 +2,7 @@ import "@/styles/global.css";
 import "@/styles/acid.css";
 import "@/styles/night.css";
 import "@/styles/extras.css";
+import "@/styles/shots.css";
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "./fonts";
 import { SITE_URL, profile } from "@/content/profile";

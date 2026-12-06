@@ -1,0 +1,38 @@
+/* Real screenshots of shipped projects: how they sit in the cards. Filled in by the project-screenshots work. */
+@layer components {
+  /* A fresh build's live screenshot, in the same ink-and-halftone duotone as the project cards (.ph); it clears on hover. */
+  .art.shot { min-height: 0; aspect-ratio: 16 / 9; background: #0E0E16; border-bottom: 3px solid #0A0A0F; }
+  .art.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.15); transition: filter 0.6s, transform 0.8s; }
+  .art.shot::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--pc); mix-blend-mode: multiply; opacity: 0.85; transition: opacity 0.5s; pointer-events: none; }
+  .art.shot::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle, rgba(10, 10, 15, 0.5) 1px, transparent 1.5px) 0 0 / 6px 6px; transition: opacity 0.5s; pointer-events: none; }
+  .feat:is(:hover, :focus-visible) .art.shot img { filter: none; transform: scale(1.04); }
+  .feat:is(:hover, :focus-visible) .art.shot::before, .feat:is(:hover, :focus-visible) .art.shot::after { opacity: 0; }
+
+  /* The wide card puts the picture beside the text only when the picture can keep most of its shape there:
+     in a narrow column a screenshot is cropped to a sliver. Below that the card stacks, picture on top. */
+  @media (min-width: 1100px) {
+    .feat.wide:has(.art.shot) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .feat.wide .art.shot { aspect-ratio: auto; min-height: 260px; border-bottom: 0; }
+    .feat.wide .art.shot img { object-position: left top; }
+  }
+  @media (max-width: 1099px) { .feat.wide:has(.art.shot) { grid-template-columns: minmax(0, 1fr); } }
+
+  html[data-motion="off"] .feat:hover .art.shot img { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .feat:hover .art.shot img { transform: none; } }
+
+  /* On a touch screen nothing hovers, so the tint lifts by itself while a picture crosses the middle of the screen:
+     phone visitors see the real screenshot too. It is tied to the visitor's own scrolling, not to a clock.
+     The timeline is the card's, not the picture's: a card clips its contents, so anything inside it asking for
+     view() would be measured against the card and never change. The picture sits at the top of its card, which
+     is why the range starts early. */
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .feat, .proj { view-timeline: --shot block; }
+      :is(.ph, .art.shot)::before, :is(.ph, .art.shot)::after { animation: tint-lift linear both; animation-timeline: --shot; animation-range: cover 5% cover 75%; }
+      .proj .ph img, .art.shot img { animation: shot-colour linear both; animation-timeline: --shot; animation-range: cover 5% cover 75%; }
+      html[data-motion="off"] :is(.ph, .art.shot)::before, html[data-motion="off"] :is(.ph, .art.shot)::after, html[data-motion="off"] :is(.ph, .art.shot) img { animation: none; }
+    }
+  }
+  @keyframes tint-lift { 28%, 72% { opacity: 0; } }
+  @keyframes shot-colour { 28%, 72% { filter: none; } }
+}

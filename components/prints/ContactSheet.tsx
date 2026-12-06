@@ -40,7 +40,14 @@ export function ContactSheet({ prints, headingId = "sheet-title" }: { prints: Pr
         <p className={styles.count} aria-live="polite">{shown.length} of {prints.length} projects</p>
       </div>
 
-      <ol id="frames" className={styles.frames} aria-labelledby={headingId} data-all={shown.length === prints.length || undefined}>
+      <ol
+        id="frames"
+        className={styles.frames}
+        aria-labelledby={headingId}
+        data-all={shown.length === prints.length || undefined}
+        data-lead2={prints.length % 2 === 1 || undefined}
+        data-lead3={prints.length % 3 === 2 || undefined}
+      >
         {shown.map((p) => {
           const n = prints.indexOf(p) + 1;
           const ink = `var(--c${((n - 1) % 4) + 1})`;
