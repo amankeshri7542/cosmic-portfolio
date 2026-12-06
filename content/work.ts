@@ -11,6 +11,8 @@ export type Plate = {
   stack: string[];
   thesis: string; // what holds
   lede: string;
+  /** The same story for someone who does not write software: no tool names, nothing that is not on the page already. */
+  plain: { problem: string; built: string; holds: string };
   notes: { heading: string; body: string }[];
   link?: { href: string; label: string };
   /** Shown instead of a link when the system is not public. */
@@ -30,6 +32,11 @@ export const plates: Plate[] = [
     thesis: "Everything goes through. Or nothing does.",
     lede:
       "A sale is never just a PDF. It moves stock, changes what a customer owes and lands in the books. This ERP keeps those three records in agreement — even when something fails halfway.",
+    plain: {
+      problem: "A hardware store sells from more than one counter. If a sale saves only halfway, the stock, the customer’s balance and the books stop agreeing.",
+      built: "One system for billing, stock, pricing, customer ledgers and reports, for a store that sells both retail and wholesale.",
+      holds: "A sale is recorded completely or not at all, and two counters can never both sell the last bag.",
+    },
     notes: [
       {
         heading: "One transaction, six steps",
@@ -44,7 +51,7 @@ export const plates: Plate[] = [
         body: "Billing, inventory, pricing, unit conversion, customer ledgers and financial reports — deployed on Ubuntu with AWS RDS PostgreSQL and CloudFront.",
       },
     ],
-    access: "Private client system, in daily use. Demo on request.",
+    access: "Private client system, in production. Demo on request.",
   },
   {
     id: "procurement",
@@ -58,6 +65,11 @@ export const plates: Plate[] = [
     thesis: "Check the role. Check the state. Then move.",
     lede:
       "From a purchase request to a released purchase order, money only moves through gates. Each transition asks two questions before it happens: who is asking, and is this the right moment?",
+    plain: {
+      problem: "A released purchase order is a promise to pay. It must not go out from the wrong person, or before it has been approved.",
+      built: "The screens and the server flows that take a purchase request through approval, choosing a supplier and release, at CodeApto.",
+      holds: "Every step checks who is asking and whether it is the right moment, on the server and not only on the screen.",
+    },
     notes: [
       {
         heading: "The whole workflow",
@@ -85,6 +97,11 @@ export const plates: Plate[] = [
     thesis: "One recipient goes quiet. Everyone else still hears.",
     lede:
       "A real-time chat and calling platform on AWS-managed services. A message to a group is many deliveries, and one closed connection must not cancel the rest.",
+    plain: {
+      problem: "A message to a group is really many deliveries. One person with a dropped connection should not stop it reaching everyone else.",
+      built: "A chat and calling app for one-to-one and group conversations, running on cloud services with no server to keep switched on.",
+      holds: "A failed delivery is noted, and the rest still arrive.",
+    },
     notes: [
       {
         heading: "Connections with identity",

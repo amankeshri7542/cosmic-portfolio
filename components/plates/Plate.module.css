@@ -26,6 +26,11 @@
   .lede { margin: 0; max-width: 720px; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; font-weight: 500; }
   .access { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc); }
 
+  /* ── in plain words: three short answers on a calm panel, for readers who do not write software ── */
+  .plain { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px 32px; margin: 0; padding: clamp(18px, 2.6vw, 28px); border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent); border-radius: 18px; background: rgba(8, 7, 9, 0.72); }
+  .plain dt { margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); }
+  .plain dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+
   /* ── the working model, framed in the plate's colour, next to its spec sheet ── */
   .lab {
     display: grid;

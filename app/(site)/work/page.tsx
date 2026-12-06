@@ -4,6 +4,7 @@ import { Plate } from "@/components/plates/Plate";
 import { CommitSim } from "@/components/sims/CommitSim";
 import { GateSim } from "@/components/sims/GateSim";
 import { FanoutSim } from "@/components/sims/FanoutSim";
+import { ViewSwitch } from "@/components/plates/ViewSwitch";
 import { ContactSheet } from "@/components/prints/ContactSheet";
 import { plates, prints } from "@/content/work";
 import { pageMetadata } from "@/lib/seo";
@@ -57,6 +58,10 @@ export default function WorkPage() {
             <a href="#fresh" style={{ "--sc": "var(--c4)" } as CSSProperties}><span aria-hidden="true">✦</span> Fresh builds</a>
             <a href="#archive" style={{ "--sc": "var(--c1)" } as CSSProperties}><span aria-hidden="true">✺</span> All projects</a>
           </nav>
+          <div className={styles.view}>
+            <span className="label">Read it as</span>
+            <ViewSwitch />
+          </div>
           <p className="hint">
             {projectCount} projects in all: {projectParts.caseStudies} case studies, {projectParts.fresh} fresh builds and {projectParts.shipped} shipped.
           </p>

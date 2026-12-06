@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { TopStage } from "@/components/acid/TopStage";
 import { PageHead } from "@/components/acid/PageHead";
 import { terms } from "@/content/services";
+import { Process } from "@/components/home/Sections";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = pageMetadata(
@@ -33,6 +34,7 @@ export default function ContactPage() {
       <section className="sec" data-sec="form" aria-label="Contact form">
         <ContactForm email={profile.email} />
       </section>
+      <Process />
     </div>
     </div>
   );

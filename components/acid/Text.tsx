@@ -12,7 +12,8 @@ import { Fragment, type CSSProperties, type ElementType, type ReactElement } fro
 // 2. Timing comes from a few shared classes (w0–w7 wobble phase, m0–m5 melt rhythm) and :nth-child staggers in
 //    styles/acid.css, not from an inline style on every letter. That was 47 KB of HTML on the home page.
 // 3. Each host carries `.fx`. SiteMotion turns its animations on only while it is on screen (`.fx.on`), so a long
-//    page never runs hundreds of them at once.
+//    page never runs hundreds of them at once. It may add that class before React has hydrated a late-streamed
+//    part of the page, which is why the hosts carry suppressHydrationWarning: the class is ours, not React's.
 // Split letters are aria-hidden next to a visually hidden copy, so screen readers and search engines read whole words.
 // Randomness is seeded from the text itself, so server and client always agree.
 
@@ -52,7 +53,7 @@ export function Wobble({ text, as: Tag = "h2", className, id, melt = 0.2, label,
   const plain = lines.join(" ").replace(/\*/g, "");
   const rnd = seeded(plain);
   return (
-    <Tag id={id} className={cx("fx", className)}>
+    <Tag id={id} className={cx("fx", className)} suppressHydrationWarning>
       <span className="sr">{label ?? plain}</span>
       {lines.map((line, n) => (
         <span className={cx("line", lineClasses?.[n])} aria-hidden="true" key={n}>
@@ -94,7 +95,7 @@ export function Drip({ text, as: Tag = "span", className, style, id }: DripProps
   };
   if (text.length <= 6 && !text.includes(" ")) {
     return (
-      <Tag className={cx("fx", className)} style={style} id={id}>
+      <Tag className={cx("fx", className)} style={style} id={id} suppressHydrationWarning>
         <span className="sr">{text}</span>
         <span aria-hidden="true" className="word">{Array.from(text).map((c, k) => piece(c, k))}</span>
       </Tag>
@@ -103,7 +104,7 @@ export function Drip({ text, as: Tag = "span", className, style, id }: DripProps
   const words = text.split(" ");
   // one wrapper, so the spaces between words survive inside flex containers such as pills and kickers
   return (
-    <Tag className={cx("fx", className)} style={style} id={id}>
+    <Tag className={cx("fx", className)} style={style} id={id} suppressHydrationWarning>
       <span className="run">
         {words.map((w, i) => (
           <Fragment key={i}>
@@ -170,5 +171,5 @@ export function Melt({ text, as: Tag = "p", className, style, id }: MeltProps) {
     if (i < words.length - 1) out.push(" ");
   });
   if (run.length) out.push(run.join(" "));
-  return <Tag className={cx("fx mlp", className)} style={style} id={id}>{out}</Tag>;
+  return <Tag className={cx("fx mlp", className)} style={style} id={id} suppressHydrationWarning>{out}</Tag>;
 }

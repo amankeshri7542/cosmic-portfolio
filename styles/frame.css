@@ -197,6 +197,9 @@
   .cta-line { box-shadow: none; }
   @media (max-width: 820px) { .cases, .case2.wide { grid-template-columns: minmax(0, 1fr); } }
 
+  /* ───────── the plain-words view of the work page: engineering detail folds away ───────── */
+  html[data-view="plain"] .eng { display: none; }
+
   /* ───────── the quiet part: one small, still block ───────── */
   .quiet { align-self: center; width: min(100%, 440px); margin: 8px auto 0; padding: 26px 30px; border: 1px solid #302c36; border-radius: 14px; background: rgba(8, 7, 9, 0.6); text-align: center; }
   .quiet p { margin: 0; font: 400 15px/1.75 var(--font-text); color: #b6aebd; }
@@ -225,6 +228,18 @@
   .chk-drip { transform-box: fill-box; transform-origin: 50% 0; }
   html[data-motion="melt"] .checker.vis .chk-drip { animation: drool 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
 
+  /* ───────── page transitions ─────────
+     The old page lets go quickly; the new one rises in from below with a curved leading edge, like a tide. */
+  /* the header and everything else outside the page swap at once: controls never fade or move */
+  ::view-transition-old(root) { display: none; }
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(.page-out) { animation: 170ms ease-in both vt-out; }
+  ::view-transition-new(.page-in) { animation: 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in; }
+  html[data-motion="off"]::view-transition-old(.page-out), html[data-motion="off"]::view-transition-new(.page-in) { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(.page-out), ::view-transition-new(.page-in) { animation: none; }
+  }
+
   /* ───────── stillness ───────── */
   html[data-motion="off"] :is(.mnd-out, .mnd-mid, .mandala .orbit, .mandala .orbit i, .trk-sway, .chk-drip, .mandala) { animation: none !important; }
   @media (prefers-reduced-motion: reduce) {
@@ -232,6 +247,8 @@
     :is(.cta, .fact):hover { transform: none; }
   }
 
+  @keyframes vt-out { to { opacity: 0; translate: 0 -14px; } }
+  @keyframes vt-in { from { opacity: 0; translate: 0 26px; } }
   @keyframes chrome { from { background-position: 0 0; } to { background-position: 0 100%; } }
   /* the name settles from a smaller offset than other headings: it is the first thing anyone reads */
   @keyframes settle-name { from { translate: 0 -0.1em; rotate: -3deg; } }

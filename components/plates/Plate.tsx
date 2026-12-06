@@ -30,7 +30,16 @@ export function Plate({ plate, instrument, ink, tryIt, figure }: { plate: PlateD
         {plate.access && <p className={`mono ${styles.access}`}>{plate.access}</p>}
       </div>
 
-      <div className={styles.lab}>
+      <dl className={styles.plain} aria-label={`${plate.name} in plain words`}>
+        {[["The problem", plate.plain.problem], ["What I built", plate.plain.built], ["What it guarantees", plate.plain.holds]].map(([k, v]) => (
+          <div key={k}>
+            <dt className="mono">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className={`eng ${styles.lab}`}>
         <div className={styles.try}>
           <svg className="arrow" viewBox="0 0 70 44" width="56" height="36" aria-hidden="true">
             <path pathLength={1} d="M6 6 C 18 4, 40 8, 48 22 C 54 32, 56 36, 58 40" />
@@ -50,7 +59,7 @@ export function Plate({ plate, instrument, ink, tryIt, figure }: { plate: PlateD
         </aside>
       </div>
 
-      <ol className={styles.notes} role="list">
+      <ol className={`eng ${styles.notes}`} role="list">
         {plate.notes.map((n, i) => (
           <li key={n.heading} className={`jelly ${styles.note}`}>
             <span className={styles.nn} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -59,7 +68,7 @@ export function Plate({ plate, instrument, ink, tryIt, figure }: { plate: PlateD
           </li>
         ))}
       </ol>
-      {figure}
+      {figure && <div className="eng">{figure}</div>}
     </article>
   );
 }

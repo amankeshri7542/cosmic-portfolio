@@ -1,6 +1,7 @@
 @layer reset, tokens, base, layout, components, utilities;
 @layer components {
   .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .view { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   .jump a {
     display: inline-flex;
     align-items: center;
