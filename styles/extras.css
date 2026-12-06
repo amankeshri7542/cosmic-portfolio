@@ -1,0 +1,22 @@
+/* Extras that sit on top of global.css and acid.css. Imported after them from app/layout.tsx. */
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer components {
+  /* ───────── page transitions (app/(site)/template.tsx) ─────────
+     The old page lets go quickly; the new one rises in from below.
+     The header and everything else outside the page swap at once: controls never fade or move. */
+  ::view-transition-old(root) { display: none; }
+  ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(.page-out) { animation: 170ms ease-in both vt-out; }
+  ::view-transition-new(.page-in) { animation: 460ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in; }
+
+  /* "Pause motion" and reduced motion: a plain swap. */
+  html[data-motion="off"]::view-transition-old(.page-out),
+  html[data-motion="off"]::view-transition-new(.page-in) { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(.page-out), ::view-transition-new(.page-in) { animation: none; }
+  }
+
+  @keyframes vt-out { to { opacity: 0; translate: 0 -14px; } }
+  @keyframes vt-in { from { opacity: 0; translate: 0 26px; } }
+}

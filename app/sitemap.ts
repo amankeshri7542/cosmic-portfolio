@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL, lastModified: "2026-10-10" },
     { url: `${SITE_URL}/work`, lastModified: "2026-10-10" },
     { url: `${SITE_URL}/about`, lastModified: "2026-10-10" },
+    { url: `${SITE_URL}/resume`, lastModified: "2026-12-06" },
     { url: `${SITE_URL}/blogs`, lastModified: latest },
     { url: `${SITE_URL}/contact`, lastModified: "2026-10-10" },
     ...posts.map((p) => ({ url: `${SITE_URL}/blogs/${p.slug}`, lastModified: p.modifiedISO ?? p.dateISO })),

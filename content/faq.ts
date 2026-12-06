@@ -25,6 +25,6 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "How can I contact or hire you?",
-    a: "I work full-time at CodeApto and take on select freelance projects alongside it. I’m also happy to talk about full-stack, backend or cloud engineering work. Email me at amankeshri7479@gmail.com, use the contact form at amankeshri.com/contact, or message me on LinkedIn at linkedin.com/in/aman-kumar-keshri. My resume is at amankeshri.com/amankeshridotcom.pdf.",
+    a: "I work full-time at CodeApto and take on select freelance projects alongside it. I’m also happy to talk about full-stack, backend or cloud engineering work. Email me at amankeshri7479@gmail.com, use the contact form at amankeshri.com/contact, or message me on LinkedIn at linkedin.com/in/aman-kumar-keshri. My resume is at amankeshri.com/resume.",
   },
 ];

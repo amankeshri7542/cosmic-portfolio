@@ -6,7 +6,8 @@ import styles from "./Plate.module.css";
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
-/** One case study: a wobbling thesis, the working model in a coloured frame, its spec sheet and three notes. */
+/** One case study: a wobbling thesis, the working model in a coloured frame, its spec sheet and three notes.
+ *  In the "plain words" view (data-view="plain" on the page root, set by ViewSwitch) the model and notes give way to three short answers. */
 export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; instrument: ReactNode; ink: 1 | 2 | 3 | 4; tryIt: string }) {
   const thesis = caseHeads[plate.id].thesis;
   return (
@@ -29,6 +30,16 @@ export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; ins
         )}
         {plate.access && <p className={`mono ${styles.access}`}>{plate.access}</p>}
       </div>
+
+      {/* Plain words: hidden until the switch on the page head asks for it (so without JavaScript, the engineering view). */}
+      <dl className={styles.plain} aria-label={`${plate.name} in plain words`}>
+        {[["The problem", plate.plain.problem], ["What I built", plate.plain.built], ["What it guarantees", plate.plain.holds]].map(([k, v], i) => (
+          <div key={k} className={styles.pq}>
+            <dt className="mono"><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span> {k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className={styles.lab}>
         <div className={styles.try}>

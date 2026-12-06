@@ -6,6 +6,7 @@ const pages = [
   { path: "/about", h1: /Hello, I’m Aman/ },
   { path: "/blogs", h1: /Notes from the workbench/ },
   { path: "/blogs/aws-db", h1: /Beyond the Connection String/ },
+  { path: "/resume", h1: /The short version/ },
   { path: "/contact", h1: /Write to me/ },
   { path: "/thank-you", h1: /Message sent/ },
 ];
@@ -26,14 +27,11 @@ test.describe("routes keep working", () => {
   }
 
   test("files, feeds and redirects", async ({ request }) => {
-    const resume = await request.get("/amankeshridotcom.pdf");
-    expect(resume.status()).toBe(200);
-    expect(resume.headers()["content-type"]).toContain("pdf");
-    // Older resumes are retired: their links still work and land on the current one.
-    for (const old of ["/resume-previous.pdf", "/cloud.pdf"]) {
+    // The PDFs are retired for the /resume page: their links still work and land on it.
+    for (const old of ["/amankeshridotcom.pdf", "/resume-previous.pdf", "/cloud.pdf"]) {
       const r = await request.get(old, { maxRedirects: 0 });
       expect(r.status(), old).toBe(307);
-      expect(r.headers().location, old).toBe("/amankeshridotcom.pdf");
+      expect(r.headers().location, old).toBe("/resume");
     }
     const moved = await request.get("/shivtraders.png", { maxRedirects: 0 });
     expect(moved.status()).toBe(308);
@@ -46,6 +44,7 @@ test.describe("routes keep working", () => {
     expect(robots).toContain("Sitemap: https://www.amankeshri.com/sitemap.xml");
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("https://www.amankeshri.com/blogs/aws-db");
+    expect(sitemap).toContain("https://www.amankeshri.com/resume");
     expect(sitemap).not.toContain("one-sale-three-records"); // illustrated studies stay out
     const llms = await (await request.get("/llms.txt")).text();
     expect(llms).toContain("# Aman Kumar");
@@ -143,6 +142,28 @@ test.describe("instruments", () => {
     await expect(plate.getByText(/410 GoneException/)).toBeVisible();
     await expect(plate.getByText(/2 of 3 delivered/)).toBeVisible();
   });
+
+  test("plain words swaps the engineering detail for three short answers, and back", async ({ page }) => {
+    await page.goto("/work");
+    const plate = page.locator("#hardware-erp");
+    const plain = plate.getByRole("definition").filter({ hasText: "A sale is recorded completely or not at all" });
+    const engineering = page.getByRole("button", { name: "Engineering" });
+    const plainWords = page.getByRole("button", { name: "Plain words" });
+    await expect(engineering).toHaveAttribute("aria-pressed", "true");
+    await expect(plain).toBeHidden();
+    await expect(plate.getByRole("heading", { level: 3, name: "One transaction, six steps" })).toBeVisible();
+    // keyboard: focus the switch and press it
+    await plainWords.focus();
+    await page.keyboard.press("Enter");
+    await expect(plainWords).toHaveAttribute("aria-pressed", "true");
+    await expect(engineering).toHaveAttribute("aria-pressed", "false");
+    await expect(plain).toBeVisible();
+    await expect(plate.getByRole("heading", { level: 3, name: "One transaction, six steps" })).toBeHidden();
+    await expect(plate.getByRole("button", { name: "Sell 1 bag" })).toBeHidden();
+    await engineering.click();
+    await expect(plain).toBeHidden();
+    await expect(plate.getByRole("button", { name: "Sell 1 bag" })).toBeVisible();
+  });
 });
 
 test.describe("the home page", () => {
@@ -204,6 +225,13 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { level: 2, name: "Hello, I’m Aman." })).toBeVisible();
   });
 
+  test("the case studies show the engineering view, and no switch that cannot work", async ({ page }) => {
+    await page.goto("/work");
+    await expect(page.getByRole("button", { name: "Plain words" })).toBeHidden();
+    await expect(page.locator("#hardware-erp").getByRole("heading", { level: 3, name: "One transaction, six steps" })).toBeVisible();
+    await expect(page.locator("#hardware-erp").getByText("A sale is recorded completely or not at all")).toBeHidden();
+  });
+
   test("no heading waits on an animation to become visible", async ({ page }) => {
     for (const path of ["/", "/work", "/about"]) {
       await page.goto(path);
@@ -229,6 +257,27 @@ test.describe("facts stay consistent", () => {
       const html = await (await request.get(path)).text();
       expect(html, path).not.toMatch(/tinyurl\.com|bit\.ly|url-shortner-woad-tau\.vercel\.app\/[A-Za-z0-9_]{6}"/);
     }
+  });
+
+  test("the resume is built from the site's own data", async ({ page }) => {
+    await page.goto("/resume");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const sheet = page.getByRole("article", { name: /Resume of Aman/ });
+    await expect(sheet).toContainText("Software Engineer at CodeApto · Bengaluru");
+    await expect(sheet).toContainText("Software Engineer, CodeApto India");
+    await expect(sheet).toContainText("Joined as an intern in June 2026, full-time since October 2026.");
+    await expect(sheet).toContainText("AWS Certified Solutions Architect");
+    await expect(sheet).not.toContainText(/intern at CodeApto/i);
+    await expect(page.getByRole("button", { name: /Save as PDF/ })).toBeVisible();
+  });
+
+  test("every resume link leads to /resume", async ({ page }) => {
+    for (const path of ["/about", "/contact"]) {
+      await page.goto(path);
+      const links = page.locator("main").getByRole("link", { name: "Resume", exact: true });
+      await expect(links.first(), path).toHaveAttribute("href", "/resume");
+    }
+    await expect(page.locator("footer").getByRole("link", { name: "Resume", exact: true })).toHaveAttribute("href", "/resume");
   });
 
   test("the role reads the same everywhere", async ({ request }) => {

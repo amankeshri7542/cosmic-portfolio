@@ -21,5 +21,8 @@
   .jump a:hover { background: var(--sc); color: #0A0A0F; transform: translateY(-3px) rotate(-2deg); text-decoration: none; }
   .jump a:hover span { background: #0A0A0F; color: var(--sc); }
   @media (hover: none), (prefers-reduced-motion: reduce) { .jump a:hover { transform: none; } }
+  .view { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .view[hidden] { display: none; }
+  .view :global(.label) { color: var(--ink-2); }
   .archive { scroll-margin-top: var(--header-h); }
 }

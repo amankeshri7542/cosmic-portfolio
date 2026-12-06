@@ -26,6 +26,24 @@
   .lede { margin: 0; max-width: 720px; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; font-weight: 500; }
   .access { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc); }
 
+  /* ── in plain words: three short answers for readers who do not write software.
+        Hidden by default, so the engineering view is what shows without JavaScript. ── */
+  .plain { display: none; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; margin: 0; }
+  .pq {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 24px 26px;
+    border: 2px solid color-mix(in srgb, var(--pc) 55%, transparent);
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--pc) 7%, #0A0A0F);
+  }
+  .pq dt { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); }
+  .pq dt span { font: 400 30px/1 var(--font-accent); letter-spacing: 0; text-shadow: 2px 2px 0 #0A0A0F; }
+  .pq dd { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+  :global([data-view="plain"]) .plain { display: grid; }
+  :global([data-view="plain"]) :is(.lab, .notes) { display: none; }
+
   /* ── the working model, framed in the plate's colour, next to its spec sheet ── */
   .lab {
     display: grid;

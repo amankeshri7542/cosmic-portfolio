@@ -1,4 +1,5 @@
-// Public facts, reconciled against the September 2026 resume (public/amankeshridotcom.pdf) and updated in
+// Public facts, reconciled against the September 2026 resume (since retired for the /resume page, which is built
+// from this file) and updated in
 // December 2026: full-time Software Engineer at CodeApto since October 2026 (intern June to September 2026).
 // Keep this file factual: no metrics that are not on the resume, nothing proprietary from employers.
 
@@ -13,7 +14,7 @@ export const profile = {
   email: "amankeshri7479@gmail.com",
   github: "https://github.com/amankeshri7542",
   linkedin: "https://www.linkedin.com/in/aman-kumar-keshri",
-  resume: "/amankeshridotcom.pdf",
+  resume: "/resume", // built from this file, so it is always current
   summary:
     "Software engineer at CodeApto in Bengaluru. I build the interface, the API, the data model and the cloud it runs on, and add applied AI where it earns its place. Open to select freelance projects.",
 } as const;

@@ -16,7 +16,7 @@ export async function knowledge(full: boolean) {
     `- Email: ${profile.email}`,
     `- LinkedIn: ${profile.linkedin}`,
     `- GitHub: ${profile.github}`,
-    `- Resume (PDF): ${SITE_URL}${profile.resume}`,
+    `- Resume: ${SITE_URL}${profile.resume}`,
     `- Last updated: ${faqUpdated}`,
     "",
   );

@@ -37,7 +37,7 @@ export function About() {
           <Melt className="body-p" text="Most of my work sits where correctness matters: billing that has to agree with stock, workflows that must not skip a step, messages that should reach everyone who’s listening. Right now I’m building a procure-to-pay platform at CodeApto with React, TypeScript, Rust and PostgreSQL." />
           <Melt className="body-p" text="Before that I built a full business platform for a cement retailer in Patna, and moved client apps onto AWS. B.E. in Computer Science, AWS Certified Solutions Architect." />
           <div className="row">
-            <a href={profile.resume} className="cta cta-ghost cta-sm">Resume (PDF)</a>
+            <Link href={profile.resume} className="cta cta-ghost cta-sm">Resume</Link>
             <Link href="/about" className="cta cta-ghost cta-sm">My story</Link>
           </div>
         </div>
@@ -170,10 +170,10 @@ export function Experience() {
   );
 }
 
-export function Process() {
+export function Process({ n = "09" }: { n?: string }) {
   return (
     <section className="sec block" data-sec="proc" suppressHydrationWarning aria-labelledby="proc-h">
-      <Head n="09" kicker="PROCESS ✺ HOW WE’D WORK" title={["Four steps,", "*no* surprises"]} id="proc-h" />
+      <Head n={n} kicker="PROCESS ✺ HOW WE’D WORK" title={["Four steps,", "*no* surprises"]} id="proc-h" />
       <ol className="grid-steps" role="list">
         {processSteps().map((s, i) => (
           <li className="step" key={s.title}>
