@@ -44,3 +44,24 @@ Verification on the local production build (10 Oct 2026): lint and types clean; 
 72/72 Playwright (desktop + Pixel 7): a full interactive run, keyboard operation, brief → contact prefill, Motion
 toggle, scroll build and un-build, reduced motion, no-JS, axe WCAG 2.2 AA on every page, and the full publishing
 workflow. Lighthouse mobile: home 91, work 94 performance; best practices and SEO 100; CLS 0.
+
+## The painted night
+
+Added December 2026 on top of the colourful-lab design, which it does not change. The idea: the lab is a room at
+night; behind its wall is a painted night sky; one frame on the wall is a window onto it; you can climb through
+and fly a kite. Starry Nightrider (starrynightrider.com) was the inspiration for the threshold and the brush-stroke
+look. Nothing of theirs is used: no scan, shader, character or wording.
+
+| Piece | Where | Notes |
+| --- | --- | --- |
+| The sky | `components/night/NightSky.tsx`, `shader.ts` | One fixed WebGL 2 canvas behind every public page, one fragment shader, no images. Dabs are laid in rows along a stream function; stars and the page's own "stones" (portrait, cursor, kite) deflect the stream; whorls are Archimedean arms with arc-length dabs. |
+| Staying out of the way | `styles/night.css`, the end of the shader | The canvas is blended with `lighten` over the page's glows (which move under it when `html.sky` is set), and its light is held under a ceiling behind the reading column. Measured on the home page: where the page was dark, about 0.5% of samples in the column rise above the luminance that keeps the small pink labels at 4.5:1. |
+| Budgets | `NightSky.tsx` | Idle start, shader compiled off the main thread where supported, 300k pixels on touch devices and 880k elsewhere, 24 to 30 frames a second, nothing while the tab is hidden. A slow device gets one coat of paint, then fewer pixels, then a still. |
+| Still mode | same | "Pause motion" and `prefers-reduced-motion` stop the clock and the parallax; the picture is redrawn only when the page moves across it. |
+| No WebGL 2 | `Window.tsx` | The page is as it was. The window shows `public/night/still.webp` and does not offer the ride. |
+| The window | `components/night/Window.tsx`, home `#night` | An ink-gradient ring with an empty middle; the shader paints that rectangle at full strength (`night.windowEl`). |
+| The kite ride | `components/night/Ride.tsx` | Loaded on demand. A modal dialog: arrow keys, WASD or drag; sparks; five stars that are pages (also plain buttons in the list); Enter opens one; Esc leaves. Best run in `localStorage` (`kite-best`). No network, no sound. |
+| Wayfinding | `components/night/Wayfinder.tsx` | Wide screens, home page only: the next section and how far down it is. |
+
+Lighthouse, mobile, local production build, December 2026: home 97 performance (total blocking time 190 ms),
+100 accessibility, layout shift 0; `/work` 100.

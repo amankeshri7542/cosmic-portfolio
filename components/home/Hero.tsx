@@ -69,6 +69,8 @@ export function Hero() {
             </div>
             <p className="hero-side">
               Open to select freelance projects. <a href="#brief">Start a brief <span aria-hidden="true">→</span></a>
+              <span className="hero-or"> or </span>
+              <a href="#night">step outside <span aria-hidden="true">↓</span></a>
             </p>
           </div>
           <PaletteHalo>

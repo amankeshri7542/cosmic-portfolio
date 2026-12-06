@@ -9,6 +9,7 @@ import { StackExplorer } from "@/components/home/StackExplorer";
 import { CaseDeck } from "@/components/home/CaseDeck";
 import { BriefBuilder } from "@/components/home/BriefBuilder";
 import { NightWindow } from "@/components/night/Window";
+import { Wayfinder } from "@/components/night/Wayfinder";
 import { fanout, p2p } from "@/components/home/art";
 import { plates, prints } from "@/content/work";
 import { stack } from "@/content/profile";
@@ -107,6 +108,7 @@ export default function Home() {
         <ContactCard />
         <Drips lime />
       </div>
+      <Wayfinder />
       <JsonLd
         data={{
           "@context": "https://schema.org",

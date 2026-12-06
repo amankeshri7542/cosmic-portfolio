@@ -122,3 +122,17 @@
   }
   @media (prefers-reduced-motion: reduce) { .ride, .ride.closing, .ride-here { animation-duration: 1ms; } }
 }
+
+/* ───────── wayfinding on the home page ─────────
+   The ride's destination pill, on the page itself: the next section and how far down it is. */
+@layer components {
+  .hero-or { color: var(--ink-3); }
+  .wayf { position: fixed; left: 50%; bottom: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 11px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.86); color: var(--paper); font: 700 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; translate: -50% 80px; opacity: 0; pointer-events: none; transition: translate 0.5s var(--ease-out), opacity 0.35s, border-color 0.2s; }
+  .wayf.on { translate: -50% 0; opacity: 1; pointer-events: auto; }
+  .wayf:hover { border-color: var(--c1); }
+  .wayf i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c1); color: #0A0A0F; font-style: normal; font-size: 13px; line-height: 1; }
+  .wayf-m { font-weight: 400; color: var(--ink-2); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+  html.riding .wayf { display: none; }
+  @media (max-width: 899px) { .wayf { display: none; } }
+  @media print { .wayf { display: none; } }
+}

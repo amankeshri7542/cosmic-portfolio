@@ -44,7 +44,7 @@ Without a database the site reads the seed essays in `content/posts/`.
 ```
 app/(site)/    public pages (home, work, about, blogs, contact, preview)
 app/write/     the private editor        app/api/   contact, health, editor/*
-components/    story, home, plates, sims, prints, blog, write
+components/    story, home, plates, sims, prints, blog, write, night (the painted sky, its window, the kite ride)
 content/       verified profile and project data
 lib/           db, posts, markdown, seo, editor/*
 components/story  the home scroll story   motion/    optional, idle-loaded enhancements

@@ -18,6 +18,7 @@ const destinations: Destination[] = [
   { href: "/#services", label: "Services", hint: "What you can hire me for" },
   { href: "/#stack", label: "Tech stack", hint: "Tools I ship with" },
   { href: "/#brief", label: "Brief builder", hint: "Pick what you need" },
+  { href: "/#night", label: "Fly a kite", hint: "Step outside: the night sky behind the page" },
   ...plates.map((p) => ({ href: `/work#${p.id}`, label: p.name, hint: `Case study ${p.plate}` })),
   ...prints.map((p) => ({ href: `/work#${p.id}`, label: p.title, hint: p.kind })),
   { href: "/resume", label: "Resume", hint: "One page, always current" },
