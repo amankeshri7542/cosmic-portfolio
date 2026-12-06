@@ -24,7 +24,8 @@ type Dialog =
 const time = (d: number | string) => new Date(d).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 const day = (d: string) => new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
-export function Desk() {
+/** `onSignOut` lets a surrounding shell (the studio) return to its own sign-in screen. */
+export function Desk({ onSignOut }: { onSignOut?: () => void } = {}) {
   const [auth, setAuth] = useState<"checking" | "in" | "out">("checking");
   const [authReason, setAuthReason] = useState<string>();
   const [posts, setPosts] = useState<ListItem[]>([]);
@@ -331,7 +332,7 @@ export function Desk() {
               </button>
             </>
           )}
-          <button type="button" className={s.ghost} onClick={async () => { await save.flush(); await api.logout().catch(() => {}); await mirror.clearAll(); setAuth("out"); }}>Sign out</button>
+          <button type="button" className={s.ghost} onClick={async () => { await save.flush(); await api.logout().catch(() => {}); await mirror.clearAll(); setAuth("out"); onSignOut?.(); }}>Sign out</button>
         </div>
       </header>
 

@@ -10,6 +10,11 @@ export const ORIGIN = "http://localhost:3010";
 export async function resetDb() {
   await sql()`TRUNCATE portfolio_posts, portfolio_post_revisions, portfolio_slug_redirects, portfolio_post_previews, portfolio_login_failures,
     portfolio_editor_sessions, portfolio_contact_messages, portfolio_media CASCADE`;
+  // Studio tables (0002_studio.sql); absent only while a test is exercising the "not set up yet" path.
+  await sql()`DO $$ BEGIN
+    IF to_regclass('public.portfolio_hits') IS NOT NULL THEN TRUNCATE portfolio_hits; END IF;
+    IF to_regclass('public.portfolio_settings') IS NOT NULL THEN TRUNCATE portfolio_settings; END IF;
+  END $$`;
   cookieJar.clear();
   revalidated.length = 0;
 }
@@ -39,3 +44,6 @@ export function request(path: string, init: { method?: string; body?: unknown; c
   if (init.cookie) headers.cookie = init.cookie;
   return new Request(`${ORIGIN}${path}`, { method, headers, body: init.body === undefined ? undefined : JSON.stringify(init.body) });
 }
+
+/** A desktop Chrome user agent: counted as a person by the visitor beacon. */
+export const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";

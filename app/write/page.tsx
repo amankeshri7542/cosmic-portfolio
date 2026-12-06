@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Desk } from "@/components/write/Desk";
+import { Studio } from "@/components/write/Studio";
 
 export const metadata: Metadata = {
-  title: "Writer’s desk",
+  title: "Studio",
   robots: { index: false, follow: false, nocache: true },
 };
 
-/** The private publishing portal. A client app; every action goes through authenticated APIs. */
+/** The private studio: overview, the publishing desk, messages and site settings. A client app; every action goes through authenticated APIs. */
 export default function WritePage() {
-  return <Desk />;
+  return <Studio />;
 }

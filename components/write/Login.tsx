@@ -4,7 +4,7 @@ import { useState } from "react";
 import { api, ApiError } from "./api";
 import s from "./write.module.css";
 
-export function Login({ onDone, reason }: { onDone: () => void; reason?: string }) {
+export function Login({ onDone, reason, eyebrow = "Writer’s desk · private", heading = "Sign in to write." }: { onDone: () => void; reason?: string; eyebrow?: string; heading?: string }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,8 +31,8 @@ export function Login({ onDone, reason }: { onDone: () => void; reason?: string 
   return (
     <div className={s.login}>
       <form onSubmit={submit} className={s.loginCard}>
-        <p className="label label--caps">Writer’s desk · private</p>
-        <h1>Sign in to write.</h1>
+        <p className="label label--caps">{eyebrow}</p>
+        <h1>{heading}</h1>
         {reason && <p className={s.notice}>{reason}</p>}
         <label htmlFor="pw" className="label">Editor password</label>
         <input id="pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={error ? true : undefined} aria-describedby={error ? "pw-err" : undefined} autoFocus />
