@@ -1,0 +1,16 @@
+/* The painted night: the sky behind every page, the window onto it, and the kite ride.
+   The sky itself is drawn by components/night (one WebGL canvas). Everything here is the frame around it. */
+
+@layer components {
+  /* Behind the content, over the page's glows, and blended with "lighten": the paint shows only where it is
+     brighter than the glow or the dotted bench under it, so it never adds light to light. It fades in once its
+     first frame is down. */
+  .night { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: lighten; opacity: 0; transition: opacity 1.6s ease-out; }
+  .night.ready { opacity: 1; }
+  /* With the sky on, the glows go under it. (Without it, nothing here applies and the page is as it always was.) */
+  html.sky .amb { z-index: -2; }
+  html.sky .hero { z-index: auto; }
+  html.sky .hero > .blob { z-index: -2; }
+  [data-paper="on"] .night { display: none; }
+  @media print { .night { display: none; } }
+}
