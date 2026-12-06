@@ -93,7 +93,8 @@ export function NightSky() {
       gl.uniform3fv(U.u_ink, flat);
     };
 
-    let budget = coarse ? 420_000 : 880_000; // pixels drawn per frame, whatever the size of the screen
+    // pixels drawn per frame, whatever the size of the screen: phones, tablets, everything else
+    let budget = coarse ? (Math.min(window.innerWidth, window.innerHeight) >= 700 ? 700_000 : 420_000) : 880_000;
     let detail = 1;
     let vw = 0, vh = 0;
     const size = () => {

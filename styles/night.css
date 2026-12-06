@@ -73,7 +73,7 @@
   .ride-pts { font: 400 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
   .ride-star { color: var(--c1); font-size: 18px; }
   .ride-best { font: 400 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding-left: 9px; border-left: 1px solid rgba(245, 242, 234, 0.25); }
-  .ride-dest { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px 0 12px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.84); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .ride-dest { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.84); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
   .ride-dest i.dot { background: var(--c1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c1) 30%, transparent); width: 12px; height: 12px; margin: 0 5px; }
   .ride-dest i, .ride-p i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c1); color: #0A0A0F; font-style: normal; font-size: 14px; line-height: 1; }
   .ride-m { font-weight: 400; color: var(--ink-2); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
@@ -114,10 +114,11 @@
   .ride :focus-visible { outline: 3px solid var(--c1); outline-offset: 3px; }
   .ride:focus { outline: none; }
 
+  /* below a full desktop width the top row keeps to three things: score, destination, the way back */
+  @media (max-width: 1000px) { .ride-b:not(.solid) { display: none; } }
   @media (max-width: 760px) {
     .ride-top { grid-template-columns: auto 1fr; padding: 12px; }
     .ride-dest { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-    .ride-b:not(.solid) { display: none; }
     .ride-b.solid kbd { display: none; }
     .ride-side { top: auto; bottom: 92px; left: 12px; right: 12px; width: auto; translate: none; }
     .ride-h { display: none; }
