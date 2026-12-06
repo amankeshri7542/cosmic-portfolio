@@ -178,6 +178,51 @@ test.describe("the home page", () => {
     await expect(stack.getByRole("button", { name: "Cloud", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("a layer tab brings its unit to eye level and stays within reach", async ({ page }) => {
+    await page.goto("/");
+    const stack = page.locator("#stack");
+    const tab = stack.getByRole("button", { name: "Delivery", exact: true });
+    const unit = stack.locator('.unit[data-layer="Delivery"]');
+    const height = page.viewportSize()!.height;
+    const middle = async () => {
+      const box = await unit.boundingBox();
+      return box ? (box.y + box.height / 2) / height : -1;
+    };
+    /** Where the unit is once the page has stopped moving (two readings alike, 150 ms apart). */
+    const settled = async () => {
+      let last = -9;
+      for (let i = 0; i < 60; i++) {
+        const now = await middle();
+        if (Math.abs(now - last) < 0.003) return now;
+        last = now;
+        await page.waitForTimeout(150);
+      }
+      return last;
+    };
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-pressed", "true");
+    // the lit unit comes to rest in the middle band of the screen, clear of the header and the pinned tabs
+    await expect.poll(middle, { timeout: 10_000 }).toBeLessThan(0.65);
+    const rest = await settled();
+    expect(rest).toBeGreaterThan(0.3);
+    expect(rest).toBeLessThan(0.65);
+    // the tabs came along, so the next layer is one press away
+    await expect(tab).toBeInViewport({ ratio: 0.9 });
+    const tabsBottom = await stack.locator(".stk-tabs").evaluate((el) => el.getBoundingClientRect().bottom);
+    expect((await unit.boundingBox())!.y).toBeGreaterThan(tabsBottom);
+    // from the tabs, the Tab key goes straight to the lit unit's keys
+    await tab.focus();
+    await page.keyboard.press("Tab"); // the last tab, Applied AI
+    await page.keyboard.press("Tab");
+    await expect(unit.getByRole("button", { name: "Docker" })).toBeFocused();
+    // "All" lights everything again and leaves the page where it is
+    const before = await page.evaluate(() => window.scrollY);
+    await stack.getByRole("button", { name: "All", exact: true }).click();
+    await expect(stack.locator(".unit.dim")).toHaveCount(0);
+    await page.waitForTimeout(300);
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThanOrEqual(2);
+  });
+
   test("the case deck shuffles to the next study", async ({ page }) => {
     await page.goto("/");
     const work = page.locator("#work");
