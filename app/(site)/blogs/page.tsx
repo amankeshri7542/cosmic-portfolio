@@ -29,9 +29,7 @@ export default async function BlogIndex() {
         kicker="BLOG ✺ NOTES & ARTICLES"
         title="Notes from the *workbench.*"
         lede="Databases, transactions, serverless systems and the decisions behind software that keeps working. Written to be useful a year from now."
-      >
-        <p className="row"><a className="cta cta-ghost cta-sm" href="/blogs/rss.xml">Subscribe with RSS</a></p>
-      </PageHead>
+      />
 
       <section aria-labelledby="articles-title">
         <h2 id="articles-title" className="label label--caps">Articles</h2>

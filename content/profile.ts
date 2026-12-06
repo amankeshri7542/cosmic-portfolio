@@ -80,7 +80,6 @@ export const education = {
 export const credentials = [
   { name: "AWS Certified Solutions Architect — Associate (SAA-C03)", date: "Feb 2026" },
   { name: "Advanced Certification in Cloud Computing & DevOps, E&ICT Academy, IIT Guwahati", date: "Apr 2026" },
-  { name: "AWS Certified Cloud Practitioner", date: "Oct 2025" },
   { name: "CODEATHON — 3rd place, JSS Academy of Technical Education", date: "Mar 2023" },
 ];
 

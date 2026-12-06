@@ -21,7 +21,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What are your qualifications?",
-    a: "I hold a B.E. in Computer Science from JSS Academy of Technical Education, Bengaluru (2021–2025). I’m an AWS Certified Solutions Architect – Associate (February 2026) and AWS Certified Cloud Practitioner (October 2025), and I completed an Advanced Certification in Cloud Computing & DevOps from E&ICT Academy, IIT Guwahati (April 2026).",
+    a: "I hold a B.E. in Computer Science from JSS Academy of Technical Education, Bengaluru (2021–2025). I’m an AWS Certified Solutions Architect – Associate (February 2026), and I completed an Advanced Certification in Cloud Computing & DevOps from E&ICT Academy, IIT Guwahati (April 2026).",
   },
   {
     q: "How can I contact or hire you?",

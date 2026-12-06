@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 // The lab's director. Everything here is optional: without it the page is complete and still.
-// - draws the scroll-progress ink line (its motion is pure CSS, driven by the scroll timeline)
 // - marks [data-sec] blocks "in" (seen once) and "vis" (on screen: section-level animations run)
 // - turns text effects on only while their host is on screen (.fx.on / .fx.off), and pauses ambient pieces
 //   that have scrolled away. New hosts added later (a card that re-renders) are picked up too.
@@ -166,7 +165,6 @@ export function SiteMotion() {
 
   return (
     <>
-      <span className="ink" aria-hidden="true"><b /><i /></span>
       <span className="cur ring" aria-hidden="true" />
       <span className="cur dot" aria-hidden="true" />
     </>

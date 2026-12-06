@@ -21,7 +21,7 @@ const burst =
 
 const stats = [
   { n: String(projectCount), label: "PROJECTS BUILT" },
-  { n: "2×", label: "AWS CERTIFIED" },
+  { n: "SAA", label: "AWS CERTIFIED SOLUTIONS ARCHITECT, ASSOCIATE" },
   { n: "3", label: "ENGINEERING ROLES SINCE 2025" },
   { n: "3", label: "LANGUAGES MY AI SPEAKS: HINDI, ENGLISH, HINGLISH" },
 ];

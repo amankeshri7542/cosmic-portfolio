@@ -76,7 +76,7 @@ export const layerBlurbs: Record<string, string> = {
   Interface: "What your users touch, on every screen size.",
   Services: "APIs that check who is asking before anything moves.",
   Data: "Records that stay in agreement, even mid-failure.",
-  Cloud: "AWS, set up properly. Two AWS certifications.",
+  Cloud: "AWS, set up properly. AWS Certified Solutions Architect.",
   Delivery: "Repeatable releases and boring rollbacks.",
   "Applied AI": "Grounded in your data, not guesses.",
 };
@@ -135,7 +135,7 @@ export const homeFaq = [
   { q: "Can I hire you for a freelance project?", a: "Yes, for select projects alongside my full-time role at CodeApto. Customer websites, admin dashboards, mobile apps, billing and workflow systems, real-time features, AI assistants and AWS setups. Email amankeshri7479@gmail.com or use the brief builder above." },
   { q: "What have you built?", a: "A Hardware Store ERP that records every sale in one PostgreSQL transaction, a procure-to-pay platform with Rust and PostgreSQL, Vartalaap (serverless real-time chat on AWS), and a Hindi, English and Hinglish RAG assistant for Shiv Cement Store, plus the live builds above." },
   { q: "What’s your stack?", a: "React, Next.js, TypeScript and React Native in front; Node.js, Express and Rust (Axum) behind; PostgreSQL, MongoDB, Redis and DynamoDB for data; AWS, Docker, GitHub Actions, Nginx and Linux to run it; OpenAI, RAG and Gemini Vision for applied AI." },
-  { q: "What are your qualifications?", a: "B.E. in Computer Science from JSS Academy of Technical Education, Bengaluru (2021–2025). AWS Certified Solutions Architect – Associate (Feb 2026), AWS Certified Cloud Practitioner (Oct 2025), and an Advanced Certification in Cloud Computing & DevOps from E&ICT Academy, IIT Guwahati (Apr 2026)." },
+  { q: "What are your qualifications?", a: "B.E. in Computer Science from JSS Academy of Technical Education, Bengaluru (2021–2025). AWS Certified Solutions Architect – Associate (Feb 2026), and an Advanced Certification in Cloud Computing & DevOps from E&ICT Academy, IIT Guwahati (Apr 2026)." },
   { q: "Do you work with clients outside Bengaluru?", a: "Yes. I’ve worked remotely (Technosys) and for a client in Patna (Shiv Cement Store), and I work with clients anywhere over email, calls and a shared preview link." },
 ];
 
