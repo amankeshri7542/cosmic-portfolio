@@ -108,25 +108,32 @@ export const caseHeads: Record<string, { short: string; thesis: string }> = {
   vartalaap: { short: "Vartalaap", thesis: "One recipient goes quiet. Everyone else still *hears.*" },
 };
 
-export const fresh = {
+/** A screenshot of the live build. Without one, the card shows its drawn art instead. */
+export type FreshShot = { src: string; width: number; height: number; alt: string };
+export type FreshBuild = { href: string; kicker: string; title: string; body: string; tags?: string[]; image?: FreshShot };
+
+export const fresh: { systemLab: FreshBuild & { tags: string[] }; dreamHome: FreshBuild; subhangi: FreshBuild } = {
   systemLab: {
     href: "https://sys-design-learning.vercel.app/",
-    kicker: "SYSTEM LAB · INTERACTIVE LEARNING · 18 LESSONS",
+    kicker: "SYSTEM LAB · INTERACTIVE LEARNING · 57 LESSONS",
     title: "Watch systems work. Then watch them *break.*",
     body: "An animated field guide to system design. Every lesson is a live simulation: see a problem, switch on a fix and watch response time, cache hits and failures react. It ends with a capstone: keep a URL shortener alive under growing traffic.",
     tags: ["Load balancing", "Caching & CDNs", "Sharding", "Queues & retries", "Circuit breakers", "Autoscaling"],
+    image: { src: "/work/system-lab.webp", width: 1600, height: 900, alt: "System Lab home page: a live simulation where a crowd of requests queues at a single server, with response time and failures shown below" },
   },
   dreamHome: {
     href: "https://dream-home-liard-nine.vercel.app/",
     kicker: "DREAM HOME · 3D SANDBOX",
     title: "Build the home you keep *imagining.*",
     body: "A warm, playful 3D sandbox. Plan the rooms, doors, furniture and garden, then walk through the home you designed. Works as a home-screen web app on iPhone.",
+    image: { src: "/work/dream-home.webp", width: 1600, height: 900, alt: "Dream Home sample house in 3D, seen from above: two bedrooms, kitchen, bathroom and living room, each furnished and labelled with its area" },
   },
   subhangi: {
     href: "https://subhangi-keshri.vercel.app/",
     kicker: "CLIENT SITE · INTERIOR DESIGNER PORTFOLIO",
     title: "From AutoCAD layout to *site.*",
     body: "Portfolio for Subhangi Keshri, an interior designer in Bangalore: a guided studio tour, a room-by-room case study, resume with CV download, and light and dark modes.",
+    image: { src: "/work/subhangi-keshri.webp", width: 1600, height: 900, alt: "Subhangi Keshri’s portfolio home page: three pieces of her joinery rebuilt in 3D above her name and role" },
   },
 };
 

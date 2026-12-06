@@ -6,6 +6,7 @@ import { PrintButton } from "@/components/resume/PrintButton";
 import { credentials, education, experience, profile, stack, SITE_URL } from "@/content/profile";
 import { plates } from "@/content/work";
 import { pageMetadata } from "@/lib/seo";
+import { getSiteSettings } from "@/lib/studio/settings";
 import styles from "./resume.module.css";
 
 export const metadata: Metadata = pageMetadata(
@@ -20,7 +21,11 @@ const github = profile.github.replace(/^https?:\/\//, "");
 
 /** One page, built from the same data as the rest of the site, so it can never fall behind it.
  *  On screen it is a sheet of paper on the dark ground; in print it is only the sheet. */
-export default function ResumePage() {
+export default async function ResumePage() {
+  // An uploaded PDF (set from the private studio) becomes the one way to take the page away as a file; without
+  // one, the browser's print dialog does that job. Never both side by side: they read as the same button twice.
+  const { resume } = await getSiteSettings();
+  const hasPdf = resume !== null;
   return (
     <div className="lab">
       <Ambient />
@@ -28,11 +33,16 @@ export default function ResumePage() {
         <PageHead
           kicker="RESUME ✺ ONE PAGE, ALWAYS CURRENT"
           title="The short *version.*"
-          lede="Everything on this sheet comes from the same data as the rest of the site. Save it as a PDF from your browser’s print dialog."
+          lede={`Everything on this sheet comes from the same data as the rest of the site. ${hasPdf ? "Download it as a PDF, or print this page." : "Save it as a PDF from your browser’s print dialog."}`}
           className={styles.head}
         >
           <p className="row">
-            <PrintButton />
+            {hasPdf && (
+              <a className="cta cta-main cta-sm" href="/resume.pdf">
+                Download PDF <span aria-hidden="true">↓</span>
+              </a>
+            )}
+            <PrintButton quiet={hasPdf} />
             <Link className="cta cta-ghost cta-sm" href="/contact">Get in touch</Link>
           </p>
         </PageHead>

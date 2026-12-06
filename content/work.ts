@@ -141,7 +141,7 @@ export const prints: Print[] = [
     title: "Shiv Cement Store",
     kind: "Business platform · applied AI",
     date: "2025 — 2026",
-    image: { src: "/work/shiv-cement.webp", width: 1600, height: 730, alt: "Shiv Cement Store website home page with product categories" },
+    image: { src: "/work/shiv-cement.webp", width: 1600, height: 872, alt: "Shiv Cement Store website: the store front in Sipara, Patna behind the heading, a get-a-quote button and the AI assistant launcher" },
     description:
       "Customer website, staff and admin mobile app, and the REST API between them for a cement retailer in Patna.",
     detail:
@@ -167,7 +167,7 @@ export const prints: Print[] = [
     title: "MedScan AI",
     kind: "Vision · applied AI",
     date: "Earlier work",
-    image: { src: "/work/medscan.webp", width: 1600, height: 903, alt: "MedScan AI interface identifying a medicine from a photo" },
+    image: { src: "/work/medscan.webp", width: 1600, height: 900, alt: "MedScan AI home page: search a medicine by name, check drug interactions or symptoms, or upload a photo" },
     description: "Photograph a medicine strip and get a readable summary, using Gemini Vision. Web, mobile and an Android APK.",
     detail: "An information tool. Its output is not a substitute for professional medical advice.",
     tech: ["Gemini Vision", "AWS", "Next.js", "React Native"],
@@ -190,7 +190,7 @@ export const prints: Print[] = [
     title: "Foxpop.in",
     kind: "Commerce",
     date: "Earlier work",
-    image: { src: "/work/foxpop.webp", width: 1600, height: 873, alt: "Foxpop makhana store promotional banner" },
+    image: { src: "/work/foxpop.webp", width: 1600, height: 900, alt: "FoxPop Makhana store home page with the combo pack at ₹516 and the four flavours below" },
     description: "An online store for makhana: catalogue, payments and a deployment pipeline.",
     detail: "MERN on AWS EC2 behind Nginx, with Razorpay for payments.",
     tech: ["MongoDB", "Express", "React", "Node.js", "AWS EC2", "Nginx", "Razorpay"],
@@ -212,7 +212,7 @@ export const prints: Print[] = [
     title: "Prompt Enhancer",
     kind: "Language · applied AI",
     date: "Earlier work",
-    image: { src: "/work/prompt-enhancer.webp", width: 1600, height: 873, alt: "Prompt Enhancer interface" },
+    image: { src: "/work/prompt-enhancer.webp", width: 1600, height: 900, alt: "Prompt Enhancer, now titled Prompt Studio: choose the target model, task type and technique, then describe the idea" },
     description: "Rewrites a rough language-model prompt into clearer instructions.",
     detail: "A focused interface around the OpenAI API, built with Next.js.",
     tech: ["Next.js", "OpenAI", "Vercel"],
@@ -227,6 +227,18 @@ export const prints: Print[] = [
     description: "Event-driven email and SMS notifications, with Step Functions coordinating state and delivery.",
     detail: "Lambda, API Gateway, SNS and SES — cost-conscious and with nothing to keep running between events.",
     tech: ["AWS Lambda", "Step Functions", "SNS", "SES", "Python"],
+  },
+  {
+    id: "chef-arti",
+    title: "Chef Arti",
+    kind: "Cooking · applied AI",
+    date: "May — Aug 2026",
+    image: { src: "/work/chef-arti.webp", width: 1600, height: 900, alt: "Chef Arti home screen in Hinglish: a recipe search box, a greeting card, and the first quick actions, fridge scan and chat" },
+    description: "A Hinglish recipe app that helps decide what to cook today. It installs on a phone like an app.",
+    detail:
+      "Search looks in a curated recipe library first, through pgvector similarity in Supabase Postgres, and only asks OpenAI to write a new recipe when nothing fits. It also reads ingredients from a fridge photo, suggests dishes for leftovers and keeps a short chat memory in Upstash Redis. Next.js 16 with Clerk sign-in and Razorpay subscriptions.",
+    tech: ["Next.js", "TypeScript", "Supabase", "pgvector", "OpenAI", "Upstash Redis", "Clerk", "Razorpay"],
+    href: "https://arti.amankeshri.com",
   },
 ];
 

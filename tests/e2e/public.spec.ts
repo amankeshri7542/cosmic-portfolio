@@ -172,7 +172,8 @@ test.describe("the home page", () => {
     const stack = page.locator("#stack");
     await stack.getByRole("button", { name: "Rust / Axum" }).click();
     await expect(stack.getByRole("button", { name: "Rust / Axum" })).toHaveAttribute("aria-pressed", "true");
-    await expect(stack.getByText("Procure-to-Pay platform (CodeApto)")).toBeVisible();
+    // the tag is in the page twice (beside the rack on wide screens, inside the picked unit on narrow ones): one shows
+    await expect(stack.getByText("Procure-to-Pay platform (CodeApto)").filter({ visible: true })).toHaveCount(1);
     await stack.getByRole("button", { name: "Cloud", exact: true }).click();
     await expect(stack.getByRole("button", { name: "Cloud", exact: true })).toHaveAttribute("aria-pressed", "true");
   });

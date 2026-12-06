@@ -10,8 +10,8 @@ export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 export const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/avif", "image/gif"];
 const FORMAT_TYPES: Record<string, string> = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp", avif: "image/avif", heif: "image/avif", gif: "image/gif" };
 const EXTENSIONS: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif" };
-const LOCAL_DIR = path.join(process.cwd(), "public", "uploads-dev");
-const LOCAL_URL = "/uploads-dev/";
+export const LOCAL_DIR = path.join(process.cwd(), "public", "uploads-dev");
+export const LOCAL_URL = "/uploads-dev/";
 
 export type MediaRecord = {
   id: string;

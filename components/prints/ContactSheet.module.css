@@ -19,11 +19,16 @@
 
   .frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 26px 22px; }
   @media (min-width: 700px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* three across with a wide first card: eight projects fill three rows with no hole */
+  /* The first card goes wide only when that fills the last row: an odd count in two columns,
+     a count one short of a full row in three (eight did; nine fill three rows as they are). */
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .frames[data-all][data-lead2] > .frame:first-child { grid-column: span 2; }
+    .frames[data-all][data-lead2] > .frame:first-child .thumb img { aspect-ratio: 21 / 9; }
+  }
   @media (min-width: 1100px) {
     .frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .frames[data-all] > .frame:first-child { grid-column: span 2; }
-    .frames[data-all] > .frame:first-child .thumb img { aspect-ratio: 21 / 9; }
+    .frames[data-all][data-lead3] > .frame:first-child { grid-column: span 2; }
+    .frames[data-all][data-lead3] > .frame:first-child .thumb img { aspect-ratio: 21 / 9; }
   }
   .frame {
     display: flex;
@@ -46,6 +51,18 @@
   .frame:is(:hover, :focus-within, :target) .thumb img, .frame:has(details[open]) .thumb img { filter: none; transform: scale(1.04); }
   .frame:is(:hover, :focus-within, :target) .thumb::before, .frame:is(:hover, :focus-within, :target) .thumb::after,
   .frame:has(details[open]) .thumb::before, .frame:has(details[open]) .thumb::after { opacity: 0; }
+  /* On a touch screen nothing hovers: the tint lifts while a picture crosses the middle of the screen (see shots.css,
+     which also says why the timeline belongs to the card). */
+  @media (hover: none) {
+    @supports (animation-timeline: view()) {
+      .frame { view-timeline: --thumb block; }
+      .thumb::before, .thumb::after { animation: tintLift linear both; animation-timeline: --thumb; animation-range: cover 5% cover 75%; }
+      .thumb img { animation: shotColour linear both; animation-timeline: --thumb; animation-range: cover 5% cover 75%; }
+      :global(html[data-motion="off"]) .thumb::before, :global(html[data-motion="off"]) .thumb::after, :global(html[data-motion="off"]) .thumb img { animation: none; }
+    }
+  }
+  @keyframes tintLift { 28%, 72% { opacity: 0; } }
+  @keyframes shotColour { 28%, 72% { filter: none; } }
   .no { position: absolute; z-index: 2; left: 14px; top: 14px; padding: 4px 9px; border: 2px solid #0A0A0F; border-radius: 4px; background: var(--paper); color: #0A0A0F; font: 700 11px var(--font-mono); rotate: var(--pr); }
 
   .body { display: flex; flex-direction: column; gap: 10px; padding: 22px; flex: 1 1 auto; }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Finder, type Destination } from "./Finder";
 import { NavLinks } from "./NavLinks";
+import { KiteButton } from "./night/KiteButton";
 import { plates, prints } from "@/content/work";
 import styles from "./SiteHeader.module.css";
 
@@ -42,6 +43,7 @@ export function SiteHeader() {
           <NavLinks items={primaryNav} className={styles.nav} />
         </Suspense>
         <div className={styles.tools}>
+          <KiteButton />
           <Finder destinations={destinations} primary={primaryNav} />
           <Link href="/contact" className={`cta cta-main ${styles.hire}`}>Get in touch</Link>
         </div>

@@ -5,6 +5,6 @@
     {"name": "dev-nodb", "runtimeExecutable": "env", "runtimeArgs": ["DATABASE_URL=", "DATABASE_URL_UNPOOLED=", "POSTGRES_URL=", "npx", "next", "dev", "-p", "3011"], "port": 3011},
     {"name": "prod", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "3001", "-H", "127.0.0.1"], "port": 3001},
     {"name": "prod-nodb", "runtimeExecutable": "env", "runtimeArgs": ["DATABASE_URL=", "DATABASE_URL_UNPOOLED=", "POSTGRES_URL=", "npx", "next", "start", "-p", "3002", "-H", "127.0.0.1"], "port": 3002},
-    {"name": "dev-login", "runtimeExecutable": "env", "runtimeArgs": ["EDITOR_PASSWORD_HASH=scrypt$32768$8$1$e0dfe519b94af6ea3c44ce3274a55032$4ff836d374b896f8e3ffe85a90ccb0269d8763e997b0aabd5378dd3ca67b9c1eaca2369efacb1322c38e51d20329c4a50b54ef9f3201249b1d6c26db548102f6", "npx", "next", "dev", "-p", "3010"], "port": 3010}
+    {"name": "dev-login", "runtimeExecutable": "env", "runtimeArgs": ["EDITOR_PASSWORD_HASH=scrypt\\$32768\\$8\\$1\\$e0dfe519b94af6ea3c44ce3274a55032\\$4ff836d374b896f8e3ffe85a90ccb0269d8763e997b0aabd5378dd3ca67b9c1eaca2369efacb1322c38e51d20329c4a50b54ef9f3201249b1d6c26db548102f6", "npx", "next", "dev", "-p", "3010"], "port": 3010}
   ]
 }

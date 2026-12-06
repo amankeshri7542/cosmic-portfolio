@@ -7,6 +7,8 @@ import { PaletteHalo } from "@/components/acid/PaletteHalo";
 import type { IconName } from "@/components/acid/icons";
 import { projectCount } from "@/content/counts";
 import { profile } from "@/content/profile";
+import { getSiteSettings } from "@/lib/studio/settings";
+import { availabilityLine, type AvailabilityState } from "@/lib/studio/site-types";
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
@@ -25,6 +27,31 @@ const stats = [
   { n: "3", label: "ENGINEERING ROLES SINCE 2025" },
   { n: "3", label: "LANGUAGES MY AI SPEAKS: HINDI, ENGLISH, HINGLISH" },
 ];
+
+/** The availability line, set from the private studio; today's wording until it is changed there. */
+async function Availability() {
+  const { availability } = await getSiteSettings();
+  const line = availabilityLine(availability);
+  if (availability.state === "closed") return <>{line} <a href="#night">Step outside <span aria-hidden="true">↓</span></a></>;
+  return (
+    <>
+      {line} <a href="#brief">Start a brief <span aria-hidden="true">→</span></a>
+      <span className="hero-or"> or </span>
+      <a href="#night">step outside <span aria-hidden="true">↓</span></a>
+    </>
+  );
+}
+
+/** The words round the badge follow the same setting, so the badge never contradicts the line beside it. */
+const BADGE: Record<AvailabilityState, string> = {
+  open: "OPEN TO SELECT PROJECTS ✺ SAY HELLO ✺",
+  limited: "LIMITED AVAILABILITY ✺ SAY HELLO ✺",
+  closed: "NOT TAKING PROJECTS NOW ✺ SAY HELLO ✺",
+};
+async function BadgeWords() {
+  const { availability } = await getSiteSettings();
+  return BADGE[availability.state];
+}
 
 export function Hero() {
   return (
@@ -68,9 +95,7 @@ export function Hero() {
               <Link href={profile.resume} className="cta cta-ghost">Resume</Link>
             </div>
             <p className="hero-side">
-              Open to select freelance projects. <a href="#brief">Start a brief <span aria-hidden="true">→</span></a>
-              <span className="hero-or"> or </span>
-              <a href="#night">step outside <span aria-hidden="true">↓</span></a>
+              <Availability />
             </p>
           </div>
           <PaletteHalo>
@@ -92,7 +117,7 @@ export function Hero() {
                 </defs>
                 <polygon className="burst" points={burst} />
                 <text className="bt">
-                  <textPath href="#bdg" textLength="236" lengthAdjust="spacing">OPEN TO SELECT PROJECTS ✺ SAY HELLO ✺</textPath>
+                  <textPath href="#bdg" textLength="236" lengthAdjust="spacing"><BadgeWords /></textPath>
                 </text>
                 <text x="60" y="71" className="bc">✺</text>
               </svg>

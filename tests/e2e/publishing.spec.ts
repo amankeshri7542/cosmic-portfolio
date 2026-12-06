@@ -17,13 +17,16 @@ const image = path.join(process.cwd(), "public/work/shiv-cement-architecture.web
 
 async function signIn(page: Page) {
   page.on("dialog", (d) => d.accept().catch(() => {}));
-  await page.goto("/write");
+  await page.goto("/write?view=writing");
   const pw = page.getByLabel("Editor password");
-  if (await pw.isVisible().catch(() => false)) {
+  const desk = page.getByText("Writer’s desk");
+  // The studio checks the session first, then shows either the sign-in form or the desk: wait for one of them.
+  await expect(pw.or(desk)).toBeVisible({ timeout: 30_000 });
+  if (await pw.isVisible()) {
     await pw.fill(PASSWORD);
     await page.getByRole("button", { name: "Sign in" }).click();
   }
-  await expect(page.getByText("Writer’s desk")).toBeVisible();
+  await expect(desk).toBeVisible({ timeout: 15_000 });
 }
 
 async function saved(page: Page) {
@@ -79,7 +82,7 @@ test("text typed while the server is unreachable is kept on the device and offer
   await page.keyboard.type("Written while offline.");
   await expect(page.locator("[data-kind]").first()).toHaveAttribute("data-kind", "offline", { timeout: 15_000 });
   await page.unrouteAll({ behavior: "ignoreErrors" });
-  await page.goto("/write");
+  await page.goto("/write?view=writing");
   await openArticle(page, new RegExp(`Field test ${stamp}`));
   await expect(page.getByText(/This device has newer text/)).toBeVisible();
   await page.getByRole("button", { name: "Restore it" }).click();

@@ -1,7 +1,9 @@
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Drip, Melt, Wobble } from "@/components/acid/Text";
 import { experience, credentials, education, profile } from "@/content/profile";
-import { fresh, habits, homeFaq, processSteps, services, terms } from "@/content/services";
+import { fresh, habits, homeFaq, processSteps, services, terms, type FreshShot } from "@/content/services";
 import { getPublishedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/post-types";
 import { erp, homeArt, sysArt, type Figure } from "./art";
@@ -88,19 +90,32 @@ export function Services() {
   );
 }
 
+/** A fresh build's picture: its live screenshot under the ink halftone, or the drawn art when there is no screenshot. */
+function FreshArt({ shot, ink, sizes, children }: { shot?: FreshShot; ink: string; sizes: string; children: ReactNode }) {
+  if (!shot) return children;
+  return (
+    <div className="art shot" style={{ "--pc": ink } as CSSProperties}>
+      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} />
+    </div>
+  );
+}
+
 export function Fresh({ n = "06" }: { n?: string }) {
   const { systemLab: a, dreamHome: b, subhangi: c } = fresh;
+  const shots = Boolean(a.image && b.image && c.image);
   return (
     <section className="sec block" data-sec="fresh" suppressHydrationWarning id="fresh" aria-labelledby="fresh-h">
       <div className="row-head">
         <Head n={n} kicker="FRESH BUILDS ✺ LIVE LINKS" title={["Fresh off", "the *build*"]} id="fresh-h" />
-        <Drip as="p" className="hint hover-only" text="Hover: a server fails, the windows light up, the light moves." />
+        <Drip as="p" className="hint hover-only" text={shots ? "Hover a card: the live screenshot comes up in full colour." : "Hover: a server fails, the windows light up, the light moves."} />
       </div>
       <div className="grid-fresh">
         <a className="feat wide" href={a.href} target="_blank" rel="noopener">
-          <div className="art art-sys">
-            <svg viewBox={sysArt.viewBox} aria-hidden="true" dangerouslySetInnerHTML={{ __html: sysArt.svg }} />
-          </div>
+          <FreshArt shot={a.image} ink="var(--c1)" sizes="(max-width: 760px) 100vw, 640px">
+            <div className="art art-sys">
+              <svg viewBox={sysArt.viewBox} aria-hidden="true" dangerouslySetInnerHTML={{ __html: sysArt.svg }} />
+            </div>
+          </FreshArt>
           <div className="fbody">
             <Drip className="mono f-k" style={{ color: "var(--c1)" }} text={a.kicker} />
             <Wobble as="h3" className="disp f-t" text={a.title} />
@@ -110,9 +125,11 @@ export function Fresh({ n = "06" }: { n?: string }) {
           </div>
         </a>
         <a className="feat" href={b.href} target="_blank" rel="noopener">
-          <div className="art art-home">
-            <svg viewBox={homeArt.viewBox} aria-hidden="true" dangerouslySetInnerHTML={{ __html: homeArt.svg }} />
-          </div>
+          <FreshArt shot={b.image} ink="var(--c4)" sizes="(max-width: 1000px) 100vw, 640px">
+            <div className="art art-home">
+              <svg viewBox={homeArt.viewBox} aria-hidden="true" dangerouslySetInnerHTML={{ __html: homeArt.svg }} />
+            </div>
+          </FreshArt>
           <div className="fbody">
             <Drip className="mono f-k" style={{ color: "var(--c4)" }} text={b.kicker} />
             <Wobble as="h3" className="disp f-t" text={b.title} />
@@ -121,9 +138,11 @@ export function Fresh({ n = "06" }: { n?: string }) {
           </div>
         </a>
         <a className="feat" href={c.href} target="_blank" rel="noopener">
-          <div className="art art-flute" aria-hidden="true">
-            <span className="flute-t">A home in<br />fluted espresso</span>
-          </div>
+          <FreshArt shot={c.image} ink="var(--c3)" sizes="(max-width: 1000px) 100vw, 640px">
+            <div className="art art-flute" aria-hidden="true">
+              <span className="flute-t">A home in<br />fluted espresso</span>
+            </div>
+          </FreshArt>
           <div className="fbody">
             <Drip className="mono f-k" style={{ color: "var(--c3)" }} text={c.kicker} />
             <Wobble as="h3" className="disp f-t" text={c.title} />
