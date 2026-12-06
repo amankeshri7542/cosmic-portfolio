@@ -42,7 +42,9 @@ export function watchNight(cb: () => void) {
 export function setNightState(state: "wait" | "on" | "off") {
   if (night.state === state) return;
   night.state = state;
+  // html.sky: the sky is drawing (styles/night.css moves the page's glows under it). html.no-sky: it never will here.
   document.documentElement.classList.toggle("sky", state === "on");
+  document.documentElement.classList.toggle("no-sky", state === "off");
   listeners.forEach((cb) => cb());
 }
 

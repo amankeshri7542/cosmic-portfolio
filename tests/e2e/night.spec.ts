@@ -8,9 +8,11 @@ const RIDING = /(^|\s)riding(\s|$)/;
 
 /** Wait for the sky to draw its first frame; skip the test when this browser cannot run it. */
 async function needSky(page: Page) {
+  // html.sky when it is drawing, html.no-sky as soon as the page knows it never will (no graphics hardware)
   const on = await page
-    .waitForFunction(() => document.documentElement.classList.contains("sky"), null, { timeout: 15_000 })
-    .then(() => true, () => false);
+    .waitForFunction(() => { const c = document.documentElement.classList; return c.contains("sky") ? "on" : c.contains("no-sky") ? "off" : false; }, null, { timeout: 15_000 })
+    .then((h) => h.jsonValue(), () => "off")
+    .then((v) => v === "on");
   test.skip(!on, "The live sky never started (no WebGL 2 in this browser): skipping the checks that need it.");
 }
 
@@ -122,6 +124,7 @@ test.describe("the painted night", () => {
       }
     });
     await page.goto("/");
+    await needSky(page); // the best run is shown beside the button, and the button is only offered with the live sky
     await expect(page.locator("#night .nw-go")).toContainText("Your best run: 7.");
     const { ride } = await openRide(page);
     await expect(ride.locator(".ride-best")).toHaveText(/best \d+/);

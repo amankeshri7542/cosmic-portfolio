@@ -44,8 +44,16 @@ export function NightSky() {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
-    if (!gl) {
+    // Only on real graphics hardware. Where WebGL would be drawn in software (no graphics card, a blocked driver,
+    // some virtual machines and remote desktops) this shader would peg the processor, so the browser is asked to
+    // refuse, and the renderer's name is checked as well. Those visitors get the page as it was.
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
+    const renderer = () => {
+      if (!gl) return "";
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      return `${gl.getParameter(gl.RENDERER)} ${info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ""}`;
+    };
+    if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer())) {
       setNightState("off");
       return;
     }
@@ -242,11 +250,15 @@ export function NightSky() {
         raf = requestAnimationFrame(tick);
         return;
       }
-      // a device that cannot keep up: one coat instead of two, then fewer pixels, then rest on a still picture
-      if (last && frames++ > 30) {
-        if (dt > (riding ? 50 : 90)) slow++;
+      // A device that cannot keep up: one coat instead of two, then fewer pixels, then no sky. It is judged from
+      // the fifth frame on and a very slow frame counts three times, so a hopeless device is let go within a few
+      // seconds instead of after a minute of a pegged processor.
+      if (last && frames++ > 4) {
+        const limit = riding ? 50 : 90;
+        if (dt > limit * 3) slow += 3;
+        else if (dt > limit) slow++;
         else slow = Math.max(0, slow - 1);
-        if (slow > 12) {
+        if (slow > 9) {
           slow = 0;
           frames = 0;
           if (detail) detail = 0;
