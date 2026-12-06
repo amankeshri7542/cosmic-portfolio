@@ -14,6 +14,12 @@ export type RideFrame = {
   marks: Float32Array;
   /** How fast paint time runs (1 = real time). */
   rate: number;
+  /** 0..1: colours cycle and the wind swells. */
+  trip: number;
+  /** 0..1: the sky folds into a kaleidoscope round the kite. */
+  kal: number;
+  /** Rings from caught sparks, four numbers each: x, y in sky units, age in seconds, strength (0 = none). */
+  waves: Float32Array;
 };
 
 export const night = {
@@ -27,6 +33,10 @@ export const night = {
   ride: null as null | ((dt: number) => RideFrame),
   /** Ask for one more frame (used when nothing is animating). */
   kick: () => {},
+  /** Where on the screen the ride was opened from (a button's box), when the page has no window in view. */
+  origin: null as null | { x: number; y: number; width: number; height: number },
+  /** Whether the kite ride is wanted. RideHost renders it; anything may ask for it with openRide(). */
+  rideWanted: false,
 };
 
 const listeners = new Set<() => void>();
@@ -58,4 +68,25 @@ export function skyFor(path: string) {
   const first = "/" + (path.split("/")[1] ?? "");
   const known: Record<string, [number, number]> = { "/": [2.1, 0.9], "/work": [6.4, -1.7], "/about": [-3.3, 2.6], "/blogs": [9.2, 3.4], "/contact": [-6.1, -2.2] };
   return known[first] ?? [((h >>> 0) % 2000) / 100 - 10, (((h >>> 8) >>> 0) % 1200) / 100 - 6];
+}
+
+const rideListeners = new Set<() => void>();
+export function watchRide(cb: () => void) {
+  rideListeners.add(cb);
+  return () => {
+    rideListeners.delete(cb);
+  };
+}
+/** Open the kite ride. Pass the element it was opened from: the window grows out of it and focus returns to it. */
+export function openRide(from?: Element | null) {
+  if (night.state !== "on" || night.rideWanted) return;
+  const r = from?.getBoundingClientRect();
+  night.origin = r ? { x: r.left, y: r.top, width: r.width, height: r.height } : null;
+  night.rideWanted = true;
+  rideListeners.forEach((cb) => cb());
+}
+export function closeRide() {
+  if (!night.rideWanted) return;
+  night.rideWanted = false;
+  rideListeners.forEach((cb) => cb());
 }

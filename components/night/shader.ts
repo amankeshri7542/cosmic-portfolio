@@ -31,6 +31,9 @@ uniform float u_detail; // 1 = two coats of strokes, 0 = one
 uniform float u_halo;   // 0..1: paint rings round the portrait, carrying its own neon rings on outward
 uniform float u_soft;   // how soft a dab's edge is, in pixels: more when the canvas is stretched far (phones)
 uniform float u_edge;   // how soft the window's edge is, in view units: it blurs while the window opens
+uniform float u_trip;   // the kite ride only, 0..1: colours cycle, the wind swells
+uniform float u_kal;    // the kite ride only, 0..1: the sky folds into a six-way kaleidoscope round the kite
+uniform vec4 u_wave[3]; // rings spreading through the paint from caught sparks: x, y (sky units), age in seconds, strength
 
 const float TAU = 6.2831853;
 const float WR = 0.0180;   // row width of the broad brush
@@ -44,6 +47,8 @@ float vnoise(vec2 p) {
   return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), u.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+// turn a colour round the wheel by a radians
+vec3 hue(vec3 c, float a) { const vec3 k = vec3(0.57735); float ca = cos(a), sa = sin(a); return c * ca + cross(k, c) * sa + k * dot(k, c) * (1.0 - ca); }
 // 1 at and below lo, 0 at and above hi. (smoothstep with its edges reversed is undefined by the spec.)
 float fade(float hi, float lo, float x) { return 1.0 - smoothstep(lo, hi, x); }
 
@@ -116,8 +121,15 @@ vec4 star(vec2 d, float r, float rings, float coreR, vec3 sink, float seed, floa
 
 void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;   // the view, one unit tall
-  vec2 w = p * u_zoom + u_cam;                          // the same point in the sky
   float t = u_t;
+  // the kaleidoscope: the view is folded into six mirrored wedges that turn slowly about the middle
+  vec2 pk = p;
+  if (u_kal > 0.0) {
+    float seg = TAU / 6.0;
+    float af = abs(mod(atan(p.y, p.x) + t * 0.07, seg) - seg * 0.5);
+    pk = mix(p, length(p) * vec2(cos(af), sin(af)), u_kal);
+  }
+  vec2 w = pk * u_zoom + u_cam;                         // the same point in the sky
   float px = u_zoom / u_res.y * u_soft;                 // the softness of an edge, in sky units
   float pv = px / u_zoom;                               // the same, in view units
 
@@ -194,8 +206,9 @@ void main() {
     }
   }
 
-  // the wind: a level stream with slow swells
-  vec2 z = q + vec2(
+  // the wind: a level stream with slow swells (and heavier ones when the ride gets strange)
+  float swell = 1.0 + 1.7 * u_trip;
+  vec2 z = q + swell * vec2(
     0.050 * sin(q.y * 2.3 + t * 0.050) + 0.022 * sin(q.y * 5.1 - q.x * 1.3 + t * 0.041),
     0.090 * sin(q.x * 1.9 + t * 0.043) + 0.040 * sin(q.x * 4.1 + q.y * 2.4 - t * 0.036) + 0.018 * sin(q.x * 9.0 - t * 0.06));
   mat2 tw = rot(turn);
@@ -270,6 +283,18 @@ void main() {
     vec2 dd = tw * d;
     push += sp.w * R * R * vec2(dd.x, -dd.y) / max(r2, 0.34 * R * R) * win;
   }
+  // a caught spark sends a ring out through the wet paint
+  float ringLight = 0.0;
+  for (int i = 0; i < 3; i++) {
+    vec4 wv = u_wave[i];
+    if (wv.w <= 0.0) continue;
+    vec2 d = w - wv.xy;
+    float r = length(d) + 0.0001;
+    float front = r - wv.z * 0.62;
+    float amp = wv.w * exp(-wv.z * 1.5) * exp(-front * front / 0.0035);
+    push += (d / r) * amp * 0.045;
+    ringLight += amp;
+  }
   vec2 F = z + push;
 
   // currents: ribbons of lighter and darker paint running with the stream
@@ -291,8 +316,16 @@ void main() {
     cov = max(cov, a2);
   }
   col += glow * (0.30 + 0.70 * cov);
+  col *= 1.0 + 0.9 * ringLight;
   col = mix(col, sC, sA);
   cov = max(cov, sA);
+  // the trip: every colour slides round the wheel, in bands that travel across the sky
+  if (u_trip > 0.0) {
+    // The swing stops short of the far side of the wheel: turned all the way round, the dark blues of the sky
+    // become dark yellows, which read as mud. This way it runs teal, blue, violet, pink and back.
+    float ph = t * 0.9 + w.x * 1.1 + w.y * 0.7 + 2.5 * tone;
+    col = mix(col, max(hue(col, 1.55 * sin(ph)), 0.0) * (1.0 + 0.18 * u_trip), u_trip);
+  }
 
   // On the page the paint is thinned and its light is held under a ceiling behind the reading column: highlights
   // flatten, the dark blues stay as they are. The canvas is laid over the page's glows with "lighten", so paint

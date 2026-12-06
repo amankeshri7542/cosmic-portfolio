@@ -71,9 +71,27 @@
 
   .ride-top { top: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 12px; padding: 16px clamp(14px, 2.4vw, 28px); pointer-events: none; }
   .ride-top > * { pointer-events: auto; margin: 0; }
-  .ride-score { justify-self: start; display: inline-flex; align-items: baseline; gap: 9px; min-height: 44px; padding: 7px 16px 0 12px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.84); font: 900 24px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ride-left { justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ride-left > * { margin: 0; }
+  .ride-score { display: inline-flex; align-items: baseline; gap: 9px; min-height: 44px; padding: 7px 16px 0 12px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.84); font: 900 24px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .ride-pts { font: 400 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
   .ride-star { color: var(--c1); font-size: 18px; }
+  /* a streak: the multiplier wears all four inks and lands with a bounce each time it grows */
+  .ride-mult { align-self: center; padding: 3px 9px 2px; border: 2px solid #0A0A0F; border-radius: 999px; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4)); color: #0A0A0F; font: 900 14px/1.2 var(--font-display); letter-spacing: 0; animation: ride-pop 0.4s var(--ease-pop) both; }
+  .ride-prog { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.84); font: 700 12px var(--font-mono); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+  .ride-prog > span:first-child { color: var(--c1); }
+  .ride-time { padding-left: 8px; border-left: 1px solid rgba(245, 242, 234, 0.25); font-weight: 400; color: var(--ink-2); }
+  /* the prism: a bar that runs out while the kaleidoscope lasts */
+  .ride-prism { position: absolute; left: 50%; top: 72px; translate: -50% 0; margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 11px; border: 2px solid #0A0A0F; border-radius: 14px; background: var(--paper); color: #0A0A0F; font: 700 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 4px 4px 0 var(--c2); overflow: hidden; animation: ride-pop 0.4s var(--ease-pop) both; }
+  .ride-prism span { font: 900 14px var(--font-display); letter-spacing: -0.01em; text-transform: none; }
+  .ride-prism i { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4)); transform-origin: 0 50%; animation: ride-drain 9s linear both; }
+  @keyframes ride-drain { to { transform: scaleX(0); } }
+  /* all five stars found */
+  .ride-done { position: absolute; left: 50%; top: 20%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 26px 18px; border: 3px solid #0A0A0F; border-radius: 22px; background: var(--c1); color: #0A0A0F; box-shadow: 8px 8px 0 var(--paper); text-align: center; rotate: -2deg; animation: ride-pop 0.5s var(--ease-pop) both; }
+  .ride-done p { margin: 0; font: 500 16px var(--font-text); }
+  .ride-done .ride-done-t { font: 900 clamp(22px, 3vw, 32px) / 1 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+  .ride-done .ride-b { margin-top: 8px; background: #0A0A0F; }
+  .ride-fail { position: fixed; left: 50%; bottom: 24px; z-index: 90; translate: -50% 0; margin: 0; padding: 12px 18px; border: 2px solid #0A0A0F; border-radius: 14px; background: var(--paper); color: #0A0A0F; font: 500 15px var(--font-text); box-shadow: 5px 5px 0 var(--c2); }
   .ride-best { font: 400 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding-left: 9px; border-left: 1px solid rgba(245, 242, 234, 0.25); }
   .ride-dest { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.84); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
   .ride-dest i.dot { background: var(--c1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c1) 30%, transparent); width: 12px; height: 12px; margin: 0 5px; }
@@ -117,7 +135,7 @@
   .ride:focus { outline: none; }
 
   /* below a full desktop width the top row keeps to three things: score, destination, the way back */
-  @media (max-width: 1000px) { .ride-b:not(.solid) { display: none; } }
+  @media (max-width: 1000px) { .ride-btns .ride-b:not(.solid) { display: none; } }
   @media (max-width: 760px) {
     .ride-top { grid-template-columns: auto 1fr; padding: 12px; }
     .ride-dest { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
@@ -129,22 +147,46 @@
     .ride-p { grid-template-columns: auto auto 22px; }
     .ride.bare .ride-side { translate: 0 20px; }
     .ride-here { top: auto; bottom: 168px; }
-    .ride-score { font-size: 24px; }
+    .ride-score { font-size: 20px; }
+    .ride-best { display: none; }
+    .ride-prism { top: auto; bottom: 150px; }
+    .ride-done { top: 24%; width: max-content; max-width: calc(100vw - 32px); }
   }
-  @media (prefers-reduced-motion: reduce) { .ride, .ride.closing, .ride-here { animation-duration: 1ms; } }
+  @media (prefers-reduced-motion: reduce) { .ride, .ride.closing, .ride-here, .ride-mult, .ride-prism, .ride-done { animation-duration: 1ms; } }
 }
 
 /* ───────── wayfinding on the home page ─────────
    The ride's destination pill, on the page itself: the next section and how far down it is. */
 @layer components {
   .hero-or { color: var(--ink-3); }
-  .wayf { position: fixed; left: 50%; bottom: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 11px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.86); color: var(--paper); font: 700 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; translate: -50% 80px; opacity: 0; pointer-events: none; transition: translate 0.5s var(--ease-out), opacity 0.35s, border-color 0.2s; }
-  .wayf.on { translate: -50% 0; opacity: 1; pointer-events: auto; }
-  .wayf.on.rest:not(:hover, :focus-visible) { translate: -50% 80px; opacity: 0; transition-delay: 0.2s; }
+  .wayf { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 11px; border: 1px solid rgba(245, 242, 234, 0.2); border-radius: 999px; background: rgba(10, 10, 15, 0.86); color: var(--paper); font: 700 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; translate: 0 80px; opacity: 0; pointer-events: none; transition: translate 0.5s var(--ease-out), opacity 0.35s, border-color 0.2s; }
+  .wayf.on { translate: 0 0; opacity: 1; pointer-events: auto; }
+  .wayf.on.rest:not(:hover, :focus-visible) { translate: 0 80px; opacity: 0; transition-delay: 0.2s; }
   .wayf:hover { border-color: var(--c1); }
   .wayf i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c1); color: #0A0A0F; font-style: normal; font-size: 13px; line-height: 1; }
   .wayf-m { font-weight: 400; color: var(--ink-2); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
   html.riding .wayf { display: none; }
-  @media (max-width: 899px) { .wayf { display: none; } }
+  /* only on screens with a real margin beside the 1280px column: it must never sit on the content */
+  @media (max-width: 1859px) { .wayf { display: none; } }
   @media print { .wayf { display: none; } }
+}
+
+/* ───────── the kite in the header ─────────
+   The way into the ride from any page. A quiet pill like the finder beside it; the kite itself is the colour. */
+@layer components {
+  .kite-b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px 0 10px; border: 1px solid rgba(245, 242, 234, 0.28); border-radius: 999px; background: #0A0A0F; color: var(--paper); font: 700 12px var(--font-mono); letter-spacing: 0.04em; white-space: nowrap; cursor: pointer; transition: border-color 0.2s, transform 0.35s var(--ease-pop); }
+  .kite-b:hover { border-color: var(--c1); transform: rotate(-3deg) scale(1.05); }
+  /* kept out of sight (and out of the tab order) until the sky is running: without it there is nowhere to fly */
+  html:not(.sky) .kite-b { visibility: hidden; opacity: 0; }
+  html.sky .kite-b { animation: kite-in 0.5s var(--ease-out) both; }
+  @keyframes kite-in { from { opacity: 0; scale: 0.8; } }
+  .kite-b svg { flex: 0 0 auto; overflow: visible; transform-origin: 50% 45%; animation: kite-sway 3.6s ease-in-out infinite; }
+  @keyframes kite-sway { 0%, 100% { rotate: -7deg; translate: 0 0; } 50% { rotate: 7deg; translate: 0 -2px; } }
+  @media (max-width: 1100px) { .kite-l { display: none; } .kite-b { padding: 0; width: 44px; justify-content: center; } }
+  /* the narrowest phones have no room beside the menu: the ride is still one tap away in the window on the home page */
+  @media (max-width: 350px) { .kite-b { display: none; } }
+  html[data-motion="off"] .kite-b svg { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .kite-b svg { animation: none; } .kite-b:hover { transform: none; } }
+  @media (hover: none) { .kite-b:hover { transform: none; } }
+  @media print { .kite-b { display: none; } }
 }

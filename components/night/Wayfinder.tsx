@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// A small pill at the foot of the long home page: the next section and how far down it is. Press it to go there.
-// It borrows the ride's heads-up display on purpose: the page is flown through too.
-// Shown on wide screens only, after the first screen, while the page is moving and for a moment after: at rest it
-// steps aside so it never sits on what is being read. Never while the kite ride has the screen.
+// A small pill in the right margin of the long home page: the next section and how far down it is. Press it to go
+// there. It borrows the ride's heads-up display on purpose: the page is flown through too.
+// Shown only on screens wide enough to have a margin beside the column (it must never sit on the content), after
+// the first screen, while the page is moving and for a moment after. Never while the kite ride has the screen.
 
 const STOPS: [sec: string, label: string][] = [
   ["about", "About"],
@@ -31,7 +31,7 @@ export function Wayfinder() {
   const [moving, setMoving] = useState(false);
 
   useEffect(() => {
-    const wide = matchMedia("(min-width: 900px)");
+    const wide = matchMedia("(min-width: 1860px)"); // the same line as in night.css: only where the page has a margin
     const els = STOPS.map(([sec, label]) => ({ el: document.querySelector<HTMLElement>(`main [data-sec="${sec}"]`), label })).filter((s): s is { el: HTMLElement; label: string } => !!s.el);
     let raf = 0, shown: string | null = null;
     const read = () => {

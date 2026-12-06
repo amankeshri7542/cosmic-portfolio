@@ -28,6 +28,9 @@ async function openRide(page: Page) {
   return { go, ride };
 }
 
+/** The kite in the header: the way into the ride from every page. Found by role, so a hidden one does not count. */
+const headerKite = (page: Page) => page.getByRole("banner").getByRole("button", { name: /Fly a kite/ });
+
 /** Distance to one of the five stars, read from the "Stars to visit" list. */
 async function metresTo(page: Page, name: string) {
   const text = await page.locator(".ride-p").filter({ hasText: name }).locator(".ride-m").textContent();
@@ -65,6 +68,7 @@ test.describe("the painted night", () => {
     await expect(section.locator("img.nw-still")).toBeVisible();
     await expect(section.getByRole("button")).toHaveCount(0);
     await expect(page.locator("html")).not.toHaveClass(/(^|\s)sky(\s|$)/);
+    await expect(headerKite(page)).toHaveCount(0); // nowhere to fly, so the header does not offer it
   });
 
   test("opening the ride makes a modal dialog; Escape closes it and gives focus back", async ({ page }) => {
@@ -78,6 +82,30 @@ test.describe("the painted night", () => {
     await expect(page.locator("body > main")).toHaveJSProperty("inert", false);
     await expect(page.locator("body > header")).toHaveJSProperty("inert", false);
     await expect(go).toBeFocused();
+  });
+
+  test("the kite in the header opens the ride from another page, and gets focus back", async ({ page }) => {
+    await page.goto("/about");
+    await needSky(page);
+    const kite = headerKite(page);
+    await expect(kite).toBeVisible();
+    await kite.click();
+    const ride = page.getByRole("dialog", { name: "Kite ride over the night sky" });
+    await expect(ride).toBeVisible();
+    await expect(page.locator("html")).toHaveClass(RIDING);
+    await expect(page.locator("body > header")).toHaveJSProperty("inert", true);
+    await page.keyboard.press("Escape");
+    await expect(ride).toHaveCount(0);
+    await expect(page.locator("body > header")).toHaveJSProperty("inert", false);
+    await expect(kite).toBeFocused();
+    await expect(page).toHaveURL(/\/about$/);
+  });
+
+  test("the ride keeps count: stars found out of five, and a clock", async ({ page }) => {
+    const { ride } = await openRide(page);
+    await expect(ride.locator(".ride-prog")).toContainText("0/5");
+    await expect(ride.locator(".ride-time")).toHaveText(/^\d+:\d\d$/);
+    await expect(ride.locator(".ride-done")).toHaveCount(0);
   });
 
   test("the five stars are also plain buttons, and Work opens /work", async ({ page }) => {
@@ -174,6 +202,7 @@ test.describe("the painted night: things that used to go wrong", () => {
     await expect(page.locator("body > main")).toHaveJSProperty("inert", false);
     // with the sky gone, the window falls back to its still and stops offering the ride
     await expect(page.locator("#night").getByText(/showing a still of it/)).toBeVisible();
+    await expect(headerKite(page)).toHaveCount(0);
   });
 
   test("the page's own shortcuts wait while the ride has the screen", async ({ page }) => {
@@ -204,6 +233,32 @@ test.describe("the painted night: things that used to go wrong", () => {
     await page.goForward();
     await expect(page).toHaveURL(/\/$/);
     await expect(ride).toHaveCount(0);
+    await expect(page.locator("html")).not.toHaveClass(RIDING);
+    await expect(page.locator("body > main")).toHaveJSProperty("inert", false);
+  });
+});
+
+test.describe("the kite in the header", () => {
+  test("its place is kept before the sky starts, so the header never rearranges itself", async ({ page }) => {
+    await page.goto("/about");
+    const menu = page.getByRole("banner").getByRole("button", { name: /Menu|Find/ });
+    const before = await menu.boundingBox();
+    await needSky(page);
+    await expect(headerKite(page)).toBeVisible();
+    const after = await menu.boundingBox();
+    expect(Math.round(after!.x)).toBe(Math.round(before!.x));
+    expect(Math.round(after!.y)).toBe(Math.round(before!.y));
+  });
+
+  test("a ride opened on one page is closed by going back @desktop-only", async ({ page }) => {
+    await page.goto("/contact");
+    await page.goto("/about");
+    await needSky(page);
+    await headerKite(page).click();
+    await expect(page.locator("html")).toHaveClass(RIDING);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.locator(".ride")).toHaveCount(0);
     await expect(page.locator("html")).not.toHaveClass(RIDING);
     await expect(page.locator("body > main")).toHaveJSProperty("inert", false);
   });
@@ -253,5 +308,6 @@ test.describe("the painted night, without JavaScript", () => {
     await expect(section.locator("img.nw-still")).toBeVisible();
     await expect(section.getByRole("button")).toHaveCount(0);
     await expect(section.getByText(/needs JavaScript and WebGL 2/)).toBeVisible();
+    await expect(headerKite(page)).toHaveCount(0);
   });
 });

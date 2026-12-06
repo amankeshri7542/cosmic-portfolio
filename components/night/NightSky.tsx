@@ -77,10 +77,12 @@ export function NightSky() {
     const still = () => reduce.matches || root.dataset.motion === "off";
 
     // Palette colours go through a probe element, so any CSS colour syntax resolves to plain numbers.
+    // The probe resets the four inks to their registered starting values: tapping the portrait deals the inks
+    // round the page, but the night stays the night (a sky carried by lime or orange dims to olive and brown).
     const probe = document.createElement("i");
     // no transition on the probe: under reduced motion every property gets a 1 ms one, and a colour read
     // straight after it is set would return the colour before
-    probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden;transition:none!important";
+    probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden;transition:none!important;--c1:initial;--c2:initial;--c3:initial;--c4:initial";
     canvas.after(probe);
 
     const U: Record<string, WebGLUniformLocation | null> = {};
@@ -127,6 +129,7 @@ export function NightSky() {
     let base: [number, number] = [0, 0];
     const spots = new Float32Array(12);
     const noMarks = new Float32Array(24).fill(-1);
+    const noWaves = new Float32Array(12);
     const hole = [0, 0, 0, 0];
 
     const frame = (dt: number) => {
@@ -147,6 +150,8 @@ export function NightSky() {
       let marks: Float32Array = noMarks;
       let rate = 0.42;
       let halo = 0;
+      let trip = 0, kal = 0;
+      let waves: Float32Array = noWaves;
 
       if (ride) {
         const f = ride(dt);
@@ -156,6 +161,9 @@ export function NightSky() {
         spots.set(f.kite, 0);
         marks = f.marks;
         rate = f.rate;
+        trip = quiet ? 0 : f.trip;
+        kal = quiet ? 0 : f.kal;
+        waves = f.waves;
       } else {
         const targetY = baseY - (quiet ? 0 : (PARALLAX * restZoom * window.scrollY) / vh);
         const ease = quiet ? 1 : 1 - Math.pow(0.001, dt / 1000);
@@ -201,7 +209,14 @@ export function NightSky() {
       const aspect = vw / vh;
       if (open > 0.001) {
         const k = open * open * (3 - 2 * open);
-        if (!on) hole[0] = hole[1] = hole[2] = hole[3] = 0;
+        if (!on) {
+          // no window on this page (or not in view): the opening grows out of whatever was pressed, or the middle
+          const from = night.origin;
+          hole[0] = from ? vx(from.x + from.width / 2) : 0;
+          hole[1] = from ? vy(from.y + from.height / 2) : 0;
+          hole[2] = from ? from.width / 2 / vh : 0;
+          hole[3] = from ? from.height / 2 / vh : 0;
+        }
         hole[0] *= 1 - k;
         hole[1] *= 1 - k;
         hole[2] += (aspect / 2 + 0.01 - hole[2]) * k;
@@ -227,6 +242,9 @@ export function NightSky() {
       gl.uniform4fv(U.u_mark, marks);
       gl.uniform1f(U.u_detail, detail);
       gl.uniform1f(U.u_halo, halo);
+      gl.uniform1f(U.u_trip, trip);
+      gl.uniform1f(U.u_kal, kal);
+      gl.uniform4fv(U.u_wave, waves);
       // a canvas stretched far past its own pixels shows stair-steps on near-level edges: soften them there
       gl.uniform1f(U.u_soft, canvas.width / (vw * Math.min(window.devicePixelRatio || 1, 3)) < 0.56 ? 1.6 : 1);
       // the window's edge blurs while it opens and closes, and is crisp at rest
@@ -313,7 +331,7 @@ export function NightSky() {
       const loc = gl.getAttribLocation(prog, "a");
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ["u_res", "u_t", "u_cam", "u_zoom", "u_gain", "u_ink", "u_calm", "u_spot", "u_hole", "u_open", "u_mark", "u_detail", "u_halo", "u_soft", "u_edge"]) U[n] = gl.getUniformLocation(prog, n);
+      for (const n of ["u_res", "u_t", "u_cam", "u_zoom", "u_gain", "u_ink", "u_calm", "u_spot", "u_hole", "u_open", "u_mark", "u_detail", "u_halo", "u_soft", "u_edge", "u_trip", "u_kal", "u_wave"]) U[n] = gl.getUniformLocation(prog, n);
       size();
       readInks();
       [camX, camY] = skyFor(route.current.path);
@@ -340,20 +358,9 @@ export function NightSky() {
       ptr.seen = performance.now();
       if (!raf) wake();
     };
-    // The palette cross-fades for about a second when the portrait is tapped: follow it, then settle.
-    const timers = new Set<number>();
-    const mo = new MutationObserver(() => {
-      if (!U.u_res) return;
-      [0, 250, 500, 800, 1100].forEach((ms) => {
-        const id = window.setTimeout(() => {
-          timers.delete(id);
-          readInks();
-          wake();
-        }, ms);
-        timers.add(id);
-      });
-    });
-    mo.observe(root, { attributes: true, attributeFilter: ["data-pal", "data-motion", "data-paper"] });
+    // "Pause motion" and the paper reading mode change what should be drawn: wake up and look again.
+    const mo = new MutationObserver(() => wake());
+    mo.observe(root, { attributes: true, attributeFilter: ["data-motion", "data-paper"] });
     const onLost = (e: Event) => {
       e.preventDefault();
       dead = true;
@@ -369,7 +376,6 @@ export function NightSky() {
 
     return () => {
       dead = true;
-      timers.forEach((id) => clearTimeout(id));
       io.disconnect();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(poll);
