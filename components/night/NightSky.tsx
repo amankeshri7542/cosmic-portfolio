@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { FRAG, VERT } from "./shader";
-import { PARALLAX, night, setNightOn, skyFor } from "./night";
+import { PARALLAX, night, setNightState, skyFor } from "./night";
 
 // The painted night behind every page: one WebGL 2 canvas, fixed to the viewport, drawn by components/night/shader.
 //
@@ -45,7 +45,10 @@ export function NightSky() {
     const canvas = ref.current;
     if (!canvas) return;
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
-    if (!gl) return;
+    if (!gl) {
+      setNightState("off");
+      return;
+    }
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -66,7 +69,9 @@ export function NightSky() {
 
     // Palette colours go through a probe element, so any CSS colour syntax resolves to plain numbers.
     const probe = document.createElement("i");
-    probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+    // no transition on the probe: under reduced motion every property gets a 1 ms one, and a colour read
+    // straight after it is set would return the colour before
+    probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden;transition:none!important";
     canvas.after(probe);
 
     const U: Record<string, WebGLUniformLocation | null> = {};
@@ -79,7 +84,7 @@ export function NightSky() {
       gl.uniform3fv(U.u_ink, flat);
     };
 
-    let budget = coarse ? 210_000 : 620_000; // pixels drawn per frame, whatever the size of the screen
+    let budget = coarse ? 300_000 : 880_000; // pixels drawn per frame, whatever the size of the screen
     let detail = 1;
     let vw = 0, vh = 0;
     const size = () => {
@@ -218,6 +223,7 @@ export function NightSky() {
           } else if (!riding) {
             dead = true;
             frame(0);
+            setNightState("off");
             return;
           }
         }
@@ -227,7 +233,7 @@ export function NightSky() {
       if (!started) {
         started = true;
         canvas.classList.add("ready");
-        setNightOn(true);
+        setNightState("on");
       }
       const wasDirty = dirty;
       dirty = false;
@@ -249,7 +255,10 @@ export function NightSky() {
         poll = requestAnimationFrame(begin);
         return;
       }
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        setNightState("off");
+        return;
+      }
       gl.useProgram(prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -293,7 +302,7 @@ export function NightSky() {
       e.preventDefault();
       dead = true;
       canvas.classList.remove("ready");
-      setNightOn(false);
+      setNightState("off");
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", wake, { passive: true });
@@ -316,7 +325,7 @@ export function NightSky() {
       canvas.removeEventListener("webglcontextlost", onLost);
       probe.remove();
       night.kick = () => {};
-      setNightOn(false);
+      setNightState("wait");
     };
   }, []);
 

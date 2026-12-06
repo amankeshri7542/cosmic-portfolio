@@ -8,6 +8,7 @@ import { About, Blueprint, ContactCard, Experience, Faq, Fresh, Head, Process, S
 import { StackExplorer } from "@/components/home/StackExplorer";
 import { CaseDeck } from "@/components/home/CaseDeck";
 import { BriefBuilder } from "@/components/home/BriefBuilder";
+import { NightWindow } from "@/components/night/Window";
 import { fanout, p2p } from "@/components/home/art";
 import { plates, prints } from "@/content/work";
 import { stack } from "@/content/profile";
@@ -41,6 +42,11 @@ export default function Home() {
         <About />
         <Experience />
         <Services />
+
+        <section className="sec block" data-sec="night" suppressHydrationWarning id="night" aria-labelledby="night-h">
+          <Head n="✺" kicker="INTERLUDE ✺ THE SKY BEHIND THIS PAGE" title="Step *outside*" id="night-h" hint="The same paint that sits behind every page, at full strength. It parts round whatever moves through it." />
+          <NightWindow />
+        </section>
 
         <section className="sec block" data-sec="stack" suppressHydrationWarning id="stack" aria-labelledby="stack-h">
           <Head n="04" kicker={`TECH STACK ✺ ${toolCount} TOOLS IN 6 LAYERS`} title="Tools I *ship* with" id="stack-h" flip hint="Pick a layer to light it up. Tap any tool to see where I used it." />

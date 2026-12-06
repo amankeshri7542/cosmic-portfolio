@@ -17,8 +17,8 @@ export type RideFrame = {
 };
 
 export const night = {
-  /** True once the sky has drawn a frame. False when WebGL 2 is missing or the device could not keep up. */
-  on: false,
+  /** "wait" until the sky has drawn a frame, then "on". "off" when WebGL 2 is missing or the device could not keep up. */
+  state: "wait" as "wait" | "on" | "off",
   /** The view as last drawn. */
   view: { camX: 0, camY: 0, zoom: 1, width: 0, height: 0 },
   /** The framed opening on the page, if this page has one. */
@@ -39,10 +39,10 @@ export function watchNight(cb: () => void) {
   };
 }
 
-export function setNightOn(on: boolean) {
-  if (night.on === on) return;
-  night.on = on;
-  document.documentElement.classList.toggle("sky", on);
+export function setNightState(state: "wait" | "on" | "off") {
+  if (night.state === state) return;
+  night.state = state;
+  document.documentElement.classList.toggle("sky", state === "on");
   listeners.forEach((cb) => cb());
 }
 
