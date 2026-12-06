@@ -571,15 +571,6 @@
   ::selection { background: var(--c2); color: #0A0A0F; text-shadow: none; }
   html { scrollbar-color: var(--c2) #0A0A0F; }
 
-  /* scroll progress: an ink line under the header, a drop riding its tip */
-  .ink { position: fixed; left: 0; right: 0; top: var(--header-h); z-index: 49; height: 4px; pointer-events: none; display: none; }
-  @supports (animation-timeline: scroll()) {
-    .ink { display: block; }
-    .ink b { position: absolute; inset: 0; background: linear-gradient(90deg, var(--c1), var(--c2) 35%, var(--c3) 70%, var(--c4)); transform-origin: 0 50%; animation: inkgrow linear both; animation-timeline: scroll(root); }
-    .ink i { position: absolute; left: -7px; top: 0; width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--c4); box-shadow: 0 0 14px var(--c4); animation: inkride linear both; animation-timeline: scroll(root); }
-    .ink i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; transform-origin: 50% 0; animation: inkdrip 1.8s ease-in-out infinite; }
-  }
-
   /* cards land like jelly as they scroll into view, colours still settling */
   @supports (animation-timeline: view()) {
     :is(.svc, .stat, .cred, .post, .step, .feat, .proj, .bp, .pr, .cat, .jelly) { animation: jelly linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
@@ -610,16 +601,13 @@
 
   .sec:not(.vis) :is(.word.em, .num, .stat-n), .sec:not(.vis) :is(.hd .kicker, .rb)::before, .sec:not(.vis) .hd[data-n]::before { animation-play-state: paused; }
 
-  html[data-motion="off"] :is(.word.em, .num, .stat-n, .svc, .stat, .cred, .post, .step, .feat, .proj, .bp, .pr, .cat, .jelly, .ink i::after),
+  html[data-motion="off"] :is(.word.em, .num, .stat-n, .svc, .stat, .cred, .post, .step, .feat, .proj, .bp, .pr, .cat, .jelly),
   html[data-motion="off"] :is(.hd .kicker, .rb)::before, html[data-motion="off"] .hd[data-n]::before { animation: none !important; }
   @media (prefers-reduced-motion: reduce) {
-    :is(.word.em, .num, .stat-n, .svc, .stat, .cred, .post, .step, .feat, .proj, .bp, .pr, .cat, .jelly, .ink i::after),
+    :is(.word.em, .num, .stat-n, .svc, .stat, .cred, .post, .step, .feat, .proj, .bp, .pr, .cat, .jelly),
     :is(.hd .kicker, .rb)::before, .hd[data-n]::before { animation: none !important; }
   }
 
-  @keyframes inkgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes inkride { from { translate: 0 0; } to { translate: calc(100vw - 14px) 0; } }
-  @keyframes inkdrip { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.5); } }
   @keyframes jelly {
     from { translate: 0 70px; scale: 0.88 0.94; filter: hue-rotate(150deg); }
     55% { translate: 0 -8px; scale: 1.03 0.98; filter: hue-rotate(50deg); }

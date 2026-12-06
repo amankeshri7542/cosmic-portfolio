@@ -60,7 +60,7 @@
   html.riding { overflow: hidden; }
   html.riding :is(body > header, body > main, body > footer) { opacity: 0; pointer-events: none; transition: opacity 0.45s ease-out; }
   html:not(.riding) :is(body > header, body > main, body > footer) { transition: opacity 0.5s ease-out 0.15s; }
-  html.riding :is(.cur, .ink) { display: none; }
+  html.riding .cur { display: none; }
   .ride { position: fixed; inset: 0; z-index: 80; color: var(--paper); font-family: var(--font-mono); animation: ride-in 0.7s 0.25s ease-out both; touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; }
   .ride.closing { animation: ride-out 0.4s ease-in both; }
   @keyframes ride-in { from { opacity: 0; } }

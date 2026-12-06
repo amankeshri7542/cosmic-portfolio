@@ -53,7 +53,6 @@ export const personLd = {
   },
   hasCredential: [
     { "@type": "EducationalOccupationalCredential", name: "AWS Certified Solutions Architect – Associate (SAA-C03)", credentialCategory: "certification", recognizedBy: { "@type": "Organization", name: "Amazon Web Services" } },
-    { "@type": "EducationalOccupationalCredential", name: "AWS Certified Cloud Practitioner", credentialCategory: "certification", recognizedBy: { "@type": "Organization", name: "Amazon Web Services" } },
     { "@type": "EducationalOccupationalCredential", name: "Advanced Certification in Cloud Computing & DevOps", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "E&ICT Academy, IIT Guwahati" } },
     { "@type": "EducationalOccupationalCredential", name: "B.E. Computer Science", credentialCategory: "degree", recognizedBy: { "@type": "CollegeOrUniversity", name: "JSS Academy of Technical Education, Bengaluru" } },
   ],

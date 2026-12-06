@@ -21,7 +21,6 @@ export function SiteFooter() {
             <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a></li>
             <li><a href={profile.github} rel="me noopener" target="_blank">GitHub ↗</a></li>
             <li><Link href={profile.resume}>Resume</Link></li>
-            <li><a href="/blogs/rss.xml">RSS</a></li>
           </ul>
         </div>
         <div className={styles.colophon}>

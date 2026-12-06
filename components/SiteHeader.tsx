@@ -22,7 +22,6 @@ const destinations: Destination[] = [
   ...plates.map((p) => ({ href: `/work#${p.id}`, label: p.name, hint: `Case study ${p.plate}` })),
   ...prints.map((p) => ({ href: `/work#${p.id}`, label: p.title, hint: p.kind })),
   { href: "/resume", label: "Resume", hint: "One page, always current" },
-  { href: "/blogs/rss.xml", label: "RSS feed", hint: "Subscribe" },
 ];
 
 export function SiteHeader() {
