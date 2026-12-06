@@ -1,15 +1,28 @@
 /* The tech stack section (home page, #stack): the stack as a rack.
    Six units bolted into a rack, top to bottom, each an ink faceplate with its tools on black keycaps.
-   A layer tab pulls its unit out of the rack; the others go dark. A picked keycap turns cream and fills in
-   the tag: hung beside the rack on wide screens, opened inside the unit on narrower ones. Inks always come from --c1…--c4 (they rotate).
+   A layer tab pulls its unit out of the rack and the page brings it to eye level; the others go dark. The tabs
+   stay pinned under the header while the rack is on screen. A picked keycap turns cream and fills in the tag:
+   hung beside the rack on wide screens, opened inside the unit on narrower ones. Inks always come from --c1…--c4 (they rotate).
    Motion moves only transform and opacity, and stops with data-motion="off" and prefers-reduced-motion. */
 @layer components {
   #stack .stk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 
-  /* ───────── layer tabs: colour-coded, each with its unit's ink ───────── */
-  .stk-tabs { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+  /* ───────── layer tabs: colour-coded, each with its unit's ink ─────────
+     One row. Where it does not fit it scrolls sideways (the edges fade to say so). The row's padding keeps a
+     tilted tab, its hard shadow and its focus ring from being clipped; the wrapper's negative margin gives that
+     space back, so the tabs still line up with the rack. Once the page is awake the wrapper pins itself under
+     the header, and wears a dark tray while pinned (data-stuck, set in StackExplorer.tsx). */
+  .stk-tabs { position: relative; z-index: 4; margin: -8px -12px; border-radius: 26px; transition: background-color 0.25s, box-shadow 0.25s; }
+  .stk[data-live] .stk-tabs { position: sticky; top: calc(var(--header-h) + 8px); }
+  .stk-tabs[data-stuck] { background: rgb(10 10 15 / 0.93); box-shadow: 0 0 0 1px rgb(245 242 234 / 0.18), 0 16px 30px -16px rgb(0 0 0 / 0.85); }
+  .stk-row { display: flex; gap: 12px; padding: 8px 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .stk-row::-webkit-scrollbar { display: none; }
+  @media (max-width: 1099px) {
+    .stk-row { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5px, #000 calc(100% - 40px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 5px, #000 calc(100% - 40px), transparent 100%); }
+  }
   .stk-tab {
     --tsh: var(--paper);
+    flex: none;
     display: inline-flex; align-items: center; gap: 10px;
     min-height: 48px; padding: 0 18px 0 14px;
     border-radius: 999px; border: 2px solid color-mix(in srgb, var(--paper) 55%, transparent);
@@ -105,6 +118,18 @@
   .unit.dim .key[aria-pressed="true"] { border-color: #0A0A0F; box-shadow: 4px 4px 0 var(--lc); }
   .unit.dim .key:focus-visible { outline-color: var(--paper); }
 
+  /* ───────── landing: when a tab has brought its unit to eye level, the unit answers ─────────
+     A ring leaves the unit and its keys hop one after another (data-arrive, set for a moment in
+     StackExplorer.tsx). The ring is a pseudo-element so the unit's own scroll-in animation is left alone; the
+     hop uses translate, which adds to a picked key's tilt without replacing it. */
+  .unit::after { content: ""; position: absolute; inset: -3px; border: 3px solid var(--paper); border-radius: 14px; opacity: 0; pointer-events: none; }
+  .unit[data-arrive]::after { animation: unitring 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes unitring { from { opacity: 0.95; scale: 1; } to { opacity: 0; scale: 1.035 1.3; } }
+  .unit[data-arrive] .key { animation: keyhop 0.5s var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  @keyframes keyhop { 45% { translate: 0 -8px; } }
+  /* keyboard focus moving up the rack stops short of the header and the pinned tabs */
+  #stack .key { scroll-margin-top: 92px; }
+
   /* ───────── the tag hung beside the rack: where I used the picked tool ───────── */
   .hang { position: relative; min-width: 0; }
   .tagcard {
@@ -132,8 +157,9 @@
   /* wide screens: the tag hangs beside the rack and follows you down it */
   @media (min-width: 1100px) {
     #stack .stk { grid-template-columns: minmax(0, 1fr) 330px; gap: 26px 40px; }
-    .stk-tabs { grid-column: 1 / -1; }
-    .hang { position: sticky; top: calc(var(--header-h) + 36px); align-self: start; padding-top: 22px; }
+    .stk-tabs { grid-column: 1 / -1; justify-self: start; max-width: calc(100% + 24px); }
+    /* the tag follows you down the rack, hanging clear of the pinned tabs (and its string with it) */
+    .hang { position: sticky; top: calc(var(--header-h) + 104px); align-self: start; padding-top: 22px; }
     .hang::before { content: ""; position: absolute; top: -20px; left: 50%; width: 3px; height: 62px; background: var(--paper); rotate: 6deg; transform-origin: 50% 100%; }
   }
   /* narrower screens: the tag opens inside the picked tool's own unit, under its keycaps, at its natural height,
@@ -179,9 +205,11 @@
 
   /* ───────── stillness ───────── */
   html[data-motion="off"] :is(.unit, .stk-tab, .key, .tagcard) { animation: none !important; transition: none; }
+  html[data-motion="off"] .unit::after { animation: none !important; }
   html[data-motion="off"] :is(.stk-tab, .key):hover:not([aria-pressed="true"]) { transform: none; }
   @media (prefers-reduced-motion: reduce) {
     :is(.unit, .stk-tab, .key, .tagcard) { animation: none !important; transition: none; }
+    .unit::after { animation: none !important; }
     :is(.stk-tab, .key):hover:not([aria-pressed="true"]) { transform: none; }
   }
   @media (hover: none) {
