@@ -1,4 +1,5 @@
-// Public facts, reconciled against the September 2026 resume (public/amankeshridotcom.pdf).
+// Public facts, reconciled against the September 2026 resume (public/amankeshridotcom.pdf) and updated in
+// December 2026: full-time Software Engineer at CodeApto since October 2026 (intern June to September 2026).
 // Keep this file factual: no metrics that are not on the resume, nothing proprietary from employers.
 
 export const SITE_URL = "https://www.amankeshri.com";
@@ -6,7 +7,7 @@ export const SITE_URL = "https://www.amankeshri.com";
 export const profile = {
   name: "Aman Kumar",
   handle: "amankeshri",
-  role: "Full-stack software engineer",
+  role: "Software Engineer at CodeApto",
   location: "Bengaluru, India",
   coords: { lat: 12.97, lon: 77.59 },
   email: "amankeshri7479@gmail.com",
@@ -14,12 +15,14 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/aman-kumar-keshri",
   resume: "/amankeshridotcom.pdf",
   summary:
-    "Freelance full-stack developer in Bengaluru. I build the interface, the API, the data model and the cloud it runs on, and add applied AI where it earns its place.",
+    "Software engineer at CodeApto in Bengaluru. I build the interface, the API, the data model and the cloud it runs on, and add applied AI where it earns its place. Open to select freelance projects.",
 } as const;
 
 export type Role = {
   org: string;
   title: string;
+  /** One line under the title, for a promotion or a change of contract. */
+  note?: string;
   period: string;
   start: string; // ISO month, for ordering and structured data
   end?: string;
@@ -30,7 +33,8 @@ export type Role = {
 export const experience: Role[] = [
   {
     org: "CodeApto India",
-    title: "Full-stack software engineering intern",
+    title: "Software Engineer",
+    note: "Joined as an intern in June 2026, full-time since October 2026.",
     period: "Jun 2026 — present",
     start: "2026-06",
     place: "Bengaluru",

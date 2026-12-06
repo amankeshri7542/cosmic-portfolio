@@ -12,15 +12,14 @@ import { Drip, Melt, Wobble } from "@/components/acid/Text";
 import type { IconName } from "@/components/acid/icons";
 import { Head, ContactCard } from "@/components/home/Sections";
 import { Drips } from "@/components/home/Hero";
-import { plates, prints } from "@/content/work";
 import { faq, faqUpdated } from "@/content/faq";
-import { fresh } from "@/content/services";
+import { projectCount } from "@/content/counts";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About me — Aman Keshri (Aman Kumar)",
-  "I’m Aman Keshri (Aman Kumar), a freelance full-stack developer in Bengaluru working across React, TypeScript, Rust, PostgreSQL and AWS. My experience, education, certifications and how I work.",
+  "I’m Aman Keshri (Aman Kumar), a software engineer at CodeApto in Bengaluru working across React, TypeScript, Rust, PostgreSQL and AWS. My experience, education, certifications and how I work.",
 );
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
@@ -32,7 +31,7 @@ const principles = [
 ];
 
 const facts = [
-  { n: String(plates.length + prints.length + Object.keys(fresh).length), label: "PROJECTS BUILT" },
+  { n: String(projectCount), label: "PROJECTS BUILT" },
   { n: String(experience.length), label: "ENGINEERING ROLES SINCE 2025" },
   { n: "B.E.", label: "COMPUTER SCIENCE, CLASS OF 2025" },
   { n: "3rd", label: "PLACE AT CODEATHON 2023" },
@@ -54,7 +53,7 @@ export default function AboutPage() {
           <PageHead
             kicker="ABOUT ✺ WHO YOU’D WORK WITH"
             title="Hello, I’m *Aman.*"
-            lede="I’m Aman Keshri, a freelance full-stack developer in Bengaluru. I like owning a feature end to end: the business problem, the data model, the interface, the API and the AWS it runs on."
+            lede="I’m Aman Keshri, a software engineer at CodeApto in Bengaluru. I like owning a feature end to end: the business problem, the data model, the interface, the API and the AWS it runs on."
           >
             <Melt
               className={styles.more}
@@ -75,7 +74,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <section aria-labelledby="exp-title" className="sec block" id="experience" data-sec="experience">
+        <section aria-labelledby="exp-title" className="sec block" id="experience" data-sec="experience" suppressHydrationWarning>
           <Head n="01" kicker="EXPERIENCE ✺ SINCE FEB 2025" title="Where I’ve *built*" id="exp-title" />
           <ol className={styles.timeline} role="list">
             {experience.map((r, i) => (
@@ -84,6 +83,7 @@ export default function AboutPage() {
                 <Drip as="p" className={`mono ${styles.when}`} text={`${r.period.toUpperCase()} · ${r.place.toUpperCase()}`} />
                 <Wobble as="h3" className={`disp ${styles.org}`} text={r.org} melt={0.12} />
                 <p className={styles.title}>{r.title}</p>
+                {r.note && <p className={styles.note}>{r.note}</p>}
                 <ul role="list" className={styles.points}>
                   {r.points.map((pt) => <li key={pt}><Melt as="span" className="pt" text={pt} /></li>)}
                 </ul>
@@ -107,7 +107,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <section aria-labelledby="how-title" className="sec block" data-sec="services">
+        <section aria-labelledby="how-title" className="sec block" data-sec="services" suppressHydrationWarning>
           <Head n="02" kicker="HOW I WORK ✺ THREE HABITS" title="How I *work*" id="how-title" flip />
           <ol className={styles.habits} role="list">
             {principles.map((p, i) => (
@@ -121,7 +121,7 @@ export default function AboutPage() {
           </ol>
         </section>
 
-        <section aria-labelledby="cred-title" className="sec block" data-sec="fresh">
+        <section aria-labelledby="cred-title" className="sec block" data-sec="fresh" suppressHydrationWarning>
           <Head n="03" kicker="CREDENTIALS ✺ PAPER TRAIL" title="Certified & *recognised*" id="cred-title" size="sm" />
           <div className="creds">
             {credentials.map((c) => (
@@ -133,7 +133,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="tools-title" className="sec block" data-sec="stack">
+        <section aria-labelledby="tools-title" className="sec block" data-sec="stack" suppressHydrationWarning>
           <Head n="04" kicker="TOOLBOX ✺ SIX LAYERS" title="Tools I *reach* for" id="tools-title" flip />
           <div className={styles.tools}>
             {Object.entries(stack).map(([layer, items], i) => (
@@ -155,7 +155,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section aria-labelledby="faq-title" className="sec block" id="quick-answers" data-sec="faq">
+        <section aria-labelledby="faq-title" className="sec block" id="quick-answers" data-sec="faq" suppressHydrationWarning>
           <Head n="05" kicker={`QUICK ANSWERS ✺ ${faq.length} OF THEM`} title="Quick *answers*" id="faq-title" size="sm" />
           <div>
             {faq.map((f, i) => (
@@ -176,7 +176,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section aria-labelledby="quiet-title" className={`sec block ${styles.quiet}`} data-sec="contact">
+        <section aria-labelledby="quiet-title" className={`sec block ${styles.quiet}`} data-sec="contact" suppressHydrationWarning>
           <div className={styles.sprig}>
             <span className={styles.glow} aria-hidden="true" />
             <Tulsi />

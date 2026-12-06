@@ -29,10 +29,10 @@ export function Blueprint({ fig, caption, tag, label, wide }: { fig: Figure; cap
 
 export function About() {
   return (
-    <section className="sec block" data-sec="about" id="about" aria-labelledby="about-h">
+    <section className="sec block" data-sec="about" suppressHydrationWarning id="about" aria-labelledby="about-h">
       <Head n="01" kicker="ABOUT ✺ WHO YOU’D WORK WITH" title="Hello, I’m *Aman.*" id="about-h" size="xl" />
       <div className="grid-2">
-        <Melt className="lead-p" text="I’m a full-stack software engineer in Bengaluru. I like owning a feature end to end: understanding the business problem, shaping the data, building the interface and the API, and running it on AWS." />
+        <Melt className="lead-p" text="I’m a software engineer at CodeApto in Bengaluru. I like owning a feature end to end: understanding the business problem, shaping the data, building the interface and the API, and running it on AWS." />
         <div className="col">
           <Melt className="body-p" text="Most of my work sits where correctness matters: billing that has to agree with stock, workflows that must not skip a step, messages that should reach everyone who’s listening. Right now I’m building a procure-to-pay platform at CodeApto with React, TypeScript, Rust and PostgreSQL." />
           <Melt className="body-p" text="Before that I built a full business platform for a cement retailer in Patna, and moved client apps onto AWS. B.E. in Computer Science, AWS Certified Solutions Architect." />
@@ -68,7 +68,7 @@ export function About() {
 
 export function Services() {
   return (
-    <section className="sec block" data-sec="services" id="services" aria-labelledby="svc-h">
+    <section className="sec block" data-sec="services" suppressHydrationWarning id="services" aria-labelledby="svc-h">
       <div className="row-head">
         <Head n="03" kicker="SERVICES ✺ WHAT YOU CAN HIRE ME FOR" title={["One engineer,", "*every* layer"]} id="svc-h" />
         <Drip as="p" className="hint hover-only" text="Move over a card. It tilts toward you." />
@@ -80,7 +80,7 @@ export function Services() {
             <Drip className="mono svc-k" text={c.kicker} />
             <Wobble as="h3" className="disp svc-t" text={c.title} />
             <Melt className="svc-b" text={c.body} />
-            <Drip as="p" className="mono svc-p" text={`Proof → ${c.proof}`} />
+            <Link className="mono svc-p" href={c.href}>Proof <span aria-hidden="true">→</span> {c.proof}</Link>
           </article>
         ))}
       </div>
@@ -88,12 +88,12 @@ export function Services() {
   );
 }
 
-export function Fresh() {
+export function Fresh({ n = "06" }: { n?: string }) {
   const { systemLab: a, dreamHome: b, subhangi: c } = fresh;
   return (
-    <section className="sec block" data-sec="fresh" aria-labelledby="fresh-h">
+    <section className="sec block" data-sec="fresh" suppressHydrationWarning id="fresh" aria-labelledby="fresh-h">
       <div className="row-head">
-        <Head n="06" kicker="FRESH BUILDS ✺ LIVE LINKS" title={["Fresh off", "the *build*"]} id="fresh-h" />
+        <Head n={n} kicker="FRESH BUILDS ✺ LIVE LINKS" title={["Fresh off", "the *build*"]} id="fresh-h" />
         <Drip as="p" className="hint hover-only" text="Hover: a server fails, the windows light up, the light moves." />
       </div>
       <div className="grid-fresh">
@@ -138,7 +138,7 @@ export function Fresh() {
 
 export function Experience() {
   return (
-    <section className="sec block" data-sec="experience" id="experience" aria-labelledby="exp-h">
+    <section className="sec block" data-sec="experience" suppressHydrationWarning id="experience" aria-labelledby="exp-h">
       <Head n="02" kicker="EXPERIENCE ✺ SINCE FEB 2025" title="Where I’ve *built*" id="exp-h" flip />
       <div>
         {experience.map((j, i) => (
@@ -148,6 +148,7 @@ export function Experience() {
                 <Drip className="mono acc-k" text={`${j.period.toUpperCase()} · ${j.place.toUpperCase()}`} />
                 <Drip className="disp acc-t" text={j.org} />
                 <span className="acc-s">{j.title}</span>
+                {j.note && <span className="mono acc-n">{j.note}</span>}
               </span>
               <span className="plus" aria-hidden="true">+</span>
             </summary>
@@ -171,7 +172,7 @@ export function Experience() {
 
 export function Process() {
   return (
-    <section className="sec block" data-sec="proc" aria-labelledby="proc-h">
+    <section className="sec block" data-sec="proc" suppressHydrationWarning aria-labelledby="proc-h">
       <Head n="09" kicker="PROCESS ✺ HOW WE’D WORK" title={["Four steps,", "*no* surprises"]} id="proc-h" />
       <ol className="grid-steps" role="list">
         {processSteps().map((s, i) => (
@@ -188,7 +189,7 @@ export function Process() {
 
 export function Faq() {
   return (
-    <section className="sec block" data-sec="faq" aria-labelledby="faq-h">
+    <section className="sec block" data-sec="faq" suppressHydrationWarning aria-labelledby="faq-h">
       <Head n="10" kicker="QUICK ANSWERS ✺ SIX OF THEM" title="Before you *ask*" id="faq-h" size="sm" />
       <div>
         {homeFaq.map((f, i) => (
@@ -212,7 +213,7 @@ export async function Writing() {
   const posts = (await getPublishedPosts()).filter((p) => !p.sample).slice(0, 3);
   if (!posts.length) return null;
   return (
-    <section className="sec block" data-sec="writing" id="writing" aria-labelledby="wr-h">
+    <section className="sec block" data-sec="writing" suppressHydrationWarning id="writing" aria-labelledby="wr-h">
       <div className="row-head">
         <Head n="11" kicker="WRITING ✺ FROM THE BLOG" title="Notes from the *workbench*" id="wr-h" size="sm" />
         <Link href="/blogs" className="go">All writing →</Link>
@@ -234,7 +235,7 @@ export function ContactCard() {
   const reply = terms.replyTime ? `I reply within ${terms.replyTime} with a plan, a timeline and a price.` : "I reply with a plan, a timeline and a price.";
   const price = terms.startingPrice ? ` Projects start from ${terms.startingPrice}.` : "";
   return (
-    <section id="contact" className="sec contact-card" data-sec="contact" aria-labelledby="cta-h">
+    <section id="contact" className="sec contact-card" data-sec="contact" suppressHydrationWarning aria-labelledby="cta-h">
       <span className="peel" aria-hidden="true"><span>AK✺</span></span>
       <Drip as="p" className="kicker" text="CONTACT ✺ ONE EMAIL AWAY" />
       <Wobble id="cta-h" className="disp cta-h" text={["Bring me", "the *problem.*"]} />

@@ -77,7 +77,7 @@ export function ContactSheet({ prints, headingId = "sheet-title" }: { prints: Pr
                   </div>
                 </details>
                 {p.href ? (
-                  <a className={styles.go} href={p.href} target="_blank" rel="noopener">Open {p.title} <span aria-hidden="true">↗</span></a>
+                  <a className={styles.go} href={p.href} target="_blank" rel="noopener">{p.hrefLabel ?? `Open ${p.title}`} <span aria-hidden="true">↗</span></a>
                 ) : (
                   <span className={styles.nodemo}>Architecture project, no public demo</span>
                 )}

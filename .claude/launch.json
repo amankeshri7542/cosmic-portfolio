@@ -2,6 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "dev", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "-p", "3010"], "port": 3010 },
+    { "name": "dev-nodb", "runtimeExecutable": "env", "runtimeArgs": ["DATABASE_URL=", "DATABASE_URL_UNPOOLED=", "POSTGRES_URL=", "npx", "next", "dev", "-p", "3011"], "port": 3011 },
     { "name": "prod", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "3001", "-H", "127.0.0.1"], "port": 3001 }
   ]
 }

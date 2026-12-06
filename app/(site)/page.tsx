@@ -15,13 +15,13 @@ import { JsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/content/profile";
 import Image from "next/image";
 
-const title = "Aman Keshri (Aman Kumar) — freelance full-stack developer, Bengaluru";
+const title = "Aman Keshri (Aman Kumar) — software engineer, Bengaluru";
 
 export const metadata: Metadata = {
   ...pageMetadata(
     "/",
     title,
-    "I’m Aman Keshri (Aman Kumar), a freelance full-stack developer in Bengaluru. I build web apps, APIs, AWS cloud and AI assistants end to end with React, Next.js, Node.js, Rust and PostgreSQL.",
+    "I’m Aman Keshri (Aman Kumar), a software engineer at CodeApto in Bengaluru. I build web apps, APIs, AWS cloud and AI assistants end to end with React, Next.js, Node.js, Rust and PostgreSQL, and take on select freelance projects.",
   ),
   title: { absolute: title },
 };
@@ -42,12 +42,12 @@ export default function Home() {
         <Experience />
         <Services />
 
-        <section className="sec block" data-sec="stack" id="stack" aria-labelledby="stack-h">
+        <section className="sec block" data-sec="stack" suppressHydrationWarning id="stack" aria-labelledby="stack-h">
           <Head n="04" kicker={`TECH STACK ✺ ${toolCount} TOOLS IN 6 LAYERS`} title="Tools I *ship* with" id="stack-h" flip hint="Pick a layer to light it up. Tap any tool to see where I used it." />
           <StackExplorer />
         </section>
 
-        <section className="sec block" data-sec="work" id="work" aria-labelledby="work-h">
+        <section className="sec block" data-sec="work" suppressHydrationWarning id="work" aria-labelledby="work-h">
           <Head n="05" kicker="CASE STUDIES ✺ THREE, IN DEPTH" title={["Systems that", "hold *up*"]} id="work-h" size="xl" />
           <CaseDeck />
           <div className="pair">
@@ -58,7 +58,7 @@ export default function Home() {
 
         <Fresh />
 
-        <section className="sec block" data-sec="more" aria-labelledby="more-h">
+        <section className="sec block" data-sec="more" suppressHydrationWarning aria-labelledby="more-h">
           <Head n="07" kicker={`MORE PROJECTS ✺ ${homePicks.length} OF ${prints.length}`} title="Shipped & *live*" id="more-h" />
           <div className="grid-proj">
             {homePicks.map((p, i) => (
@@ -78,7 +78,7 @@ export default function Home() {
                   <Drip className="disp proj-t" text={p.title} />
                   <Melt as="span" className="proj-d" text={p.description} />
                   <span className="mono proj-s">{p.tech.join(" · ")}</span>
-                  <span className="go">{p.href ? "Open live ↗" : "Architecture project →"}</span>
+                  <span className="go">{p.href ? `${p.hrefLabel ?? "Open live"} ↗` : "Architecture project →"}</span>
                 </span>
               </a>
             ))}
@@ -90,7 +90,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec block" data-sec="brief" id="brief" aria-labelledby="brief-h">
+        <section className="sec block" data-sec="brief" suppressHydrationWarning id="brief" aria-labelledby="brief-h">
           <Head n="08" kicker="START A PROJECT ✺ BRIEF BUILDER" title={["Pick, mix,", "*send.*"]} id="brief-h" hint="Pick what you need. I’ll show how I’d build it and where I’ve done it before." />
           <BriefBuilder />
         </section>

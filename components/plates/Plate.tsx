@@ -10,7 +10,7 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; instrument: ReactNode; ink: 1 | 2 | 3 | 4; tryIt: string }) {
   const thesis = caseHeads[plate.id].thesis;
   return (
-    <article id={plate.id} className={`sec ${styles.plate}`} data-sec="work" aria-labelledby={`${plate.id}-name`} style={{ "--pc": `var(--c${ink})` } as Vars}>
+    <article id={plate.id} className={`sec ${styles.plate}`} data-sec="work" suppressHydrationWarning aria-labelledby={`${plate.id}-name`} style={{ "--pc": `var(--c${ink})` } as Vars}>
       <div className={styles.head}>
         <span className={styles.no} aria-hidden="true">{String(["I", "II", "III"].indexOf(plate.plate) + 1).padStart(2, "0")}</span>
         <Drip as="p" className={`kicker rb ${styles.kick}`} text={`CASE Nº ${plate.plate} ✺ ${plate.system.toUpperCase()}`} />
@@ -18,7 +18,7 @@ export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; ins
         <div className={styles.meta}>
           <span className={`stamp ${styles.name}`}>{plate.name}</span>
           <Drip className="pill" text={plate.role} />
-          {plate.period !== plate.role && <Drip className="pill" text={plate.period} />}
+          {plate.period && <Drip className="pill" text={plate.period} />}
           <Drip className={`pill ${styles.live}`} text={`● ${plate.status}`} />
         </div>
         <Melt className={styles.lede} text={plate.lede} />
@@ -27,6 +27,7 @@ export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; ins
             <a className="cta cta-main cta-sm" href={plate.link.href} target="_blank" rel="noopener">{plate.link.label} <span aria-hidden="true">↗</span></a>
           </p>
         )}
+        {plate.access && <p className={`mono ${styles.access}`}>{plate.access}</p>}
       </div>
 
       <div className={styles.lab}>
@@ -41,7 +42,7 @@ export function Plate({ plate, instrument, ink, tryIt }: { plate: PlateData; ins
         <aside className={`jelly ${styles.spec}`} aria-label={`${plate.name} at a glance`}>
           <Drip as="p" className={`mono ${styles.specK}`} text="SPEC SHEET" />
           <dl>
-            {[["System", plate.system], ["Role", plate.role], ["Period", plate.period], ["Status", plate.status]].map(([k, v]) => (
+            {[["System", plate.system], ["Role", plate.role], ["Period", plate.period], ["Status", plate.status]].filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="rline"><dt>{k.toUpperCase()}</dt><dd>{v}</dd></div>
             ))}
           </dl>

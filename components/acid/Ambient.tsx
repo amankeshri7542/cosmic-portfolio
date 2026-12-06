@@ -67,17 +67,19 @@ export function Ambient({ size = "lite" }: { size?: "full" | "lite" }) {
         <span
           key={`o${i}`}
           className="orb"
+          suppressHydrationWarning
           style={{ top: px(80 + (i * depth) / orbCount), left: i % 2 ? "82%" : "14%", width: 820 + (i % 3) * 140, height: 820 + (i % 3) * 140, animationDelay: `${-i * 3.1}s`, "--oc": ink[[1, 2, 0, 3][i % 4]] } as Vars}
         />
       ))}
       {size === "full" &&
         [0, 1, 2, 3].map((i) => (
-          <span key={`r${i}`} className="bgring" style={{ top: px(2600 + i * 2700), left: i % 2 ? "0%" : "100%", width: 640 + ((i * 60) % 180), height: 640 + ((i * 60) % 180) }} />
+          <span key={`r${i}`} className="bgring" suppressHydrationWarning style={{ top: px(2600 + i * 2700), left: i % 2 ? "0%" : "100%", width: 640 + ((i * 60) % 180), height: 640 + ((i * 60) % 180) }} />
         ))}
       {blobs.slice(0, blobCount).map((b, i) => (
         <span
           key={b.label}
           className={i % 2 ? "tb r" : "tb l"}
+          suppressHydrationWarning
           style={{ top: px(300 + (i * (depth - 600)) / blobCount), "--bc": ink[i % 4], "--ld": `${11 + Math.round(rnd() * 5)}s`, "--fdl": `${(-rnd() * 9).toFixed(1)}s` } as Vars}
         >
           {b.icon ? <Icon name={b.icon} /> : <b>{b.word}</b>}
@@ -90,6 +92,7 @@ export function Ambient({ size = "lite" }: { size?: "full" | "lite" }) {
           <span
             key={`k${i}`}
             className="spk"
+            suppressHydrationWarning
             style={{ top: px(200 + rnd() * (depth - 400)), left: `${left.toFixed(1)}%`, color: ink[Math.floor(rnd() * 4)], fontSize: Math.round(18 + rnd() * 34), animationDelay: `${(-rnd() * 9).toFixed(1)}s` }}
           >
             {glyphs[Math.floor(rnd() * 4)]}

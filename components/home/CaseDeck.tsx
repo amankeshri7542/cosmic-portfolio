@@ -42,7 +42,7 @@ export function CaseDeck() {
               <div className="col">
                 <div className="tags">
                   <span className="stamp">{p.status.toUpperCase()}</span>
-                  <span className="tag">{p.period.toUpperCase()}</span>
+                  {p.period && <span className="tag">{p.period.toUpperCase()}</span>}
                   <span className="tag">{i + 1} / {n}</span>
                 </div>
                 <Wobble as="h3" className="disp case-t" text={caseHeads[p.id].thesis} />
